@@ -87,6 +87,14 @@ Share `https://<random>.trycloudflare.com/?unlock=all`. The link works only whil
 awake, and it changes each time `cloudflared` starts. `vite.config.ts` allows `*.trycloudflare.com` hosts for this.
 The link is HTTPS, so the service worker, Add to Home Screen and offline mode all work through it.
 
+## Pip's recorded voice
+
+Every sentence the app can read aloud is pre-recorded in two voices, **Pip (warm)** and **Pip (lively)**, in
+`public/voice/<voice>/`. A grown-up picks one under Parent area › Settings › Voice (or "Device voice"). A text whose
+sentences are all recorded plays from the files; anything else (a number or a child's answer in it, or a file not
+reachable offline) is read by the device voice. **After changing lesson text, record the new lines**: see
+[`scripts/voice/README.md`](scripts/voice/README.md). The test `src/ui/voice.test.ts` fails until every line has a file.
+
 ## Folder map
 
 | Path | What is in it |
@@ -99,7 +107,8 @@ The link is HTTPS, so the service worker, Add to Home Screen and offline mode al
 | [`src/screens/`](src/screens/) | 16 screens (path map, week stop, lesson player, parent area, …) |
 | [`src/ui/`](src/ui/) | UI kit: buttons, bubbles, characters, picture registry, certificate, speech, hooks |
 | [`src/nav.ts`](src/nav.ts), [`src/App.tsx`](src/App.tsx) | In-memory router and screen switch |
-| [`scripts/`](scripts/) | `validate-content.ts` (the full content check) |
+| [`scripts/`](scripts/) | `validate-content.ts` (the full content check); `voice/` (recording script and renderer for Pip's voice) |
+| [`public/voice/`](public/voice/) | Pip's recorded voice: one MP3 per sentence per voice, plus `keys.json` |
 | [`docs/`](docs/) | This documentation |
 | [`HANDOFF.md`](HANDOFF.md), [`SPRINTS.md`](SPRINTS.md) | Build log, assumptions and sprint plan |
 
@@ -110,6 +119,7 @@ The link is HTTPS, so the service worker, Add to Home Screen and offline mode al
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Engineers: privacy architecture, modules, data flow, IndexedDB, routing, offline, pylite, tests |
 | [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Content authors: writing a week, all 24 activity types, copy rules, the validator |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Parents and teachers: set-up, profiles, the path, settings, backup, privacy |
+| [docs/Pip-and-Logic-User-Manual.pdf](docs/Pip-and-Logic-User-Manual.pdf) | Illustrated manual for children and grown-ups (29 pages). Source: [docs/manual/manual.html](docs/manual/manual.html), rendered to PDF with Chrome |
 | [docs/CURRICULUM-MAP.md](docs/CURRICULUM-MAP.md) | Generated table of all 96 weeks and the activity type of every lesson |
 | [docs/DECISIONS-AND-ASSUMPTIONS.md](docs/DECISIONS-AND-ASSUMPTIONS.md) | What was decided, what was assumed, what still needs the founder or counsel |
 | [docs/STATUS.md](docs/STATUS.md) | What is done, what is placeholder, known gaps, next steps |

@@ -19,7 +19,7 @@ import Workshop from './screens/Workshop';
 import LabLog from './screens/LabLog';
 import { useActiveProfile, useDivision, useReducedMotion } from './ui/hooks';
 import { play, setSoundDivision, setSoundEnabled, unlockAudio } from './ui/sound';
-import { setSpeechDivision, setVoiceSpeed } from './ui/speech';
+import { setSpeechDivision, setVoiceChoice, setVoiceSpeed, unlockVoice } from './ui/speech';
 import { content } from './content';
 import type { DivisionId, Route } from './contracts';
 
@@ -46,6 +46,7 @@ function useDivisionRoot(route: Route) {
   const quiet = route.name === 'parent' || route.name === 'parentLock';
   const sounds = p?.settings.sounds !== false;
   const voiceSpeed = p?.settings.voiceSpeed ?? 'normal';
+  const voice = p?.settings.voice ?? 'heart';
   useEffect(() => {
     const el = document.documentElement;
     if (child) el.dataset.division = division;
@@ -56,7 +57,8 @@ function useDivisionRoot(route: Route) {
     setSpeechDivision(child ? division : 'sprouts');
     setSoundEnabled(sounds);
     setVoiceSpeed(voiceSpeed);
-  }, [child, division, dark, reduced, quiet, sounds, voiceSpeed]);
+    void setVoiceChoice(voice);
+  }, [child, division, dark, reduced, quiet, sounds, voiceSpeed, voice]);
 }
 
 /** One soft tap sound for every button in the app, and the first tap unlocks audio on iPad Safari. */
@@ -64,6 +66,7 @@ function useTapSounds() {
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       unlockAudio();
+      unlockVoice();
       const t = e.target instanceof Element ? e.target.closest('button, [role="button"], a[href], label, select, input[type="checkbox"]') : null;
       if (!t || t.closest('[data-sound="off"]')) return;
       if ((t as HTMLButtonElement).disabled || t.getAttribute('aria-disabled') === 'true') return;

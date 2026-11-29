@@ -4,7 +4,8 @@ Pip & Logic teaches logic, coding and how AI works, for children aged 3 to 15. I
 without internet after the first visit, and keeps everything on the iPad.
 
 This guide describes the current build (a draft for testing). Lesson text is a draft awaiting review, pictures are
-placeholders, and the voice is the iPad's built-in voice. See [STATUS.md](STATUS.md).
+placeholders, and Pip's voice is a recorded computer voice (two to choose from) with the iPad's built-in voice as a
+backup. See [STATUS.md](STATUS.md).
 
 ## Contents
 
@@ -87,6 +88,9 @@ Every week, in every division, has the same six lessons in the same order:
 | 5 | Mini project | Use the week's idea to make something small |
 | 6 | Unplugged + talk card | A real-world activity and one question for a grown-up. Tap "We talked!" to finish |
 
+When a week opens, Pip says its learning goal ("You will …") and a yellow card shows **Why it matters for AI**, a
+one-line link from the week to how AI works or is used; Pip says that line again when all six lessons are done.
+
 A Sprouts week is meant to fit about 20–30 minutes in total, a Builders week 30–50. Lessons can be done in any
 order and replayed any time. Mistakes are treated as debugging: there are no lives, no "wrong" sounds, and retries
 are unlimited.
@@ -94,6 +98,11 @@ are unlimited.
 Voice: for Sprouts, instructions are read aloud automatically. For Builders and Labs, tap the speaker button to hear
 any text. While Pip reads, each word lights up on screen (follow-along reading) and the character's mouth moves. You
 can change this per child (Parent area › Settings › Voice, sound and motion).
+
+Pip's voice is recorded: every sentence in the app was made in advance with a computer voice, in two styles. A line
+that has a number or your child's own answer in it is read by the iPad's built-in voice instead, so a whole sentence
+always comes from one voice. Recordings are kept on the iPad the first time they play; with no internet, lines not
+heard before are read by the built-in voice.
 
 Sounds and motion: taps, right answers, Pip's steps and the end of a lesson have soft sounds (never a buzzer or an
 alarm). Pip hops along the board, a right answer bounces, "look again" gives a small wiggle, and a few slow sparkles
@@ -137,6 +146,7 @@ Parent area › **Settings**, per child:
 | One new lesson a day | Off (default) / On | With it on, after one new lesson Pip says "That's today's new lesson. See you tomorrow! You can replay any lesson." Replays stay open |
 | Wind-down timer | Off, 15, 30 (default), 45, 60 minutes | When time is up, the current lesson finishes and Pip says "Time to rest. Let's colour on paper!" No countdown numbers are shown. "Grown-up: keep playing" (behind the lock) starts a new session |
 | Read instructions aloud automatically | On for Sprouts, off for Builders and Labs | Speaker buttons always work; words light up as they are read |
+| Voice | Pip (warm) (default) / Pip (lively) / Device voice | The two Pip voices are recordings; "Device voice" uses the iPad's built-in voice for everything. Choosing one plays a sample |
 | Voice speed | Slower / Normal (default) / Faster | On top of each division's own pace (Sprouts is read a little slower). "Hear Pip" plays a sample |
 | Sound effects | On (default) / Off | Soft taps, chimes and Pip's footsteps. The voice is separate |
 | Reduce motion | Off by default; also follows the iPad's own Reduce Motion setting | Still pictures instead of animation, including screen changes, sparkles and graduation |
