@@ -1,0 +1,97 @@
+/** Labs week 2 · Debug like an engineer (warm-up) · Strand C · Word: Debugger.
+ *  Big idea: step through code line by line and watch the variables change. */
+import { c, sixLessons } from '../build.js';
+
+export default sixLessons('labs-w02', {
+  word: {
+    title: 'Debugger',
+    host: 'pip',
+    intro: 'Engineers rarely find bugs by guessing. They use a tool that slows the program down so they can watch it work.',
+    activity: {
+      type: 'wordCard',
+      word: 'Debugger',
+      picture: 'magnifier',
+      sentence: 'A debugger runs code one line at a time, so you can see how each variable changes.',
+    },
+    celebrate: 'Debugger is now in your Lab Log word list.',
+  },
+  watch: {
+    title: 'Step through a loop',
+    host: 'pip',
+    intro: 'Press Step to run one line at a time. Watch the variables panel after each step. Predict the value of total before you reach the end.',
+    activity: {
+      type: 'codeLab',
+      mode: 'step',
+      prompt: 'Step through the program and watch total change.',
+      starter: 'total = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)',
+      checks: [{ expectVar: { name: 'total', value: '6' } }],
+      question: 'What is the value of total when the loop finishes?',
+      choices: [c('three', '3', 'numbers'), c('six', '6', 'numbers'), c('ten', '10', 'numbers')],
+      correct: ['six'],
+      hint: 'range(1, 4) gives n the values 1, 2 and 3. Add them up one at a time.',
+      explain: 'total goes 0, then 1, then 3, then 6. range(1, 4) stops before 4.',
+    },
+    celebrate: 'You traced every step instead of guessing.',
+  },
+  try: {
+    title: 'Trace an if',
+    host: 'pip',
+    intro: 'This program changes score and then makes a decision. Step through it and watch which lines run. Some lines may be skipped.',
+    activity: {
+      type: 'codeLab',
+      mode: 'step',
+      prompt: 'Step through the program and predict what it prints.',
+      starter: 'score = 10\nscore = score - 3\nif score > 5:\n    score = score * 2\nprint(score)',
+      checks: [{ expectOutput: '14' }],
+      question: 'What does the program print?',
+      choices: [c('seven', '7', 'numbers'), c('fourteen', '14', 'numbers'), c('twenty', '20', 'numbers')],
+      correct: ['fourteen'],
+      hint: 'After line 2, score is 7. Is 7 greater than 5?',
+      explain: 'score becomes 7, and 7 is greater than 5, so the if runs and doubles it to 14.',
+    },
+    celebrate: 'You followed the decision one line at a time.',
+  },
+  fix: {
+    title: 'One short',
+    host: 'pip',
+    intro: 'This program should add up the numbers 1 to 5 and print 15. It prints something else. Use Step to find out why, then fix it.',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Fix the program so it prints 15.',
+      starter: 'total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)',
+      checks: [{ expectOutput: '15' }],
+      hint: 'Step through and watch n. Does n ever become 5?',
+      explain: 'range(1, 5) stops before 5. range(1, 6) gives 1, 2, 3, 4 and 5, which add up to 15.',
+    },
+    celebrate: 'You used the debugger to find an off-by-one bug.',
+  },
+  project: {
+    title: 'Fix the countdown',
+    host: 'duck',
+    intro: 'This countdown should print 3, 2, 1 and then Go, each on its own line. It stops one number early. Step through it, find the bug and fix it.',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Make the countdown print 3, 2, 1, then Go.',
+      starter: 'count = 3\nwhile count > 1:\n    print(count)\n    count = count - 1\nprint("Go")',
+      checks: [{ expectOutput: '3\n2\n1\nGo' }],
+      hint: 'Watch count when the loop stops. The condition decides when the loop ends.',
+      explain: 'while count > 0 keeps the loop running until count reaches 0, so 1 is printed too.',
+    },
+    celebrate: 'You checked the loop condition like an engineer.',
+  },
+  unplugged: {
+    title: 'Find the step',
+    host: 'logic',
+    intro: 'Debugging works away from the screen too.',
+    activity: {
+      type: 'talkCard',
+      activity: 'Follow a recipe or a set of directions out loud, one step at a time. After each step, check that things look the way you expect.',
+      picture: 'magnifier',
+      question: 'When something goes wrong in a task, how do you work out which step caused it?',
+      tip: 'Checking after every step is what a debugger does. It turns a big mystery into one small, findable problem.',
+    },
+    celebrate: 'You talked about how to find a bug.',
+  },
+});

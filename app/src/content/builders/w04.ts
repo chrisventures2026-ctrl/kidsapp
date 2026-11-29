@@ -1,0 +1,95 @@
+/** Builders week 4 · If there’s a wall · Strand C · Word: Condition.
+ *  Big idea: IF/ELSE lets Pip choose (traffic-light scenario). */
+import { c, fwd, ifWall, left, loop, maze, right, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w04', {
+  word: {
+    title: 'Condition',
+    host: 'logic',
+    intro: 'Here is a new word. Condition!',
+    activity: { type: 'wordCard', word: 'Condition', picture: 'question', sentence: 'A condition can be true or not true, like “Is there a wall?”' },
+    celebrate: 'You learned a new word!',
+  },
+  watch: {
+    title: 'Will Pip turn?',
+    host: 'logic',
+    intro: 'My IF block asks: is there a wall? If yes, turn right. Else, step.',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'IF wall, turn. Where will Pip stop?',
+      level: maze(['S.#', '#.#', '#G#']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      program: [loop(4, ifWall(right(), fwd()))],
+      maxBlocks: 4,
+      hint: 'Each time, look at the square in front of Pip. Wall: turn. No wall: step.',
+      choices: [{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }],
+    },
+    celebrate: 'You followed the IF rule!',
+  },
+  try: {
+    title: 'Add an IF',
+    host: 'pip',
+    intro: 'You only get four blocks. An IF block can do the turning for you!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'IF wall, turn. Else, step.',
+      level: maze(['S..#', '##.#', '##G#']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      maxBlocks: 4,
+      hint: 'Put an IF inside Repeat 5. IF wall: turn right. Else: step.',
+    },
+    celebrate: 'You let Pip choose with a condition!',
+  },
+  fix: {
+    title: 'Fix the IF',
+    host: 'pip',
+    intro: 'My IF turns the wrong way. Can you fix it?',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Fix the turn inside the IF.',
+      level: maze(['##G#', '##.#', 'S..#']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      program: [loop(5, ifWall(right(), fwd()))],
+      bugPaths: [0],
+      maxBlocks: 4,
+      hint: 'The star is up. At the wall, Pip must turn left, not right.',
+    },
+    celebrate: 'You fixed the IF rule!',
+  },
+  project: {
+    title: 'Traffic-light robot',
+    host: 'duck',
+    intro: 'Pip is a traffic-light robot. Its rule: IF red, stop. ELSE go.',
+    activity: {
+      type: 'sort',
+      prompt: 'IF red, stop. ELSE go.',
+      items: [
+        { ...c('red-light', 'Red light', 'red-circle'), basket: 'stop' },
+        { ...c('green-light', 'Green light', 'green-circle'), basket: 'go' },
+        { ...c('red-flag', 'Red flag', 'flag'), basket: 'stop' },
+        { ...c('green-square', 'Green square'), basket: 'go' },
+        { ...c('red-square', 'Red square', 'red-square'), basket: 'stop' },
+        { ...c('blue-light', 'Blue light', 'blue-circle'), basket: 'go' },
+      ],
+      baskets: [c('stop', 'Stop', 'stop'), c('go', 'Go', 'go')],
+      feature: 'the IF rule: red means stop, anything else means go',
+    },
+    celebrate: 'You used the IF rule every time!',
+  },
+  unplugged: {
+    title: 'IF games',
+    host: 'bunny',
+    intro: 'Let’s play an IF game!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Play “IF I clap, you jump. ELSE, stand still.” Then make up your own IF rule.',
+      picture: 'clap',
+      question: 'What IF rules do we use every day, like “IF it rains, take an umbrella”?',
+      tip: 'IF rules let a machine choose what to do. Traffic lights use them: IF red, stop.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

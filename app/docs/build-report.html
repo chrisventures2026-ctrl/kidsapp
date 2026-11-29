@@ -1,0 +1,124 @@
+<title>Pip &amp; Logic Build Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a single readable column like a project notebook page; division colours from the app's own tokens mark each track. */
+:root{
+  --bg:#FCFBF7; --sheet:#FFFFFF; --ink:#18181B; --soft:#55555E; --line:#E7E3D8;
+  --green:#15803D; --blue:#1D4ED8; --teal:#0F766E; --amber:#B45309;
+  --green-w:#ECFDF3; --blue-w:#EEF3FE; --teal-w:#E9F7F5; --amber-w:#FFF7E6;
+  --display:"Fredoka",ui-rounded,system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141416; --sheet:#1D1D21; --ink:#F1EFE8; --soft:#B4B2AB; --line:#34343A;
+  --green:#4ADE80; --blue:#7FA6FF; --teal:#2DD4BF; --amber:#FBBF24;
+  --green-w:#12261A; --blue-w:#141C33; --teal-w:#0E2624; --amber-w:#2A2110; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141416; --sheet:#1D1D21; --ink:#F1EFE8; --soft:#B4B2AB; --line:#34343A;
+  --green:#4ADE80; --blue:#7FA6FF; --teal:#2DD4BF; --amber:#FBBF24;
+  --green-w:#12261A; --blue-w:#141C33; --teal-w:#0E2624; --amber-w:#2A2110; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.2rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+p{margin:0;max-width:68ch} .soft{color:var(--soft)}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+header{display:grid;gap:12px}
+.nums{display:flex;flex-wrap:wrap;gap:10px 28px;font-variant-numeric:tabular-nums}
+.nums div{display:grid} .nums b{font:600 1.6rem/1.1 var(--display)} .nums span{font-size:.85rem;color:var(--soft)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.track{background:var(--sheet);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.track .tag{font:600 .8rem/1 var(--body);display:inline-block;padding:5px 10px;border-radius:999px;justify-self:start}
+.s .tag{background:var(--green-w);color:var(--green)} .b .tag{background:var(--blue-w);color:var(--blue)} .l .tag{background:var(--teal-w);color:var(--teal)}
+.s{border-top:6px solid var(--green)} .b{border-top:6px solid var(--blue)} .l{border-top:6px solid var(--teal)}
+ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+section{display:grid;gap:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font:0.88em var(--mono);background:var(--line);padding:1px 5px;border-radius:5px}
+.ask{background:var(--amber-w);border-left:5px solid var(--amber);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.pill{font:700 .75rem/1 var(--body);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--green-w);color:var(--green)} .ph{background:var(--amber-w);color:var(--amber)} .no{background:var(--line);color:var(--soft)}
+a{color:var(--blue)}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Overnight build · 29 November 2026</span>
+  <h1>Pip &amp; Logic web app</h1>
+  <p class="soft">One offline iPad web app with one learning path in three divisions, built from the curriculum, requirements and design documents. Everything runs on the device: no server, no accounts, no analytics.</p>
+  <div class="nums">
+    <div><b>96</b><span>weeks authored</span></div>
+    <div><b>576</b><span>lessons, all played end to end</span></div>
+    <div><b>24</b><span>activity types</span></div>
+    <div><b>298</b><span>automated tests passing</span></div>
+    <div><b>0</b><span>type errors</span></div>
+  </div>
+  <p><a href="https://claude.ai/artifact/3WytJe3qQrc4D1ePts9Z2d">Open the app preview</a> <span class="soft">· Some features may be limited in the preview frame. For real testing, host the files in <code>kidsapp-main/app-build/</code>.</span></p>
+</header>
+
+<section>
+  <h2>The three divisions</h2>
+  <div class="tracks">
+    <div class="track s"><span class="tag">Pip Sprouts · 3–6</span><h3>24 weeks · 144 lessons</h3>
+      <ul><li>Arrow strips, Repeat ×2/×3, first/next/last</li><li>Teach Pip apples, bias lab, the tomato</li><li>Weather counts, Silliness dial, story cards</li><li>Pip's Garden: one plant per lesson</li></ul></div>
+    <div class="track b"><span class="tag">Pip Builders · 6–10</span><h3>36 weeks · 216 lessons</h3>
+      <ul><li>Turns, IF wall, loops ≤5, maze solver and Pip's helper</li><li>Read-only Python view, variables, functions</li><li>Spinner, lemonade trend line, 2-class models, charts</li><li>Prompts, fact checks, fairness, privacy · Pip's Workshop</li></ul></div>
+    <div class="track l"><span class="tag">Pip Labs · 11–15</span><h3>36 weeks · 216 lessons</h3>
+      <ul><li>Editable Python (sandboxed subset), step debugger, robot sync</li><li>3–4-class models, accuracy, confusion matrix, balancing</li><li>Tokens, temperature, prompt evaluation, misleading charts</li><li>Model cards, fairness audit, capstone, portfolio export · weekly streak</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>What was checked</h2>
+  <div class="tbl"><table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Content validator (runs in every build)</td><td>Valid: 96 weeks, 576 lessons, 76 robot puzzles solved by the engine, 55 Python starters run, 32 placement items, 42 checkpoint questions, every picture id registered</td></tr>
+    <tr><td>Unit and component tests</td><td class="n">19 files · 298 passing</td></tr>
+    <tr><td>Headless playthrough (Playwright)</td><td>Every lesson finished through the real UI at 1180×820 and 820×1180, plus all checkpoints, placement, both graduations, Lab Log export, Labs light and dark: 0 failures, 0 console errors, 0 overflow</td></tr>
+    <tr><td>Production build</td><td>Offline service worker, 47 precached files (≈1.5 MB), largest JS chunk 236 KB</td></tr>
+    <tr><td>Real iPad, Safari, accessibility audit</td><td><span class="pill no">Not done</span> This belongs to the test and validation pass</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>What's real and what's placeholder</h2>
+  <div class="tbl"><table>
+    <tr><th>Area</th><th>State</th><th>Notes</th></tr>
+    <tr><td>Path, profiles, placement, checkpoints, practice pockets, graduation, certificates, parent area, backup</td><td><span class="pill ok">Built</span></td><td>Nameless avatar profiles; parent lock never spoken aloud</td></tr>
+    <tr><td>All 576 lessons and 41 stories</td><td><span class="pill ph">Draft</span></td><td>Written by Claude from the curriculum. Needs teacher review per division</td></tr>
+    <tr><td>Art</td><td><span class="pill ph">Placeholder</span></td><td>Emoji and simple drawn characters; "AI-made" pictures carry a badge</td></tr>
+    <tr><td>Audio</td><td><span class="pill ph">Placeholder</span></td><td>Device voice until recorded audio exists</td></tr>
+    <tr><td>"Show what you know" test-out, classroom mode, drawing canvas, camera input, translations</td><td><span class="pill no">Not built</span></td><td>Listed with requirement numbers in <code>docs/STATUS.md</code></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Decisions that need you</h2>
+  <div class="ask">
+    <p><b>All 20 product decisions (D1–D20) and the Labs decisions are still unsigned.</b> The build follows the recommended option for each; the as-built status is in <code>docs/DECISIONS-AND-ASSUMPTIONS.md</code>.</p>
+    <ul>
+      <li>Counsel: the Labs streak (built off by default for 11–12, on for 13–15), nameless profiles, the on-device age range, ages 13–15, App Store age band.</li>
+      <li>Content: who reviews 576 lessons; Sprouts week 2 tagged Data; no Repeat button in Sprouts week 13 Try it; write-ups in Builders weeks 32 and 36.</li>
+      <li>Design: Builders and Labs lessons show two instructions (Pip's intro and the activity prompt). Keep both or merge?</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Where everything is</h2>
+  <div class="tbl"><table>
+    <tr><th>Path in the project folder</th><th>What it holds</th></tr>
+    <tr><td><code>app/HANDOFF.md</code></td><td>Start here in a new session: context, assumptions, dated log</td></tr>
+    <tr><td><code>app/SPRINTS.md</code></td><td>Sprint plan and status, phase 1 (Sprouts) and phase 2 (Builders and Labs)</td></tr>
+    <tr><td><code>app/README.md</code></td><td>Quick start: <code>npm install</code>, <code>npm run dev</code>, build, test, validate</td></tr>
+    <tr><td><code>app/docs/</code></td><td>Architecture, content guide, user guide, curriculum map, decisions and assumptions, status</td></tr>
+    <tr><td><code>app/src/</code></td><td>Source: content, data layer, lessons (incl. the Python interpreter), screens, engines</td></tr>
+    <tr><td><code>app-build/</code></td><td>The built static app, ready to host</td></tr>
+  </table></div>
+</section>
+</div>

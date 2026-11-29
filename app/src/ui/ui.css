@@ -1,0 +1,61 @@
+/* Shared UI-kit styles that Tailwind utilities can't express (keyframes, paper texture).
+   Global prefers-reduced-motion in index.css already disables these; profile reducedMotion is handled in TSX. */
+.paperlines {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(transparent 31px, rgba(37, 99, 235, 0.045) 32px);
+  background-size: 100% 32px;
+}
+/* Builders "workshop" pegboard: holes on a warm board (design §4: Warm Sketchbook + workshop details). */
+.pegboard {
+  background-color: #F6EFE2;
+  background-image: radial-gradient(circle at 12px 12px, rgba(120, 92, 60, 0.22) 2.6px, transparent 3.2px);
+  background-size: 24px 24px;
+}
+/* Labs maker-lab graph paper: fine 8 px grid + 40 px major lines. */
+:root[data-division="labs"] .paperlines,
+.graphpaper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgba(13, 148, 136, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(13, 148, 136, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+:root.labs-dark[data-division="labs"] .paperlines,
+:root.labs-dark .graphpaper {
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+}
+.pip-press { transition: transform 160ms ease, box-shadow 160ms ease; }
+.pip-press:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--color-ink) !important; }
+
+@keyframes pip-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+.pip-glow { animation: pip-glow 2.4s ease-in-out infinite; }
+
+@keyframes pip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.pip-float { animation: pip-float 3.2s ease-in-out infinite; }
+
+@keyframes pip-pop { from { transform: scale(0.6); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.pip-pop { animation: pip-pop 420ms ease-out both; }
+
+@keyframes pip-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pip-fade-in { animation: pip-fade-in 500ms ease-out both; }
+
+/* Lesson-end: the plant grows, rests, then drifts slowly up into the garden basket (top right). */
+@keyframes pip-grow { 0% { transform: scale(0.2); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes pip-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--fly-x, 38vw), var(--fly-y, -38vh)) scale(0.3); opacity: 0; }
+}
+.pip-grow { animation: pip-grow 1100ms ease-out both; }
+.pip-fly { animation: pip-fly 1800ms ease-in-out 1600ms both; }
+@keyframes pip-land { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.pip-land { animation: pip-land 600ms ease-out 3300ms both; }
+
+.pip-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+

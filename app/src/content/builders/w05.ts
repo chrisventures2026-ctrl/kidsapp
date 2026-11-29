@@ -1,0 +1,90 @@
+/** Builders week 5 · Loops save steps · Strand C · Word: Loop.
+ *  Big idea: Repeat up to ×5, and a Repeat can hold more than one block. */
+import { fwd, left, loop, maze, right, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w05', {
+  word: {
+    title: 'Loop',
+    host: 'logic',
+    intro: 'Here is a word you know. Loop!',
+    activity: { type: 'wordCard', word: 'Loop', picture: 'loop', sentence: 'A loop repeats some steps a number of times.' },
+    celebrate: 'You remembered a word!',
+  },
+  watch: {
+    title: 'Two loops',
+    host: 'pip',
+    intro: 'Repeat step 3 times. Turn right. Repeat step 2 times.',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'Where will Pip stop?',
+      level: maze(['S...', '###.', '###G']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP'],
+      program: [loop(3, fwd()), right(), loop(2, fwd())],
+      maxBlocks: 5,
+      hint: 'Count 3 squares. Turn to face down. Count 2 more.',
+      choices: [{ x: 3, y: 0 }, { x: 3, y: 1 }, { x: 3, y: 2 }],
+    },
+    celebrate: 'You counted the loops!',
+  },
+  try: {
+    title: 'Loop to the corner',
+    host: 'pip',
+    intro: 'You get five blocks. That is not enough without loops!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Use two Repeat blocks.',
+      level: maze(['S....', '####.', '####.', '####G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP'],
+      maxBlocks: 5,
+      hint: 'Repeat step 4 times. Turn right. Repeat step 3 times.',
+    },
+    celebrate: 'You saved steps with loops!',
+  },
+  fix: {
+    title: 'Too few repeats',
+    host: 'pip',
+    intro: 'Oops! I turned too early and bumped the wall.',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Fix the first Repeat number.',
+      level: maze(['S....', '####.', '####G']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP'],
+      program: [loop(3, fwd()), right(), loop(2, fwd())],
+      bugPaths: [0],
+      maxBlocks: 5,
+      hint: 'Count the squares before the corner. Pip needs 4 steps, not 3.',
+    },
+    celebrate: 'You counted carefully and fixed the loop!',
+  },
+  project: {
+    title: 'Staircase loop',
+    host: 'duck',
+    intro: 'These stairs repeat the same steps. Put more than one block inside one Repeat!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Loop the stair steps.',
+      level: maze(['S.##', '#..#', '##..', '###G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP'],
+      maxBlocks: 6,
+      hint: 'Step, turn right, step, turn left. Repeat that 3 times.',
+    },
+    celebrate: 'You found the pattern in the stairs!',
+  },
+  unplugged: {
+    title: 'Loop dance',
+    host: 'bunny',
+    intro: 'Let’s make a loop dance!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Make a dance loop: hop, clap, spin. Repeat it 5 times together.',
+      picture: 'dance',
+      question: 'Is “repeat 5 times” shorter to say than saying every step 5 times?',
+      tip: 'A loop is a short way to say “do these steps again”. Code uses loops to save steps.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

@@ -1,0 +1,47 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// Static, offline-first web app. No server: hosting only serves files (requirements §5).
+export default defineConfig({
+  base: './',
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      workbox: { globPatterns: ['**/*.{js,css,html,woff,woff2,svg,png,json,mp3}'] },
+      manifest: {
+        name: 'Pip & Logic',
+        short_name: 'Pip & Logic',
+        description: 'Logic, code and AI literacy for ages 3 to 15. Works offline.',
+        theme_color: '#FCFBF7',
+        background_color: '#FCFBF7',
+        display: 'standalone',
+        orientation: 'any',
+        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      },
+    }),
+  ],
+  // Sprint 7: split the eager bundle so no chunk passes 500 kB (all chunks stay in the precache, so offline is unchanged).
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor', test: /node_modules/, priority: 50 },
+            { name: 'content-sprouts', test: /src[\\/]content[\\/]sprouts/, priority: 40 },
+            { name: 'content-builders', test: /src[\\/]content[\\/]builders/, priority: 40 },
+            { name: 'content-labs', test: /src[\\/]content[\\/]labs/, priority: 40 },
+            { name: 'content', test: /src[\\/]content[\\/]/, priority: 30 },
+            { name: 'lessons', test: /src[\\/](lessons|engines)[\\/]/, priority: 20 },
+          ],
+        },
+      },
+    },
+  },
+  test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'] },
+});

@@ -1,0 +1,90 @@
+/** Builders week 1 · Welcome to the workshop (warm-up) · Strand C · Word: Block.
+ *  Big idea: drag blocks; review arrows and loops. Pip now steps the way it faces (relative blocks). */
+import { fwd, loop, maze, right, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w01', {
+  word: {
+    title: 'Block',
+    host: 'logic',
+    intro: 'Welcome to the workshop! Here is our first word. Block!',
+    activity: { type: 'wordCard', word: 'Block', picture: 'block', sentence: 'A block is one instruction. Blocks snap together to make a program.' },
+    celebrate: 'You learned a new word!',
+  },
+  watch: {
+    title: 'Pip steps forward',
+    host: 'pip',
+    intro: 'In the workshop I step the way I face. Watch my Repeat block!',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'Step, repeat 3 times. Where will Pip stop?',
+      level: maze(['S..G']),
+      palette: ['STEP_FORWARD', 'LOOP'],
+      program: [loop(3, fwd())],
+      maxBlocks: 2,
+      hint: 'Count three squares the way Pip faces.',
+      choices: [{ x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }],
+    },
+    celebrate: 'You counted every step!',
+  },
+  try: {
+    title: 'Drag your first blocks',
+    host: 'pip',
+    intro: 'Drag Step blocks into my program. Then press Go!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Help Pip reach the star.',
+      level: maze(['S...G']),
+      palette: ['STEP_FORWARD'],
+      maxBlocks: 5,
+      hint: 'Count the squares to the star. Add one Step for each square.',
+    },
+    celebrate: 'You built your first program!',
+  },
+  fix: {
+    title: 'One block too many',
+    host: 'pip',
+    intro: 'Oops! I turned and bumped the edge. One block does not belong.',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Find the block that turns Pip.',
+      level: maze(['S..G']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT'],
+      program: [fwd(), right(), fwd(), fwd()],
+      bugPaths: [1],
+      maxBlocks: 4,
+      hint: 'The second block turns Pip. Swap it for a Step.',
+    },
+    celebrate: 'You found the block that did not belong!',
+  },
+  project: {
+    title: 'Far with few blocks',
+    host: 'duck',
+    intro: 'The star is far away. You only get three blocks. A Repeat block can help!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Reach the star with Repeat.',
+      level: maze(['S....G']),
+      palette: ['STEP_FORWARD', 'LOOP'],
+      maxBlocks: 3,
+      hint: 'Put a Step inside Repeat. Count the squares, then set the number.',
+    },
+    celebrate: 'You used a loop to save blocks. Smart plan!',
+  },
+  unplugged: {
+    title: 'Block tower',
+    host: 'bunny',
+    intro: 'Let’s build with real blocks!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Build a tower one block at a time. Say each step out loud: “Put a block on top.”',
+      picture: 'blocks',
+      question: 'How many “put a block on top” steps did your tower need?',
+      tip: 'A program is made of small blocks of instructions, one after another, just like a tower.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

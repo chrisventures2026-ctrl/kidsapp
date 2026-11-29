@@ -1,0 +1,90 @@
+/** Builders week 20 · Maze solver 1 · Strand C · Word: Path.
+ *  Big idea: program a block maze bot with moves and turns. */
+import { fwd, left, loop, maze, right, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w20', {
+  word: {
+    title: 'Path',
+    host: 'logic',
+    intro: 'Here is a new word: path. A path is the way from start to finish. In a maze, Pip needs the right path.',
+    activity: { type: 'wordCard', word: 'Path', picture: 'map', sentence: 'A path is the way from start to finish.' },
+    celebrate: 'You learned a new word!',
+  },
+  watch: {
+    title: 'Left and right',
+    host: 'pip',
+    intro: 'My path turns right and then left. Turns depend on which way I face. Where will I stop?',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'Where will Pip stop?',
+      level: maze(['S..#', '#.#.', '#..G']),
+      program: [fwd(), right(), fwd(), fwd(), left(), fwd(), fwd()],
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      maxBlocks: 7,
+      hint: 'After turning right, Pip faces down. Turning left from there makes Pip face east.',
+      choices: [{ x: 3, y: 2 }, { x: 1, y: 2 }, { x: 3, y: 1 }, { x: 2, y: 2 }],
+    },
+    celebrate: 'You tracked every turn!',
+  },
+  try: {
+    title: 'Zigzag maze',
+    host: 'pip',
+    intro: 'This maze zigzags down like stairs. Build my path with steps and turns.',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Get Pip to the star.',
+      level: maze(['S.#', '#..', '##G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      maxBlocks: 8,
+      hint: 'Step, turn right, step, turn left, step, turn right, step.',
+    },
+    celebrate: 'You solved the zigzag! You thought about each turn.',
+  },
+  fix: {
+    title: 'Fix the maze bot',
+    host: 'pip',
+    intro: 'Oops, I stopped too early. One block is wrong. Find it and fix it.',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Pip stops short of the star. Fix one block.',
+      level: maze(['S...', '###.', '...G']),
+      program: [loop(3, fwd()), right(), loop(1, fwd())],
+      bugPaths: [2],
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP'],
+      maxBlocks: 5,
+      hint: 'After the turn, count the squares down to the star.',
+    },
+    celebrate: 'You fixed the count! You looked closely.',
+  },
+  project: {
+    title: 'The big maze',
+    host: 'duck',
+    intro: 'Here is a big maze with four turns. Plan the path, then build it. Loops can save you blocks.',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Solve the big maze in 14 blocks or fewer.',
+      level: maze(['S...#', '###.#', '#...#', '#.###', '#...G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP'],
+      maxBlocks: 14,
+      hint: 'Three steps, turn right, two steps, turn right, two steps, turn left, two steps, turn left, three steps.',
+    },
+    celebrate: 'You solved the big maze! You planned every turn.',
+  },
+  unplugged: {
+    title: 'Paths at home',
+    host: 'bunny',
+    intro: 'Let’s find a path at home!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Choose a path from the kitchen to your bed. Say every step and turn out loud while a grown-up walks it.',
+      picture: 'house',
+      question: 'Is there more than one path? Which one is shorter?',
+      tip: 'Saying "turn left" or "turn right" depends on which way you are facing. Try facing the other way and see what changes.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

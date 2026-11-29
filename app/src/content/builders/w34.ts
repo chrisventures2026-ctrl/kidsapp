@@ -1,0 +1,93 @@
+/** Builders week 34 · Reuse your code · Strand C · Word: Function.
+ *  Big idea: functions save repeating yourself (read-only Python with def; debug/edit with print). */
+import { c, maze, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w34', {
+  word: {
+    title: 'Function',
+    host: 'logic',
+    intro: 'Here is a new word: function. A function is a named set of steps you can use again.',
+    activity: { type: 'wordCard', word: 'Function', picture: 'gear', sentence: 'A function is a named set of steps you can use again.' },
+    celebrate: 'You learned a coding word!',
+  },
+  watch: {
+    title: 'Call it twice',
+    host: 'pip',
+    intro: 'def gives a name to some steps. Step through and watch what happens when I call it.',
+    activity: {
+      type: 'codeLab',
+      mode: 'step',
+      prompt: 'Step through. Watch cheer() run each time.',
+      starter: 'def cheer():\n    print("Hip")\n    print("Hooray!")\n\ncheer()\ncheer()',
+      checks: [{ expectOutput: 'Hip\nHooray!\nHip\nHooray!' }],
+      question: 'How many times is Hooray! printed?',
+      choices: [c('one', '1 time', 'numbers'), c('two', '2 times', 'numbers'), c('four', '4 times', 'numbers')],
+      correct: ['two'],
+      hint: 'The steps inside cheer() run each time cheer() is called.',
+      explain: 'cheer() is called twice, so its two lines run twice. Hooray! is printed 2 times.',
+    },
+    celebrate: 'You followed the function!',
+  },
+  try: {
+    title: 'Count the steps',
+    host: 'pip',
+    intro: 'Here is a function that moves me. Read it, then count my steps.',
+    activity: {
+      type: 'codeLab',
+      mode: 'read',
+      prompt: 'Read the code. How many times does Pip step?',
+      starter: 'def two_steps():\n    step()\n    step()\n\ntwo_steps()\nturn_right()\ntwo_steps()',
+      checks: [],
+      robot: maze(['S..', '#..', '#.G']),
+      question: 'How many times does Pip step?',
+      choices: [c('two', '2 steps', 'numbers'), c('four', '4 steps', 'numbers'), c('six', '6 steps', 'numbers')],
+      correct: ['four'],
+      hint: 'two_steps() has 2 steps inside. How many times is it called?',
+      explain: 'two_steps() is called 2 times, with 2 steps each. That makes 4 steps.',
+    },
+    celebrate: 'You read a function on your own!',
+  },
+  fix: {
+    title: 'Clap three times',
+    host: 'pip',
+    intro: 'I should clap 3 times, but I only clap once. Fix the code.',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Make Pip clap 3 times.',
+      starter: 'def clap():\n    print("clap")\n\nclap()',
+      checks: [{ expectOutput: 'clap\nclap\nclap' }],
+      hint: 'The function is fine. How many times is it called?',
+      explain: 'Calling clap() three times runs its steps three times. No need to copy the inside.',
+    },
+    celebrate: 'You found the bug and fixed it!',
+  },
+  project: {
+    title: 'Make a greeting',
+    host: 'duck',
+    intro: 'Change the greet function so it says Hello Pip. Then call it twice.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Print Hello Pip two times, using greet().',
+      starter: 'def greet():\n    print("Hi")\n\ngreet()',
+      checks: [{ expectOutput: 'Hello Pip\nHello Pip' }],
+      hint: 'Change the words inside print. Then add one more greet() line.',
+      explain: 'You changed the function once, and both calls used the new words. That is why functions save work.',
+    },
+    celebrate: 'You wrote code you can reuse!',
+  },
+  unplugged: {
+    title: 'A dance function',
+    host: 'logic',
+    intro: 'Let’s make a dance function!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Make up a short dance of 3 moves and give it a name, like “wiggle”. Your grown-up calls “wiggle!” and you both do it.',
+      picture: 'dance',
+      question: 'What everyday jobs are like a function, with the same steps every time?',
+      tip: 'Naming a set of steps lets you use them again with one word. That is what a function does.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

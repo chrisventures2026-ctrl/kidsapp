@@ -1,0 +1,92 @@
+/** Builders week 21 · Maze solver 2 · Strand C · Word: Strategy.
+ *  Big idea: the wall rule with IF and loops — "if a wall is ahead, turn; if not, step" — works again and again. */
+import { fwd, ifWall, left, loop, maze, right, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w21', {
+  word: {
+    title: 'Strategy',
+    host: 'logic',
+    intro: 'Here is a new word: strategy. A strategy is a plan that works again and again. One good rule can solve many mazes.',
+    activity: { type: 'wordCard', word: 'Strategy', picture: 'idea', sentence: 'A strategy is a plan that works again and again.' },
+    celebrate: 'You learned a new word!',
+  },
+  watch: {
+    title: 'The wall rule',
+    host: 'pip',
+    intro: 'My rule is: if a wall is ahead, turn right, and if not, step. I repeat the rule 5 times. Where will I stop?',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'Follow the wall rule 5 times. Where will Pip stop?',
+      level: maze(['S.', '#.', '#.', '#G']),
+      program: [loop(5, ifWall(right(), fwd()))],
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      maxBlocks: 4,
+      codeView: true,
+      hint: 'Each time round, Pip checks ahead. The edge counts as a wall too.',
+      choices: [{ x: 1, y: 3 }, { x: 1, y: 0 }, { x: 1, y: 2 }],
+    },
+    celebrate: 'You followed the rule step by step!',
+  },
+  try: {
+    title: 'Build the rule',
+    host: 'pip',
+    intro: 'Build the wall rule: a loop with an IF inside. If a wall is ahead, turn right. If not, step forward.',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Use the wall rule. You have 4 blocks.',
+      level: maze(['S..', '#..', '##G']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      maxBlocks: 4,
+      hint: 'Put an IF inside a Loop 5. In the IF, put Turn right for "wall" and Step forward for "no wall".',
+    },
+    celebrate: 'You built a strategy! Four blocks did the whole maze.',
+  },
+  fix: {
+    title: 'Fix the rule',
+    host: 'pip',
+    intro: 'Oops, my rule turns left at the wall, and I went the wrong way. This maze needs right turns. Fix my rule.',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Fix the turn inside the rule.',
+      level: maze(['S..', '##.', '##G']),
+      program: [loop(5, ifWall(left(), fwd()))],
+      bugPaths: [0],
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      maxBlocks: 4,
+      codeView: true,
+      hint: 'Open the loop and look inside the IF. Which turn does Pip need at the corner?',
+    },
+    celebrate: 'You fixed the rule! Now it works for right-turn mazes.',
+  },
+  project: {
+    title: 'One rule, new maze',
+    host: 'duck',
+    intro: 'Here is a new maze with two corners. Use the same wall rule. Put the rule twice inside one loop so it runs 10 times.',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Solve it with the wall rule in 7 blocks.',
+      level: maze(['S...', '###.', 'G...']),
+      palette: ['STEP_FORWARD', 'TURN_RIGHT', 'LOOP', 'IF_OBSTACLE'],
+      maxBlocks: 7,
+      hint: 'Loop 5 holding two IF blocks. Each IF: wall ahead means turn right, no wall means step forward.',
+    },
+    celebrate: 'Your strategy worked again! Same rule, new maze.',
+  },
+  unplugged: {
+    title: 'Hand on the wall',
+    host: 'bunny',
+    intro: 'Let’s try a wall rule for real!',
+    activity: {
+      type: 'talkCard',
+      activity: 'With a grown-up, walk around a room with one hand on the wall. Walk until something is in front of you, then turn.',
+      picture: 'hand',
+      question: 'Did one simple rule get you all the way round? Where else could a rule like that help?',
+      tip: 'A strategy is a rule you can use again and again. Mazes, games and even tidying up can have strategies.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

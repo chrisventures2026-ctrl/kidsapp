@@ -1,0 +1,98 @@
+/** Labs week 3 · Edit the Python · Strand C · Word: Syntax.
+ *  Big idea: edit either side; the blocks and the Python stay in sync. */
+import { c, maze, sixLessons } from '../build.js';
+
+export default sixLessons('labs-w03', {
+  word: {
+    title: 'Syntax',
+    host: 'pip',
+    intro: 'Python is strict about how code is written. A missing bracket or colon can stop a whole program.',
+    activity: {
+      type: 'wordCard',
+      word: 'Syntax',
+      picture: 'abc',
+      sentence: 'Syntax is the spelling and grammar rules of code, like brackets after a function name and a colon after a loop.',
+    },
+    celebrate: 'Syntax is now in your Lab Log word list.',
+  },
+  watch: {
+    title: 'Spot the syntax slip',
+    host: 'pip',
+    intro: 'This program runs correctly. Look closely at how each line is written. Then decide which line below Python could not read.',
+    activity: {
+      type: 'codeLab',
+      mode: 'read',
+      prompt: 'Read the program, then compare it with the lines below.',
+      starter: 'for i in range(3):\n    step()\nturn_left()\nstep()',
+      checks: [],
+      robot: maze(['....', '...G', 'S...']),
+      question: 'Which line breaks Python’s syntax rules?',
+      choices: [c('ok-step', 'step()', 'check'), c('bad-turn', 'turn left()', 'cross'), c('ok-loop', 'for i in range(3):', 'repeat')],
+      correct: ['bad-turn'],
+      hint: 'Function names in Pip’s Python use an underscore instead of a space.',
+      explain: 'turn left() has a space in the name. Python reads that as two separate words, so it cannot run it. The correct name is turn_left().',
+    },
+    celebrate: 'You noticed a one-character difference.',
+  },
+  try: {
+    title: 'Edit and watch blocks',
+    host: 'pip',
+    intro: 'Edit the Python and watch the blocks below it update. You can also tap blocks and watch the Python change. Finish the path to the goal.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Add lines so Pip reaches the goal. Watch the blocks change as you type.',
+      starter: 'for i in range(3):\n    step()\nturn_right()\nstep()',
+      checks: [{ call: 'reach_goal' }],
+      robot: maze(['S...#', '###.#', '###.G']),
+      hint: 'After the second step down, Pip needs to turn to face the goal and take one more step.',
+      explain: 'Three steps, a right turn, two steps, a left turn and one more step reach the goal. Every line you typed also became a block.',
+    },
+    celebrate: 'You wrote Python and saw it as blocks.',
+  },
+  fix: {
+    title: 'The missing colon',
+    host: 'pip',
+    intro: 'I typed this loop too quickly and Python cannot read it. Read the message calmly, then fix the syntax and run it again.',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Fix the syntax so the loop runs and Pip reaches the goal.',
+      starter: 'for i in range(4)\n    step()',
+      checks: [{ call: 'reach_goal' }],
+      robot: maze(['S...G']),
+      hint: 'Every for line ends with the same punctuation mark before its indented body.',
+      explain: 'A for line needs a colon at the end. With for i in range(4): Python knows the indented line belongs to the loop.',
+    },
+    celebrate: 'You read the message and fixed the syntax.',
+  },
+  project: {
+    title: 'Write an if',
+    host: 'duck',
+    intro: 'This loop walks Pip forward five times, but there is a wall in the way. Add an if so Pip turns right when a wall is ahead and steps forward otherwise.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Inside the loop, use if wall_ahead(): to turn right, and else: to step.',
+      starter: 'for i in range(5):\n    step()',
+      checks: [{ call: 'reach_goal' }],
+      robot: maze(['S..#', '##.#', '##G#']),
+      hint: 'Indent the if and else by four spaces inside the loop, and indent their bodies by four more.',
+      explain: 'The loop checks for a wall each time. When the wall is ahead Pip turns right, and the other times Pip steps, so it reaches the goal.',
+    },
+    celebrate: 'You wrote a decision inside a loop.',
+  },
+  unplugged: {
+    title: 'Punctuation matters',
+    host: 'logic',
+    intro: 'People can often read text with mistakes in it. Computers usually cannot.',
+    activity: {
+      type: 'talkCard',
+      activity: 'Write one sentence where moving a single comma changes the meaning, like “Let’s eat, friends” and “Let’s eat friends”. Read both versions aloud.',
+      picture: 'abc',
+      question: 'Why do you think computers are stricter about syntax than people are?',
+      tip: 'People guess what you meant. A computer follows exactly what you wrote, so clear syntax matters.',
+    },
+    celebrate: 'You talked about why syntax matters.',
+  },
+});

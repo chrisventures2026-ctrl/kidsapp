@@ -1,0 +1,92 @@
+/** Builders week 26 · Boxes for numbers · Strand C · Word: Variable.
+ *  Big idea: variables store values (read-only Python, step through and watch the boxes). */
+import { c, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w26', {
+  word: {
+    title: 'Variable',
+    host: 'logic',
+    intro: 'Here is a new word: variable. A variable is a named box that stores a value.',
+    activity: { type: 'wordCard', word: 'Variable', picture: 'box', sentence: 'A variable is a named box that stores a value.' },
+    celebrate: 'You learned a coding word!',
+  },
+  watch: {
+    title: 'Watch the box',
+    host: 'pip',
+    intro: 'I will run my code one line at a time. Watch the box called apples change.',
+    activity: {
+      type: 'codeLab',
+      mode: 'step',
+      prompt: 'Step through each line. Watch the apples box.',
+      starter: 'apples = 3\napples = apples + 2\nprint(apples)',
+      checks: [{ expectVar: { name: 'apples', value: '5' } }, { expectOutput: '5' }],
+      question: 'What is in the apples box at the end?',
+      choices: [c('three', '3', 'numbers'), c('five', '5', 'numbers'), c('two', '2', 'numbers')],
+      correct: ['five'],
+      hint: 'The box starts at 3. The next line adds 2 to it.',
+      explain: 'apples starts at 3. Then 2 more go in, so the box holds 5.',
+    },
+    celebrate: 'You watched each line carefully!',
+  },
+  try: {
+    title: 'Read the boxes',
+    host: 'pip',
+    intro: 'Here are two boxes, x and y. Read the code and work out what gets printed.',
+    activity: {
+      type: 'codeLab',
+      mode: 'read',
+      prompt: 'Read the code. What does it print?',
+      starter: 'x = 4\ny = x + 3\nprint(y)',
+      checks: [],
+      question: 'What does print(y) show?',
+      choices: [c('four', '4', 'numbers'), c('seven', '7', 'numbers'), c('three', '3', 'numbers')],
+      correct: ['seven'],
+      hint: 'y gets the value in x, plus 3.',
+      explain: 'x holds 4. y holds 4 + 3, which is 7.',
+    },
+    celebrate: 'You followed the values!',
+  },
+  fix: {
+    title: 'Fix the score',
+    host: 'pip',
+    intro: 'I found 2 more shells, so my score should be 12. My code shows 8. Can you find the bug?',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Pip found 2 more shells. Make it print 12.',
+      starter: 'score = 10\nscore = score - 2\nprint(score)',
+      checks: [{ expectVar: { name: 'score', value: '12' } }, { expectOutput: '12' }],
+      hint: 'Finding more shells should make the score go up. Look at the sign.',
+      explain: 'Adding uses +. score = score + 2 makes the box hold 12.',
+    },
+    celebrate: 'You found the bug and fixed it!',
+  },
+  project: {
+    title: 'Apples for everyone',
+    host: 'duck',
+    intro: 'Each bag holds 3 apples. We need 12 apples. Change the number in one box.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Change bags so the code prints 12.',
+      starter: 'bags = 2\napples = bags * 3\nprint(apples)',
+      checks: [{ expectVar: { name: 'apples', value: '12' } }, { expectOutput: '12' }],
+      hint: 'How many bags of 3 make 12? Change only the first line.',
+      explain: 'bags = 4 makes apples = 4 * 3, which is 12. One box changed the whole answer.',
+    },
+    celebrate: 'You changed a variable and the answer changed!',
+  },
+  unplugged: {
+    title: 'Boxes at home',
+    host: 'logic',
+    intro: 'Let’s make real boxes with names!',
+    activity: {
+      type: 'talkCard',
+      activity: 'Label three cups: "buttons", "coins" and "beads". Put some things in each. Count them, then add 2 to one cup and count again.',
+      picture: 'box',
+      question: 'Where else do we keep things in boxes with names?',
+      tip: 'A variable is like a labelled box: the label stays the same, but what is inside can change.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

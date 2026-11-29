@@ -1,0 +1,118 @@
+/** Labs week 18 · Spot the trick · Strand D · Word: Axis.
+ *  Big idea: cut-off axes, cherry-picked ranges and tiny samples make charts mislead. Data made up. */
+import { c, sixLessons } from '../build.js';
+
+export default sixLessons('labs-w18', {
+  word: {
+    title: 'Axis',
+    host: 'logic',
+    intro: 'This week’s word is axis. An axis is the scale along the side or bottom of a chart. Where it starts changes what you see.',
+    activity: {
+      type: 'wordCard',
+      word: 'Axis',
+      picture: 'chart',
+      sentence: 'The axis is the scale on a chart; if it starts at 90, small gaps look huge.',
+    },
+    celebrate: 'Word added to your Word Book.',
+  },
+  watch: {
+    title: 'A cut-off axis',
+    host: 'pip',
+    intro: 'Two made-up juice brands were rated out of 100. Brand B looks far better. Look closely at where the axis starts.',
+    activity: {
+      type: 'chartLab',
+      mode: 'spotTrick',
+      prompt: 'Look at the axis before you look at the bars.',
+      title: 'Juice taste score (out of 100)',
+      data: [
+        { label: 'Brand A', value: 92 },
+        { label: 'Brand B', value: 95 },
+      ],
+      trick: 'cutAxis',
+      axisFrom: 90,
+      question: 'What makes the gap look so big?',
+      choices: [c('axis', 'The axis starts at 90', 'chart'), c('colour', 'The bar colours', 'thinking'), c('brands', 'Only two brands', 'numbers')],
+      correct: ['axis'],
+      explain: 'The scores are 92 and 95, only 3 points apart. Starting the axis at 90 makes B’s bar look more than twice as tall.',
+    },
+    celebrate: 'You read the axis first.',
+  },
+  try: {
+    title: 'Only the good months',
+    host: 'pip',
+    intro: 'A made-up bike shop says sales are always going up. Their chart shows three months. Ask what the chart leaves out.',
+    activity: {
+      type: 'chartLab',
+      mode: 'spotTrick',
+      prompt: 'Think about what is missing from this chart.',
+      title: 'Bike sales: June to August only',
+      data: [
+        { label: 'Jun', value: 40 },
+        { label: 'Jul', value: 55 },
+        { label: 'Aug', value: 70 },
+      ],
+      trick: 'cherryPick',
+      question: 'What is the trick here?',
+      choices: [c('months', 'The other months are hidden', 'chart'), c('axis', 'The axis is cut', 'chart'), c('few', 'Too few people asked', 'numbers')],
+      correct: ['months'],
+      explain: 'Summer is the busiest time for bikes. Showing only June to August hides the quiet months. Picking only the range that helps your story is cherry-picking.',
+    },
+    celebrate: 'You asked what was left out.',
+  },
+  fix: {
+    title: 'Most people agree?',
+    host: 'duck',
+    intro: 'I made a chart that says most people love my new snack. It looks convincing. Check how many people I actually asked.',
+    activity: {
+      type: 'chartLab',
+      mode: 'spotTrick',
+      prompt: 'Check the sample size before trusting the result.',
+      title: 'Do you like the new snack?',
+      data: [
+        { label: 'Yes', value: 2 },
+        { label: 'No', value: 1 },
+      ],
+      trick: 'tinySample',
+      question: 'What is the problem with this chart?',
+      choices: [c('tiny', 'Only 3 people answered', 'numbers'), c('axis', 'The axis starts too high', 'chart'), c('months', 'Months are missing', 'chart')],
+      correct: ['tiny'],
+      explain: 'Two out of three is 67%, but three people are far too few to speak for “most people”. Ask a bigger, fairer sample.',
+    },
+    celebrate: 'You checked who was asked.',
+  },
+  project: {
+    title: 'Fix the chart',
+    host: 'bunny',
+    intro: 'A made-up club says its new rule cut late arrivals sharply. The bars drop a lot. Find the trick and choose the fair fix.',
+    activity: {
+      type: 'chartLab',
+      mode: 'spotTrick',
+      prompt: 'Find the trick, then choose how to fix it.',
+      title: 'Late arrivals per month',
+      data: [
+        { label: 'Before', value: 48 },
+        { label: 'After', value: 45 },
+      ],
+      trick: 'cutAxis',
+      axisFrom: 44,
+      question: 'How would you make this chart fair?',
+      choices: [c('zero', 'Start the axis at 0', 'chart'), c('wide', 'Make the bars wider', 'thinking'), c('colour', 'Use brighter colours', 'thinking')],
+      correct: ['zero'],
+      explain: 'Late arrivals fell from 48 to 45, a small drop. Starting the axis at 0 shows the real size of the change.',
+    },
+    celebrate: 'You found the trick and fixed it.',
+  },
+  unplugged: {
+    title: 'Chart hunt',
+    host: 'logic',
+    intro: 'Real charts use tricks too.',
+    activity: {
+      type: 'talkCard',
+      activity: 'With a grown-up, look for a chart in a newspaper, a magazine or an advert. Check the axis, the range of dates and how many people were asked.',
+      picture: 'magnifying-glass',
+      question: 'Does the chart tell the whole story? What would you change?',
+      tip: 'Three questions catch most chart tricks: where does the axis start, what is left out, and how many were counted?',
+    },
+    celebrate: 'You checked a real chart.',
+  },
+});

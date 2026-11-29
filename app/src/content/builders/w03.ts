@@ -1,0 +1,90 @@
+/** Builders week 3 · Turn left, turn right · Strand C · Word: Sequence.
+ *  Big idea: turns depend on which way Pip faces. */
+import { fwd, left, maze, sixLessons } from '../build.js';
+
+export default sixLessons('builders-w03', {
+  word: {
+    title: 'Sequence',
+    host: 'logic',
+    intro: 'Here is a new word. Sequence!',
+    activity: { type: 'wordCard', word: 'Sequence', picture: 'turn-right', sentence: 'A sequence is steps in the right order.' },
+    celebrate: 'You learned a new word!',
+  },
+  watch: {
+    title: 'Which way now?',
+    host: 'pip',
+    intro: 'I step, step, then turn left. Then I step again.',
+    activity: {
+      type: 'blockCode',
+      mode: 'watch',
+      prompt: 'Pip turns left. Where will Pip stop?',
+      level: maze(['..G', '...', 'S..']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      program: [fwd(), fwd(), left(), fwd(), fwd()],
+      maxBlocks: 5,
+      hint: 'Turn your own body like Pip. Pip faces right, then turns left. Now Pip faces up.',
+      choices: [{ x: 2, y: 0 }, { x: 0, y: 0 }, { x: 1, y: 1 }],
+    },
+    celebrate: 'You turned with Pip!',
+  },
+  try: {
+    title: 'Turn the corner',
+    host: 'pip',
+    intro: 'Help me go around the corner. A turn does not move me. It only changes where I face.',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Step, turn, step to the star.',
+      level: maze(['S..', '##.', '##G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      maxBlocks: 6,
+      hint: 'Step two times. Turn right so Pip faces down. Step two more times.',
+    },
+    celebrate: 'You planned the turn!',
+  },
+  fix: {
+    title: 'The wrong turn',
+    host: 'pip',
+    intro: 'I face up this time. I turned the wrong way!',
+    activity: {
+      type: 'blockCode',
+      mode: 'fix',
+      prompt: 'Fix the turn.',
+      level: maze(['..G', '.##', '^##']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      program: [fwd(), fwd(), left(), fwd(), fwd()],
+      bugPaths: [2],
+      maxBlocks: 5,
+      hint: 'Pip faces up. To face the star, Pip must turn right.',
+    },
+    celebrate: 'You checked which way Pip faces!',
+  },
+  project: {
+    title: 'Path to the door',
+    host: 'duck',
+    intro: 'Pip wants to reach the workshop door. Plan the whole sequence. Then press Go!',
+    activity: {
+      type: 'blockCode',
+      mode: 'build',
+      prompt: 'Build a path to the star.',
+      level: maze(['S.#..', '#.#.#', '#...G']),
+      palette: ['STEP_FORWARD', 'TURN_LEFT', 'TURN_RIGHT'],
+      maxBlocks: 10,
+      hint: 'Step, turn right, step two. Then turn left and step three.',
+    },
+    celebrate: 'You planned a long sequence, one step at a time!',
+  },
+  unplugged: {
+    title: 'Robot walk',
+    host: 'bunny',
+    intro: 'Let’s be robots!',
+    activity: {
+      type: 'talkCard',
+      activity: 'A grown-up says “step”, “turn left” or “turn right”. You are the robot. Then swap!',
+      picture: 'walk',
+      question: 'When you turn around to face the other way, is your left hand still on the same side of the room?',
+      tip: 'Left and right depend on which way you face. That is why Pip turns before it steps.',
+    },
+    celebrate: 'You talked together!',
+  },
+});

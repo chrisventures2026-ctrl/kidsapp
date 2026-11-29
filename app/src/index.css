@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/700.css";
+/* Code font for Pip's Python (Labs) and the Builders code view. Latin only: code is ASCII; other scripts fall back to the system mono stack. */
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+
+/* Warm Sketchbook tokens (final/src/pip-logic-design.md §4). Fill colours carry meaning AND a shape glyph. */
+@theme {
+  --color-paper: #FCFBF7;
+  --color-sheet: #FFFFFF;
+  --color-ink: #18181B;
+  --color-ink-soft: #52525B;
+  --color-line: #E7E3D8;
+  --color-green: #22C55E;   --color-green-t: #15803D;  --color-green-wash: #ECFDF3;
+  --color-blue: #2563EB;    --color-blue-t: #1D4ED8;   --color-blue-wash: #EEF3FE;
+  --color-purple: #9333EA;  --color-purple-t: #7E22CE; --color-purple-wash: #F6EEFE;
+  --color-amber: #F59E0B;   --color-amber-t: #B45309;  --color-amber-wash: #FFF7E6;
+  --color-coral: #F43F5E;   --color-coral-t: #BE123C;  --color-coral-wash: #FFF1F3;
+  --color-teal: #0D9488;    --color-teal-t: #0F766E;   --color-teal-wash: #E9F7F5;
+  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-card: 26px;
+  --shadow-sketch: 0 4px 0 rgba(24, 24, 27, 0.10);
+}
+
+/* Division scale (CURRICULUM §1, design §4): body text and touch targets per division.
+   Set on <html data-division="…"> by App.tsx for child screens only; grown-up screens keep the defaults. */
+:root {
+  --pip-text: 20px;      /* Sprouts body ≥ 20 px */
+  --pip-tap: 64px;       /* Sprouts targets ≥ 64 pt */
+  --pip-btn-font: 21px;
+  --pip-path-bg: linear-gradient(#FFFDF7, #F7F3E8);
+  --pip-path-line: #E7E3D8;
+  --pip-fog-fill: #ECE8DE;
+  --pip-fog-ink: #A8A29E;
+  --pip-cloud: #FFFFFF;
+  --pip-accent: var(--color-green);
+  --pip-accent-t: var(--color-green-t);
+  --pip-accent-wash: var(--color-green-wash);
+  --pip-done-ink: #18181B;
+}
+:root[data-division="builders"] {
+  --pip-text: 18px;      /* Builders body ≥ 18 px */
+  --pip-tap: 56px;       /* Builders targets ≥ 56 pt */
+  --pip-btn-font: 19px;
+  --pip-accent: var(--color-blue);
+  --pip-accent-t: var(--color-blue-t);
+  --pip-accent-wash: var(--color-blue-wash);
+  --pip-done-ink: #FFFFFF;
+}
+:root[data-division="labs"] {
+  --pip-text: 17px;      /* Labs body 16–18 px */
+  --pip-tap: 48px;       /* Labs targets ≥ 44 pt */
+  --pip-btn-font: 17px;
+  --pip-path-bg: #FCFBF7;
+  --pip-path-line: #D6D2C6;
+  --pip-accent: var(--color-teal);
+  --pip-accent-t: var(--color-teal-t);
+  --pip-accent-wash: var(--color-teal-wash);
+  --pip-done-ink: #FFFFFF;
+}
+/* Labs dark "maker lab" (pip-labs-design §4). Only the Labs child screens get `.labs-dark`. */
+:root.labs-dark {
+  color-scheme: dark;
+  --color-paper: #18181B;
+  --color-sheet: #27272A;
+  --color-ink: #FCFBF7;
+  --color-ink-soft: #C4C4CC;
+  --color-line: #3F3F46;
+  --color-green-wash: #12301F;
+  --color-blue-wash: #172554;
+  --color-purple-wash: #2E1A47;
+  --color-amber-wash: #3A2A0C;
+  --color-coral-wash: #3B1520;
+  --color-teal-wash: #0F2F2C;
+  --color-green-t: #4ADE80;
+  --color-blue-t: #93C5FD;
+  --color-purple-t: #D8B4FE;
+  --color-amber-t: #FBBF24;
+  --color-coral-t: #FB7185;
+  --color-teal-t: #2DD4BF;
+  --color-teal: #0D9488;
+  --shadow-sketch: 0 4px 0 rgba(0, 0, 0, 0.45);
+  --pip-path-bg: #18181B;
+  --pip-path-line: #3F3F46;
+  --pip-fog-fill: #303036;
+  --pip-fog-ink: #71717A;
+  --pip-cloud: #3F3F46;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--pip-text); /* 20 px Sprouts · 18 px Builders · 17 px Labs */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+@layer base {
+  button { font: inherit; color: inherit; cursor: pointer; }
+}
+:focus-visible { outline: 4px solid var(--color-blue); outline-offset: 3px; }
+/* Labs: Fredoka for titles only, Nunito for body (pip-labs-design §4). */
+:root[data-division="labs"] .pip-bubble { font-family: var(--font-body); font-weight: 700; }
+:root.labs-dark .bg-ink.text-white { background: #FCFBF7; color: #18181B; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Printable graduation certificate (ParentArea, behind the parent lock). Only the certificate prints. */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  html, body, #root { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body * { visibility: hidden; }
+  .no-print { display: none !important; }
+  .pip-certificate, .pip-certificate * { visibility: visible; }
+  .pip-certificate {
+    position: absolute; left: 0; top: 0; width: 100%; max-width: none !important;
+    box-shadow: none !important; border-width: 3px !important; margin: 0 !important;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .pip-scroll { overflow: visible !important; }
+}

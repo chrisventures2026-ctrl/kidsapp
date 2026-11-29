@@ -1,0 +1,97 @@
+/** Labs week 1 · Welcome to the lab (warm-up) · Strand C · Word: Program.
+ *  Big idea: lab tools, the editor, and a review of Builders (loops, turns, variables) in Pip's Python. */
+import { c, maze, sixLessons } from '../build.js';
+
+export default sixLessons('labs-w01', {
+  word: {
+    title: 'Program',
+    host: 'pip',
+    intro: 'Welcome to Pip Labs. Here you will read, run and change real Python code. Every week starts with one word.',
+    activity: {
+      type: 'wordCard',
+      word: 'Program',
+      picture: 'computer',
+      sentence: 'A program is a set of instructions that a computer runs in order, one line at a time.',
+    },
+    celebrate: 'Program is now in your Lab Log word list.',
+  },
+  watch: {
+    title: 'Blocks become Python',
+    host: 'pip',
+    intro: 'In Builders you used blocks and saw their Python twin. Here is a block program written as Python. Read it and work out what it does before you run it.',
+    activity: {
+      type: 'codeLab',
+      mode: 'read',
+      prompt: 'Read the program. Then answer the question.',
+      starter: 'for i in range(3):\n    step()\nturn_left()\nstep()',
+      checks: [],
+      robot: maze(['....', '...G', 'S...']),
+      question: 'How many steps forward does Pip take in total?',
+      choices: [c('three', '3 steps', 'numbers'), c('four', '4 steps', 'numbers'), c('five', '5 steps', 'numbers')],
+      correct: ['four'],
+      hint: 'The loop runs step() three times. Then there is one more step() after the turn.',
+      explain: 'The loop gives 3 steps and the last line adds 1 more, so Pip steps forward 4 times.',
+    },
+    celebrate: 'You read the loop carefully before running it.',
+  },
+  try: {
+    title: 'Change one number',
+    host: 'pip',
+    intro: 'Now you can edit the code. The goal is four squares ahead, but the program stops short. Change one number and press Run.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Change one number so Pip reaches the goal.',
+      starter: 'for i in range(2):\n    step()',
+      checks: [{ call: 'reach_goal' }],
+      robot: maze(['S...G']),
+      hint: 'Count the squares between Pip and the goal. The number inside range() is how many times the loop runs.',
+      explain: 'range(4) runs the loop four times, so Pip takes four steps and lands on the goal.',
+    },
+    celebrate: 'You counted the squares and changed the right number.',
+  },
+  fix: {
+    title: 'The wrong turn',
+    host: 'pip',
+    intro: 'I wrote this program on purpose with one mistake in it. Run it and watch where I go. Then fix the line that sends me the wrong way.',
+    activity: {
+      type: 'codeLab',
+      mode: 'debug',
+      prompt: 'Fix the one line that turns Pip the wrong way.',
+      starter: 'step()\nstep()\nturn_left()\nstep()\nstep()',
+      checks: [{ call: 'reach_goal' }],
+      robot: maze(['S..#', '##.#', '##G#']),
+      hint: 'At the corner, Pip is facing right and needs to face down the page. Which turn does that?',
+      explain: 'Facing right, a right turn points Pip down the page. turn_right() fixes the path.',
+    },
+    celebrate: 'You found the bug by watching where Pip went.',
+  },
+  project: {
+    title: 'Count your experiments',
+    host: 'duck',
+    intro: 'Variables are boxes that store values, just like in Builders. This program counts experiments in the lab. Edit it so it prints the number 3.',
+    activity: {
+      type: 'codeLab',
+      mode: 'edit',
+      prompt: 'Make the program print: Experiments run: 3',
+      starter: 'experiments = 0\nexperiments = experiments + 1\nprint(f"Experiments run: {experiments}")',
+      checks: [{ expectOutput: 'Experiments run: 3' }],
+      hint: 'You can change the number that is added, or copy the middle line so it runs more than once.',
+      explain: 'The variable starts at 0. Each time a line adds to it, the stored value grows, and print shows the final value.',
+    },
+    celebrate: 'You changed a variable and checked the output yourself.',
+  },
+  unplugged: {
+    title: 'A program for people',
+    host: 'logic',
+    intro: 'Programs are not only for computers. People follow instructions every day.',
+    activity: {
+      type: 'talkCard',
+      activity: 'Write the steps for something you do every day, like making toast, as a numbered list. Ask someone to follow your steps exactly as written.',
+      picture: 'list',
+      question: 'Which step needed more detail than you expected?',
+      tip: 'Computers follow instructions exactly, so programmers write every step clearly and in the right order.',
+    },
+    celebrate: 'You wrote a program for a person.',
+  },
+});

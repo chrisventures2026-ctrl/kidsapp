@@ -1,0 +1,146 @@
+/** Labs week 7 · Balance your data · Strand D · Word: Dataset.
+ *  Big idea: balance the classes yourself (balanceGoal). Pools are deliberately unbalanced.
+ *  Try features [size, ear length, whiskers]; project sky photos [brightness, water, cold, cloud cover]. */
+import { c, sixLessons } from '../build.js';
+
+const ex = (id: string, label: string, classId: string, features: number[], picture: string = id) => ({
+  ...c(id, label, picture),
+  classId,
+  features,
+});
+
+export default sixLessons('labs-w07', {
+  word: {
+    title: 'Dataset',
+    host: 'logic',
+    intro: 'A model learns only from the examples it is given. The whole collection of examples has a name.',
+    activity: {
+      type: 'wordCard',
+      word: 'Dataset',
+      picture: 'data',
+      sentence: 'A dataset is all the examples a model learns from, and a balanced dataset has a fair number of each class.',
+    },
+    celebrate: 'Dataset is now in your Lab Log word list.',
+  },
+  watch: {
+    title: 'A lopsided dataset',
+    host: 'logic',
+    intro: 'Watch what happens when one class has far more examples than the others.',
+    activity: {
+      type: 'scene',
+      frames: [
+        { picture: 'data', say: 'This pet dataset has 12 dogs, 2 cats and 2 rabbits.' },
+        { picture: 'cat', say: 'A new cat arrives. Among its three closest examples, two are dogs, simply because there are so many dogs.' },
+        { picture: 'dog', say: 'The model answers dog. It found a pattern, but the pattern mostly says that dogs are common.' },
+        { picture: 'list', say: 'Now the dataset has 6 dogs, 6 cats and 6 rabbits. The same cat lands closest to other cats.' },
+        { picture: 'check', say: 'Balancing the dataset did not change the code. It changed what the model learned from.' },
+      ],
+    },
+    celebrate: 'You saw how the data shapes the model.',
+  },
+  try: {
+    title: 'Balance the pets',
+    host: 'logic',
+    intro: 'The pool has many more dogs than cats or rabbits. Choose your training examples so the balance meter shows every class with the same number. Then train and test.',
+    activity: {
+      type: 'trainModel',
+      prompt: 'Pick training examples until every class is balanced, then train and test.',
+      classes: [c('dog', 'Dog', 'dog'), c('cat', 'Cat', 'cat'), c('rabbit', 'Rabbit', 'rabbit')],
+      pool: [
+        ex('dog-1', 'Dog, big', 'dog', [8, 4, 2], 'dog'),
+        ex('dog-2', 'Dog, small', 'dog', [4, 4, 2], 'dog'),
+        ex('dog-3', 'Puppy', 'dog', [3, 5, 2], 'puppy'),
+        ex('dog-4', 'Dog, sleepy', 'dog', [6, 4, 2], 'dog'),
+        ex('dog-5', 'Dog, spotty', 'dog', [6, 5, 2], 'dog'),
+        ex('dog-6', 'Dog, fluffy', 'dog', [5, 4, 3], 'dog'),
+        ex('dog-7', 'Dog, long ears', 'dog', [5, 6, 2], 'dog'),
+        ex('dog-8', 'Dog, tiny', 'dog', [3, 4, 2], 'dog'),
+        ex('cat-1', 'Cat, striped', 'cat', [3, 3, 9], 'cat'),
+        ex('cat-2', 'Cat, black', 'cat', [3, 3, 8], 'cat'),
+        ex('cat-3', 'Kitten', 'cat', [2, 3, 8], 'cat'),
+        ex('rabbit-1', 'Rabbit, white', 'rabbit', [2, 9, 5], 'rabbit'),
+        ex('rabbit-2', 'Rabbit, brown', 'rabbit', [3, 9, 5], 'rabbit'),
+        ex('rabbit-3', 'Rabbit, lop ears', 'rabbit', [3, 8, 4], 'rabbit'),
+      ],
+      tests: [
+        ex('test-dog', 'Dog', 'dog', [6, 4, 2], 'dog'),
+        ex('test-cat', 'Cat', 'cat', [3, 4, 7], 'cat'),
+        ex('test-rabbit', 'Rabbit', 'rabbit', [3, 8, 5], 'rabbit'),
+      ],
+      minPerClass: 3,
+      balanceGoal: true,
+      explain: 'With three of each pet, no class wins just by being common. Using every dog would make the model lean towards answering dog.',
+    },
+    celebrate: 'You balanced the dataset yourself.',
+  },
+  fix: {
+    title: 'Fix the dataset',
+    host: 'logic',
+    intro: 'My habitat dataset has 20 sea animals, 3 sky animals and 2 farm animals. The model keeps answering sea. The code is fine, so the fix is in the data.',
+    activity: {
+      type: 'tapChoice',
+      prompt: 'Tap every change that would make the dataset more balanced.',
+      choices: [
+        c('add-small', 'Add sky and farm examples', 'bird'),
+        c('trim-big', 'Use fewer sea examples', 'whale'),
+        c('add-sea', 'Add more sea examples', 'fish'),
+        c('rename', 'Rename the classes', 'tag'),
+      ],
+      correct: ['add-small', 'trim-big'],
+      explain: 'Adding examples to the small classes or using fewer from the large class both even out the counts. Collecting more small-class examples is usually better, because the model keeps more to learn from.',
+    },
+    celebrate: 'You fixed the data, not the code.',
+  },
+  project: {
+    title: 'A balanced sky model',
+    host: 'duck',
+    intro: 'Build a four-class sky model: sunny, rainy, cloudy and snowy. The pool has lots of sunny photos and only a few of the others. Balance your dataset, then use the confusion matrix to check every class.',
+    activity: {
+      type: 'trainModel',
+      prompt: 'Balance the four classes, train, then read the confusion matrix.',
+      classes: [c('sunny', 'Sunny', 'sun'), c('rainy', 'Rainy', 'rain'), c('cloudy', 'Cloudy', 'cloud'), c('snowy', 'Snowy', 'snow')],
+      pool: [
+        ex('sun-1', 'Clear noon sky', 'sunny', [10, 0, 2, 0], 'sun'),
+        ex('sun-2', 'Bright morning', 'sunny', [9, 0, 3, 1], 'sunny'),
+        ex('sun-3', 'Sunny beach day', 'sunny', [10, 0, 1, 1], 'beach'),
+        ex('sun-4', 'Sunny park', 'sunny', [9, 1, 2, 1], 'park'),
+        ex('sun-5', 'Hot afternoon', 'sunny', [10, 0, 0, 0], 'sun'),
+        ex('sun-6', 'Blue sky', 'sunny', [9, 0, 2, 2], 'sunny'),
+        ex('sun-7', 'Sunny city', 'sunny', [9, 0, 3, 1], 'city'),
+        ex('rain-1', 'Heavy rain', 'rainy', [3, 9, 4, 8], 'rain'),
+        ex('rain-2', 'Light drizzle', 'rainy', [4, 7, 4, 7], 'rainy'),
+        ex('rain-3', 'Thunderstorm', 'rainy', [2, 10, 4, 9], 'storm'),
+        ex('cloud-1', 'Grey sky', 'cloudy', [5, 1, 4, 9], 'cloud'),
+        ex('cloud-2', 'Overcast morning', 'cloudy', [5, 2, 4, 8], 'cloudy'),
+        ex('cloud-3', 'Windy and grey', 'cloudy', [6, 1, 5, 8], 'wind'),
+        ex('snow-1', 'Falling snow', 'snowy', [6, 5, 10, 7], 'snow'),
+        ex('snow-2', 'Snowy field', 'snowy', [8, 3, 10, 5], 'snowman'),
+        ex('snow-3', 'Snowy mountain', 'snowy', [7, 4, 9, 6], 'mountain'),
+      ],
+      tests: [
+        ex('test-sun', 'Sunny garden', 'sunny', [9, 0, 2, 1], 'sun'),
+        ex('test-rain', 'Rainy street', 'rainy', [3, 8, 4, 8], 'rain'),
+        ex('test-cloud', 'Cloudy hills', 'cloudy', [5, 1, 4, 8], 'cloud'),
+        ex('test-snow', 'Snowy roof', 'snowy', [7, 4, 9, 6], 'snow'),
+      ],
+      minPerClass: 3,
+      showMatrix: true,
+      balanceGoal: true,
+      explain: 'A balanced dataset gives every kind of sky a fair chance. The confusion matrix confirms the model works for each class, not only for the common one.',
+    },
+    celebrate: 'You built a balanced model and checked every class.',
+  },
+  unplugged: {
+    title: 'What is on the shelf?',
+    host: 'logic',
+    intro: 'Every collection is a kind of dataset.',
+    activity: {
+      type: 'talkCard',
+      activity: 'Count the kinds of books on a shelf, or the kinds of songs in a playlist you share. Make a quick tally of each kind.',
+      picture: 'books',
+      question: 'If a computer learned only from this collection, what would it know a lot about, and what would it miss?',
+      tip: 'Datasets reflect the people who collected them. Noticing what is missing is the first step to a fairer model.',
+    },
+    celebrate: 'You checked a real dataset for balance.',
+  },
+});
