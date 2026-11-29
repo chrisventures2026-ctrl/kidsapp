@@ -272,6 +272,7 @@ export const WeekSchema = z.object({
   strands: z.array(StrandSchema).min(1),
   bigIdea: text,
   aiLink: text.optional(),
+  goal: text.optional(),
   word: z.object({ text, picture: pictureId, meaning: text }).nullable(),
   lessons: z.array(LessonSchema),
 });

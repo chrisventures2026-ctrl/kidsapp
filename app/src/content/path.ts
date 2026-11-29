@@ -29,6 +29,7 @@ import w22 from './sprouts/w22.js';
 import w23 from './sprouts/w23.js';
 import w24 from './sprouts/w24.js';
 import { AI_LINKS } from './aiLinks.js';
+import { WEEK_GOALS } from './weekGoals.js';
 import { AUTHORED_B1 } from './builders/b1.js';
 import { AUTHORED_B2 } from './builders/b2.js';
 import { AUTHORED_B3 } from './builders/b3.js';
@@ -236,6 +237,7 @@ function toWeek(division: DivisionId, section: SectionId, [n, title, kind, stran
     strands: strands === 'All' ? [...ALL] : strands,
     bigIdea,
     aiLink: AI_LINKS[id],
+    goal: WEEK_GOALS[id],
     word: word ? { text: word[0], picture: word[1], meaning: word[2] } : null,
     lessons: AUTHORED[id] ?? [],
   };

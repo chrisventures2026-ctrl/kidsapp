@@ -9,7 +9,7 @@ data in [`src/content/`](../src/content/); adding or changing a week needs no sc
 2. [Writing a week](#writing-a-week)
 3. [Authoring helpers](#authoring-helpers)
 4. [The 24 activity types](#the-24-activity-types)
-5. [Why it matters for AI](#why-it-matters-for-ai)
+5. [Week goal and why it matters for AI](#week-goal-learning-objective)
 6. [Copy rules by division](#copy-rules-by-division)
 7. [Pictures](#pictures)
 8. [Running the validator](#running-the-validator)
@@ -350,6 +350,16 @@ No score. Rules: unique answer ids.
 Saved to the Lab Log on the device as `{fields:[{id,label,text}], checklist:[{item,checked}]}`. Rules: unique field
 ids; field labels within limit. Allowed as Labs lesson 6.
 
+## Week goal (learning objective)
+
+Every week has one goal in [`weekGoals.ts`](../src/content/weekGoals.ts), written for the child: "You will …". Pip
+says it in the speech bubble when the week opens ("… Start with the word!") and keeps it there all week ("… Next: Try
+it."). It replaces the old "Six little lessons this week". Write it from what the six lessons actually do. The
+grown-up note stays in `path.ts` as `bigIdea`.
+
+Rules (`GOAL_LIMITS`, checked by the validator): starts with "You will", one sentence, at most 16 words (Sprouts),
+20 (Builders) or 24 (Labs); banned words apply.
+
 ## Why it matters for AI
 
 Every week has one line in [`aiLinks.ts`](../src/content/aiLinks.ts) that tells the child how the week's idea is
@@ -448,7 +458,7 @@ All 96 weeks exist. To replace or add a week's lessons:
    - Sprouts: import it in `path.ts` and add `'sprouts-w05': w05` to `AUTHORED`.
    - Builders: add it to `AUTHORED_B1` / `B2` / `B3` in `builders/b1.ts` / `b2.ts` / `b3.ts`.
    - Labs: add it to `AUTHORED_L1` / `L2` / `L3` in `labs/l1.ts` / `l2.ts` / `l3.ts`.
-4. Write its "Why it matters for AI" line in [`aiLinks.ts`](../src/content/aiLinks.ts) (see [Why it matters for AI](#why-it-matters-for-ai)).
+4. Write its goal in [`weekGoals.ts`](../src/content/weekGoals.ts) and its "Why it matters for AI" line in [`aiLinks.ts`](../src/content/aiLinks.ts) (see [Why it matters for AI](#why-it-matters-for-ai)).
 5. Run `npm run validate:content`, then `npm run dev` and play the week.
 6. Regenerate [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
 

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppStore } from '../data/store';
 import { content } from '../content';
 import { AI_LINKS } from '../content/aiLinks';
+import { WEEK_GOALS } from '../content/weekGoals';
 import WeekStop from '../screens/WeekStop';
 
 afterEach(cleanup);
@@ -54,5 +55,31 @@ describe('why it matters for AI', () => {
     });
     render(<WeekStop weekId="sprouts-w07" />);
     expect(screen.getAllByText(`All six done! ${AI_LINKS['sprouts-w07']}`).length).toBeGreaterThan(0);
+  });
+});
+
+describe('learning objective on the week screen', () => {
+  it('every week has its own "You will …" goal', () => {
+    for (const w of content.allWeeks) expect(w.goal, w.id).toMatch(/^You will /);
+    const goals = Object.values(WEEK_GOALS);
+    expect(new Set(goals).size).toBe(goals.length);
+  });
+
+  it('Pip opens the week with the goal, then says where to start', async () => {
+    await child();
+    render(<WeekStop weekId="sprouts-w22" />);
+    expect(screen.getAllByText(`${WEEK_GOALS['sprouts-w22']} Start with the word!`).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Six little lessons this week/)).toBeNull();
+  });
+
+  it('keeps the goal in view mid-week, next to the next lesson', async () => {
+    await child(); // week 1 is this child's current week (later weeks are still fog)
+    const week = content.getWeek('sprouts-w01')!;
+    act(() => {
+      // Finished two days ago, so the one-new-lesson-a-day pacing note does not replace the bubble.
+      useAppStore.setState({ results: [{ lessonId: week.lessons[0]!.id, weekId: week.id, hintsUsed: 0, attempts: 1, finishedAt: Date.now() - 2 * 86_400_000 }] });
+    });
+    render(<WeekStop weekId="sprouts-w01" />);
+    expect(screen.getAllByText(new RegExp(`^${WEEK_GOALS['sprouts-w01']} Next: `)).length).toBeGreaterThan(0);
   });
 });

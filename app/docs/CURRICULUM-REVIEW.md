@@ -96,7 +96,7 @@ Gaps worth filling:
 | Weeks that open by recalling an earlier week | 14 of 96 (review, project and graduation weeks only) |
 | Spacing of recall | Checkpoints every 11–12 weeks; practice pockets appear only after mistakes |
 | Word of the week | Recognition only: the child hears and says the word, but is never asked to recall it later outside checkpoints |
-| Learning objectives | Each week has a written big idea, but it is only stored in the content. Children and grown-ups never see it |
+| Learning objectives | Fixed: each week now has a goal for the child ("You will …", `weekGoals.ts`) that Pip says when the week opens. The grown-up big idea is still not shown in the Parent area |
 
 ### Recommendations, in order of value
 

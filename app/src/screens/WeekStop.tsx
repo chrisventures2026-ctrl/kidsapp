@@ -67,8 +67,10 @@ export default function WeekStop({ weekId }: { weekId: string }) {
   if (!week || week.lessons.length === 0) hello = 'Pip is still building this stop. Let’s play another one!';
   else if (doneCount >= week.lessons.length) hello = week.aiLink ? `All six done! ${week.aiLink}` : 'All six done! You can replay any lesson.';
   else if (!canNew) hello = PACING;
-  else if (doneCount === 0) hello = division === 'labs' ? 'Six lessons this week. Start with the word of the week.' : 'Six little lessons this week. Start with the word!';
-  else hello = `${division === 'labs' ? 'Six lessons this week' : 'Six little lessons this week'}. Next: ${next ? KIND_META[next.kind].name : 'any one you like'}.`;
+  // The week's learning objective leads, so the child knows what the week is for; then what to do next.
+  else if (doneCount === 0)
+    hello = `${week.goal ?? (division === 'labs' ? 'Six lessons this week.' : 'Six little lessons this week.')} ${division === 'labs' ? 'Start with the word of the week.' : 'Start with the word!'}`;
+  else hello = `${week.goal ?? (division === 'labs' ? 'Six lessons this week.' : 'Six little lessons this week.')} Next: ${next ? KIND_META[next.kind].name : 'any one you like'}.`;
   useAutoSpeak(hello, [weekId]);
 
   if (!p) return null;

@@ -33,6 +33,9 @@ export const AI_LINK_LIMITS: Record<DivisionId, { sentences: number; words: numb
   labs: { sentences: 3, words: 45 },
 };
 
+/** Week learning objective ("You will …"): one sentence, at most this many words. */
+export const GOAL_LIMITS: Record<DivisionId, number> = { sprouts: 16, builders: 20, labs: 24 };
+
 export const COPY_LIMITS: Record<DivisionId, { labelWords: number; introSentences: number; titleWords: number }> = {
   sprouts: { labelWords: 5, introSentences: 2, titleWords: 5 },
   builders: { labelWords: 5, introSentences: 3, titleWords: 5 },
@@ -562,6 +565,15 @@ export function validateContent(content: ContentApi, opts: ValidateOptions = {})
       if (sentences(w.aiLink) > ai.sentences) out.push(`${w.id}: aiLink has more than ${ai.sentences} sentences (${div})`);
       if (words(w.aiLink) > ai.words) out.push(`${w.id}: aiLink has more than ${ai.words} words (${div})`);
       out.push(...itemCopyProblems({ aiLink: w.aiLink }, `${w.id} aiLink`, div));
+    }
+    // Learning objective (content/weekGoals.ts): one sentence Pip says on the week screen.
+    const gl = GOAL_LIMITS[div];
+    if (!w.goal) out.push(`${w.id}: missing goal (content/weekGoals.ts)`);
+    else {
+      if (!/^You will /.test(w.goal)) out.push(`${w.id}: goal should start with "You will"`);
+      if (sentences(w.goal) > 1) out.push(`${w.id}: goal must be one sentence`);
+      if (words(w.goal) > gl) out.push(`${w.id}: goal has more than ${gl} words (${div})`);
+      out.push(...itemCopyProblems({ goal: w.goal }, `${w.id} goal`, div));
     }
     if (w.word && w.lessons[0]?.activity.type === 'wordCard' && w.lessons[0].activity.word !== w.word.text)
       out.push(`${w.id}: word lesson teaches "${w.lessons[0].activity.word}" but week word is "${w.word.text}"`);

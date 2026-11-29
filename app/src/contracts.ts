@@ -137,6 +137,8 @@ export interface Week {
   /** "Why it matters for AI": how this week's idea is used in AI, in the child's words (content/aiLinks.ts).
    *  Shown on the week screen from the start, and spoken again when all six lessons are done. */
   aiLink?: string;
+  /** Learning objective in the child's words ("You will …", content/weekGoals.ts). Pip says it on the week screen. */
+  goal?: string;
   word: WordOfWeek | null;
   /** Exactly 6 lessons in LESSON_ORDER when authored; [] means "not built yet" (shown as fog). */
   lessons: Lesson[];
