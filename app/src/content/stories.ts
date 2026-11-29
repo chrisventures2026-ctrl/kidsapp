@@ -131,7 +131,8 @@ for (const p of PromptPlaceEnum.options) {
     title: `A day ${L.title}`,
     pages: [
       { picture: L.pic, text: L.arrive.replace('{n}', 'Everyone') },
-      { picture: L.midPic, text: L.middle.replace('{n}', 'Everyone') },
+      // {n} can sit mid-sentence ("…and {n} waves to a bus"), so only capitalise it at the start.
+      { picture: L.midPic, text: L.middle.replace(/^\{n\}/, 'Everyone').replace('{n}', 'everyone') },
       { picture: 'happy', text: 'What a lovely day out.' },
     ],
   };

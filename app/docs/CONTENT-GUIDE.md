@@ -9,14 +9,15 @@ data in [`src/content/`](../src/content/); adding or changing a week needs no sc
 2. [Writing a week](#writing-a-week)
 3. [Authoring helpers](#authoring-helpers)
 4. [The 24 activity types](#the-24-activity-types)
-5. [Copy rules by division](#copy-rules-by-division)
-6. [Pictures](#pictures)
-7. [Running the validator](#running-the-validator)
-8. [Adding a week](#adding-a-week)
-9. [Placement items](#placement-items)
-10. [Checkpoints](#checkpoints)
-11. [Stories](#stories)
-12. [Regenerating the curriculum map](#regenerating-the-curriculum-map)
+5. [Why it matters for AI](#why-it-matters-for-ai)
+6. [Copy rules by division](#copy-rules-by-division)
+7. [Pictures](#pictures)
+8. [Running the validator](#running-the-validator)
+9. [Adding a week](#adding-a-week)
+10. [Placement items](#placement-items)
+11. [Checkpoints](#checkpoints)
+12. [Stories](#stories)
+13. [Regenerating the curriculum map](#regenerating-the-curriculum-map)
 
 ## How content is organised
 
@@ -349,6 +350,21 @@ No score. Rules: unique answer ids.
 Saved to the Lab Log on the device as `{fields:[{id,label,text}], checklist:[{item,checked}]}`. Rules: unique field
 ids; field labels within limit. Allowed as Labs lesson 6.
 
+## Why it matters for AI
+
+Every week has one line in [`aiLinks.ts`](../src/content/aiLinks.ts) that tells the child how the week's idea is
+used in AI. It shows as a card on the week screen from the first visit (with a read-aloud button), and Pip says it
+again when all six lessons are done ("All six done! …"). The validator requires one for every built week.
+
+| | Sprouts | Builders | Labs |
+|---|---|---|---|
+| Sentences | ≤ 2 | ≤ 2 | ≤ 3 |
+| Words | ≤ 20 | ≤ 30 | ≤ 45 |
+
+Write what is true today, in the child's words. Coding weeks link to how people build and check AI (code, loops,
+tests, debugging). AI never "thinks", and Pip and friends are compared with machines, never presented as AI.
+Sprouts introduces the word in week 1: "AI is a kind of computer that learns."
+
 ## Copy rules by division
 
 Limits (`COPY_LIMITS` in `validate.ts`). "Labels" are choice labels, sort items and baskets, promptLab slot labels,
@@ -432,8 +448,9 @@ All 96 weeks exist. To replace or add a week's lessons:
    - Sprouts: import it in `path.ts` and add `'sprouts-w05': w05` to `AUTHORED`.
    - Builders: add it to `AUTHORED_B1` / `B2` / `B3` in `builders/b1.ts` / `b2.ts` / `b3.ts`.
    - Labs: add it to `AUTHORED_L1` / `L2` / `L3` in `labs/l1.ts` / `l2.ts` / `l3.ts`.
-4. Run `npm run validate:content`, then `npm run dev` and play the week.
-5. Regenerate [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
+4. Write its "Why it matters for AI" line in [`aiLinks.ts`](../src/content/aiLinks.ts) (see [Why it matters for AI](#why-it-matters-for-ai)).
+5. Run `npm run validate:content`, then `npm run dev` and play the week.
+6. Regenerate [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
 
 A week with no entry in `AUTHORED` has `lessons: []` and shows as fog. Adding a whole new activity type needs a
 contract change (`contracts.ts`), a zod schema (`schema.ts`), a component in `src/lessons/` and its registry entry,

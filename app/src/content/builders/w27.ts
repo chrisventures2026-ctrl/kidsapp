@@ -50,7 +50,7 @@ export default sixLessons('builders-w27', {
       tests: [
         ex('test-mouse', 'Mouse', 'plain', [6, 0, 1], 'mouse'),
         ex('test-zebra', 'New zebra', 'stripy', [2, 8, 9], 'zebra'),
-        ex('test-ladybug', 'Ladybug', 'plain', [9, 0, 1], 'ladybug'),
+        ex('test-ladybug', 'Ladybird', 'plain', [9, 0, 1], 'ladybug'),
       ],
       minPerClass: 3,
       explain: 'The model found a pattern in your examples: lots of stripes means stripy. It guesses from the 3 most similar examples.',

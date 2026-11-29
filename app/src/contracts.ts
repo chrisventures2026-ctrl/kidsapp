@@ -134,6 +134,9 @@ export interface Week {
   kind: WeekKind;
   strands: Strand[];
   bigIdea: string;
+  /** "Why it matters for AI": how this week's idea is used in AI, in the child's words (content/aiLinks.ts).
+   *  Shown on the week screen from the start, and spoken again when all six lessons are done. */
+  aiLink?: string;
   word: WordOfWeek | null;
   /** Exactly 6 lessons in LESSON_ORDER when authored; [] means "not built yet" (shown as fog). */
   lessons: Lesson[];

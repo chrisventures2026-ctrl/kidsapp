@@ -28,6 +28,7 @@ import w21 from './sprouts/w21.js';
 import w22 from './sprouts/w22.js';
 import w23 from './sprouts/w23.js';
 import w24 from './sprouts/w24.js';
+import { AI_LINKS } from './aiLinks.js';
 import { AUTHORED_B1 } from './builders/b1.js';
 import { AUTHORED_B2 } from './builders/b2.js';
 import { AUTHORED_B3 } from './builders/b3.js';
@@ -190,7 +191,7 @@ const SECTIONS: { id: SectionId; division: DivisionId; title: string; ages: stri
       [18, 'Spot the trick', 'regular', ['D'], ['Axis', 'chart', 'The scale along the side of a chart.'], 'Cut-off axes, cherry-picked ranges, tiny samples'],
       [19, 'Made-up answers', 'regular', ['L'], ['Hallucination', 'cross', 'A confident answer that is not true.'], 'Fluent is not true; check against fact cards'],
       [20, 'Prompts for research', 'regular', ['L'], ['Source', 'books', 'Where a piece of information comes from.'], 'Ask for sources, then check them'],
-      [21, 'Real or AI? deeper', 'regular', ['M'], ['Synthetic', 'computer', 'Made by a computer to look real.'], 'Clues in labelled AI-made images (never real people)'],
+      [21, 'Real or AI? A closer look', 'regular', ['M'], ['Synthetic', 'computer', 'Made by a computer to look real.'], 'Clues in labelled AI-made images (never real people)'],
       [22, 'Who is responsible?', 'regular', ['M'], ['Responsibility', 'hands', 'Being the one who answers for a choice.'], 'Write a short argument and weigh trade-offs'],
       [23, 'Data detective report', 'project', ['D', 'M'], null, 'Find and fix a misleading chart and explain it'],
       [24, 'Checkpoint week', 'checkpoint', 'All', null, 'Review, checkpoint, practice pockets'],
@@ -234,6 +235,7 @@ function toWeek(division: DivisionId, section: SectionId, [n, title, kind, stran
     kind,
     strands: strands === 'All' ? [...ALL] : strands,
     bigIdea,
+    aiLink: AI_LINKS[id],
     word: word ? { text: word[0], picture: word[1], meaning: word[2] } : null,
     lessons: AUTHORED[id] ?? [],
   };

@@ -65,7 +65,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
 
   let hello: string;
   if (!week || week.lessons.length === 0) hello = 'Pip is still building this stop. Let’s play another one!';
-  else if (doneCount >= week.lessons.length) hello = 'All six done! You can replay any lesson.';
+  else if (doneCount >= week.lessons.length) hello = week.aiLink ? `All six done! ${week.aiLink}` : 'All six done! You can replay any lesson.';
   else if (!canNew) hello = PACING;
   else if (doneCount === 0) hello = division === 'labs' ? 'Six lessons this week. Start with the word of the week.' : 'Six little lessons this week. Start with the word!';
   else hello = `${division === 'labs' ? 'Six lessons this week' : 'Six little lessons this week'}. Next: ${next ? KIND_META[next.kind].name : 'any one you like'}.`;
@@ -135,6 +135,23 @@ export default function WeekStop({ weekId }: { weekId: string }) {
             </div>
           )}
         </div>
+
+        {week.aiLink && (
+          <section
+            data-testid="ai-link"
+            aria-label="Why it matters for AI"
+            className="mx-4 mb-4 flex items-center gap-3 rounded-card border-[2.5px] border-ink bg-amber-wash p-3 pr-4 shadow-sketch md:mx-8"
+          >
+            <span className="grid h-[56px] w-[56px] shrink-0 place-items-center rounded-[16px] border-[2.5px] border-ink bg-sheet" aria-hidden="true">
+              <Picture id="robot" size={40} label="" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[15px] font-extrabold tracking-wide text-amber-t uppercase">Why it matters for AI</div>
+              <p className="m-0 text-[18px] leading-snug font-bold">{week.aiLink}</p>
+            </div>
+            <SpeakButton text={week.aiLink} label="Hear why it matters for AI" />
+          </section>
+        )}
 
         <ol className="pip-stagger m-0 grid list-none grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
           {week.lessons.map((l, i) => {

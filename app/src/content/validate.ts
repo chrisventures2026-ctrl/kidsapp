@@ -26,6 +26,13 @@ const words = (s: string) => s.trim().split(/\s+/).length;
  * Division-aware copy limits (Sprint 6). Labels = Choice labels, promptLab slot labels, writeUp field labels.
  * Lesson titles stay ≤ 5 words in Sprouts and Builders, ≤ 8 in Labs.
  */
+/** "Why it matters for AI" line per week: short enough to be read aloud on the week screen. */
+export const AI_LINK_LIMITS: Record<DivisionId, { sentences: number; words: number }> = {
+  sprouts: { sentences: 2, words: 20 },
+  builders: { sentences: 2, words: 30 },
+  labs: { sentences: 3, words: 45 },
+};
+
 export const COPY_LIMITS: Record<DivisionId, { labelWords: number; introSentences: number; titleWords: number }> = {
   sprouts: { labelWords: 5, introSentences: 2, titleWords: 5 },
   builders: { labelWords: 5, introSentences: 3, titleWords: 5 },
@@ -548,6 +555,14 @@ export function validateContent(content: ContentApi, opts: ValidateOptions = {})
       out.push(...activityProblems(l.activity, where, div, w.section, opts));
       out.push(...itemCopyProblems({ title: l.title, intro: l.intro, celebrate: l.celebrate, activity: l.activity }, where, div));
     });
+    // "Why it matters for AI" (content/aiLinks.ts): every built week has one, short enough to read aloud.
+    const ai = AI_LINK_LIMITS[div];
+    if (!w.aiLink) out.push(`${w.id}: missing aiLink (content/aiLinks.ts)`);
+    else {
+      if (sentences(w.aiLink) > ai.sentences) out.push(`${w.id}: aiLink has more than ${ai.sentences} sentences (${div})`);
+      if (words(w.aiLink) > ai.words) out.push(`${w.id}: aiLink has more than ${ai.words} words (${div})`);
+      out.push(...itemCopyProblems({ aiLink: w.aiLink }, `${w.id} aiLink`, div));
+    }
     if (w.word && w.lessons[0]?.activity.type === 'wordCard' && w.lessons[0].activity.word !== w.word.text)
       out.push(`${w.id}: word lesson teaches "${w.lessons[0].activity.word}" but week word is "${w.word.text}"`);
   }

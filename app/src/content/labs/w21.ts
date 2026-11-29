@@ -1,4 +1,4 @@
-/** Labs week 21 · Real or AI? deeper · Strand M · Word: Synthetic.
+/** Labs week 21 · Real or AI? A closer look · Strand M · Word: Synthetic.
  *  Big idea: clues in labelled, bundled AI-made images (FR-24). Never real people: animals, places and objects only. */
 import { c, sixLessons } from '../build.js';
 

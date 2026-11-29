@@ -290,7 +290,7 @@ function Basket({
 const SAY: Record<Label, () => string> = {
   Apple: () => "Pip is sure: it's an apple!",
   Uncertain: () => "Pip is not sure. Maybe it's an apple?",
-  'Not Apple': () => "Pip thinks it's not an apple.",
+  'Not Apple': () => "Pip's guess: not an apple.",
 };
 
 /** Teal confidence meter with three faces (Sprouts read faces, not numbers). */
@@ -319,7 +319,7 @@ function TestPanel({
         <span className="font-display text-[24px] font-semibold">{said}</span>
         <SpeakButton text={said} speak={speak} />
       </div>
-      <div className="w-full" aria-label={`How sure is Pip? ${verdict === 'Apple' ? 'very sure' : verdict === 'Uncertain' ? 'not sure' : 'thinks not'}`} role="meter" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+      <div className="w-full" aria-label={`How sure is Pip? ${verdict === 'Apple' ? 'very sure' : verdict === 'Uncertain' ? 'not sure' : 'guesses not'}`} role="meter" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
         <div className="relative h-10 overflow-hidden rounded-full border-[2.5px] border-ink bg-[#F1EEE6]">
           <div className="h-full border-r-[2.5px] border-ink bg-teal" style={{ width: `${Math.max(3, percent)}%` }} />
           {showPercent && (

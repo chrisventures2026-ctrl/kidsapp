@@ -158,7 +158,7 @@ Strands: C Code · D Data & learning · L AI language · M AI & me.
 | 18 | Spot the trick | regular | Axis | D | `wordCard` | `chartLab` | `chartLab` | `chartLab` | `chartLab` | `talkCard` |
 | 19 | Made-up answers | regular | Hallucination | L | `wordCard` | `factCheck` | `factCheck` | `factCheck` | `promptLab` | `talkCard` |
 | 20 | Prompts for research | regular | Source | L | `wordCard` | `promptLab` | `promptLab` | `factCheck` | `factCheck` | `talkCard` |
-| 21 | Real or AI? deeper | regular | Synthetic | M | `wordCard` | `scene` | `tapChoice` | `tapChoice` | `sort` | `talkCard` |
+| 21 | Real or AI? A closer look | regular | Synthetic | M | `wordCard` | `scene` | `tapChoice` | `tapChoice` | `sort` | `talkCard` |
 | 22 | Who is responsible? | regular | Responsibility | M | `wordCard` | `scene` | `rubric` | `rubric` | `writeUp` | `talkCard` |
 | 23 | Data detective report | project | – | D M | `wordCard` | `chartLab` | `chartLab` | `chartLab` | `writeUp` | `talkCard` |
 | 24 | Checkpoint week | checkpoint | – | C D L M | `wordCard` | `codeLab` | `chartLab` | `codeLab` | `factCheck` | `talkCard` |

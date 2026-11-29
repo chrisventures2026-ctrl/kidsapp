@@ -77,7 +77,7 @@ export default sixLessons('builders-w08', {
       ],
       tests: [
         ex('penguin', 'Penguin', 'bird', [1, 1, 0, 0]),
-        ex('ladybug', 'Ladybug', 'not-bird', [0, 0, 0, 1]),
+        ex('ladybug', 'Ladybird', 'not-bird', [0, 0, 0, 1]),
         ex('test-owl', 'Another owl', 'bird', [1, 1, 0, 1], 'owl'),
       ],
       minPerClass: 3,

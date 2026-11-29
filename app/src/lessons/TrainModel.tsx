@@ -83,7 +83,7 @@ export default function TrainModel({ activity, host, onComplete, speak, division
     setPhase('test');
     play('grow');
     setTrainings((n) => n + 1);
-    speak('Pip found a pattern in your examples. Let us test it.');
+    speak("Pip found a pattern in your examples. Let's test it.");
   };
   const finish = () => {
     saveWork?.({

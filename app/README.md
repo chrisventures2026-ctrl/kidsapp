@@ -113,6 +113,7 @@ The link is HTTPS, so the service worker, Add to Home Screen and offline mode al
 | [docs/CURRICULUM-MAP.md](docs/CURRICULUM-MAP.md) | Generated table of all 96 weeks and the activity type of every lesson |
 | [docs/DECISIONS-AND-ASSUMPTIONS.md](docs/DECISIONS-AND-ASSUMPTIONS.md) | What was decided, what was assumed, what still needs the founder or counsel |
 | [docs/STATUS.md](docs/STATUS.md) | What is done, what is placeholder, known gaps, next steps |
+| [docs/CURRICULUM-REVIEW.md](docs/CURRICULUM-REVIEW.md) | Content team: repetition, knowledge flow, active recall, and the "Why it matters for AI" lines |
 
 Product source documents (one level up, read-only for the build): [`../docs/CURRICULUM.md`](../docs/CURRICULUM.md)
 (source of truth for the path), [`../final/src/pip-logic-requirements.md`](../final/src/pip-logic-requirements.md),
