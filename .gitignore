@@ -1,0 +1,7 @@
+# macOS and editor files
+.DS_Store
+.idea/
+
+# Dependencies and build output (the app has its own app/.gitignore too)
+node_modules/
+dist/
