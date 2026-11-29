@@ -17,6 +17,9 @@ export const VOICE_LABEL: Record<VoiceChoice, string> = {
   device: 'Device voice',
 };
 
+/** What Pip says when someone picks a voice (path screen) or presses "Hear Pip" (Parent area). */
+export const VOICE_SAMPLE = "Hi! I'm Pip. Let's find the pattern together.";
+
 /** Same sentence, same key: straight quotes, single spaces, no space at the ends. */
 export function tidySentence(s: string): string {
   return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();

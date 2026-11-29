@@ -4,7 +4,8 @@
  * - Recorded voice first: every sentence the app can say is pre-rendered in two voices (public/voice/<voice>/, made
  *   by scripts/voice/). A text plays from recordings only when every one of its sentences has a file; otherwise
  *   (a sentence with a number or a child's answer in it, files not reachable, audio blocked) the whole text is read
- *   by the device voice, so one text never switches voice halfway. A grown-up picks the voice (ProfileSettings.voice).
+ *   by the device voice, so one text never switches voice halfway. The child picks the voice on the path screen
+ *   (ProfileSettings.voice; Warm by default).
  * - Device voice as backup: picks the best on-device English voice (local voices first, so it keeps working offline; "Enhanced"/"Premium"
  *   voices preferred). Rate and pitch follow the division: slower and a little brighter for Sprouts.
  * - A grown-up can make the voice slower or faster (ProfileSettings.voiceSpeed).
