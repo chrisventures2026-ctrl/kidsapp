@@ -10,6 +10,7 @@
  */
 import type { DivisionId, LessonResult, Profile, Week, WeekStatus } from '../contracts';
 import { currentWeekId, graduation, weekStatus } from './pathEngine';
+import { allWeeksOpen } from '../devFlags';
 
 export const DIVISION_ORDER: readonly DivisionId[] = ['sprouts', 'builders', 'labs'];
 
@@ -50,7 +51,9 @@ export function scopedProfile(profile: Profile, divisionId: DivisionId, all: Wee
 /** Week status inside the week's own division (glowing stop never jumps to another division). */
 export function divisionWeekStatus(week: Week, profile: Profile, results: LessonResult[], all: Week[]): WeekStatus {
   const weeks = divisionWeeks(week.division, all);
-  return weekStatus(week, scopedProfile(profile, week.division, all), results, weeks);
+  const s = weekStatus(week, scopedProfile(profile, week.division, all), results, weeks);
+  // Demo/testing switch (?unlock=all): weeks ahead are open instead of fog.
+  return s === 'fog' && allWeeksOpen() ? 'open' : s;
 }
 
 /** The glowing "next" stop inside a division, or null when every built week there is done (or none is built). */

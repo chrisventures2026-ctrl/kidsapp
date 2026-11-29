@@ -19,6 +19,7 @@ import { POCKET_ASK } from './PracticePocket';
 import { speak } from '../ui/speech';
 import { play } from '../ui/sound';
 import { useIdle } from '../ui/motion';
+import { allWeeksOpen } from '../devFlags';
 
 // CSS variables so the Labs dark theme and division colours restyle the map (index.css).
 const INK = 'var(--color-ink)';
@@ -102,6 +103,9 @@ export default function PathMap() {
   const wordBook = useAppStore((s: AppState) => s.wordBook);
   const savedWork = useAppStore((s: AppState) => s.savedWork);
   const updateSettings = useAppStore((s: AppState) => s.updateSettings);
+  const moveToDivision = useAppStore((s: AppState) => s.moveToDivision);
+  /** ?unlock=all: every week open, and the division strip jumps straight to that division (testing and demos). */
+  const demo = allWeeksOpen();
   const divisionId = useDivision();
   const streak = useLabsStreak();
   const sproutsDone = useGraduated('sprouts');
@@ -443,13 +447,20 @@ export default function PathMap() {
       {otherDivisions.map((dv) => {
         const later = content.divisions.findIndex((d) => d.id === dv.id) > divisionIndex;
         const been = (dv.id === 'sprouts' && (sproutsDone || sproutPlants.length > 0)) || (dv.id === 'builders' && (buildersDone || workshopParts(garden, all).length > 0));
-        const say = later
+        const say = demo
+          ? `${dv.title}, ages ${dv.ages}: demo mode, tap to open this part of the path.`
+          : later
           ? `${dv.title}, ages ${dv.ages}: further along the path.`
           : been
             ? `${dv.title}, ages ${dv.ages}: where you have been.`
             : `${dv.title}, ages ${dv.ages}: earlier on the path. A grown-up can open it for you.`;
         const onTap = () => {
-          if (!later && been) go(dv.id === 'sprouts' ? { name: 'garden' } : { name: 'workshop' });
+          if (demo) {
+            play('whoosh');
+            void moveToDivision(p.id, dv.id).catch(() => {
+              /* storage blocked: stay where we are */
+            });
+          } else if (!later && been) go(dv.id === 'sprouts' ? { name: 'garden' } : { name: 'workshop' });
           else {
             setNote(say);
             speak(say);
@@ -461,17 +472,17 @@ export default function PathMap() {
             type="button"
             role="listitem"
             onClick={onTap}
-            aria-label={`${say}${!later && been ? ` Tap to see ${dv.id === 'sprouts' ? "Pip's Garden" : "Pip's Workshop"}.` : ''}`}
+            aria-label={`${say}${!demo && !later && been ? ` Tap to see ${dv.id === 'sprouts' ? "Pip's Garden" : "Pip's Workshop"}.` : ''}`}
             data-division-strip={dv.id}
             className={`flex min-h-[var(--pip-tap,64px)] flex-1 items-center gap-3 rounded-[20px] border-[2.5px] border-dashed px-4 py-2 text-left ${
-              later || !been ? 'border-[var(--pip-fog-ink)] bg-[var(--pip-fog-fill)] text-ink-soft' : 'border-ink bg-sheet'
+              demo ? 'border-ink bg-sheet' : later || !been ? 'border-[var(--pip-fog-ink)] bg-[var(--pip-fog-fill)] text-ink-soft' : 'border-ink bg-sheet'
             }`}
           >
-            <span className="text-[26px]" aria-hidden="true">{later ? '☁️' : !been ? '↩️' : dv.id === 'sprouts' ? '🌱' : '⚙️'}</span>
+            <span className="text-[26px]" aria-hidden="true">{demo ? '🔓' : later ? '☁️' : !been ? '↩️' : dv.id === 'sprouts' ? '🌱' : '⚙️'}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-extrabold tracking-wider uppercase">{later ? 'Coming up' : been ? 'Been there' : 'Earlier on the path'}</span>
+              <span className="block text-[13px] font-extrabold tracking-wider uppercase">{demo ? 'Demo · open' : later ? 'Coming up' : been ? 'Been there' : 'Earlier on the path'}</span>
               <span className="block font-display text-[19px] leading-tight font-semibold">{dv.title}</span>
-              <span className="block text-[14px] font-bold">ages {dv.ages}{!later && been ? (dv.id === 'sprouts' ? ' · the view from the Workshop' : " · Pip's Workshop") : ''}</span>
+              <span className="block text-[14px] font-bold">ages {dv.ages}{!demo && !later && been ? (dv.id === 'sprouts' ? ' · the view from the Workshop' : " · Pip's Workshop") : ''}</span>
             </span>
           </button>
         );
@@ -528,6 +539,14 @@ export default function PathMap() {
           ref={wrapRef}
           className={`pip-scroll relative min-h-0 flex-1 overflow-y-auto rounded-card border-[2.5px] border-ink shadow-sketch ${pathBg}`}
         >
+          {demo && (
+            <div
+              data-testid="demo-badge"
+              className="sticky top-2 z-10 mx-auto mt-2 w-fit rounded-full border-2 border-ink bg-amber-wash px-4 py-1 text-[14px] font-extrabold shadow-sketch"
+            >
+              🔓 Demo mode: every week is open · switch divisions below
+            </div>
+          )}
           <svg viewBox={`0 0 ${layout.W} ${layout.H}`} width="100%" role="group" aria-label={`${division.title} path`} className="block">
             <path d={d} fill="none" stroke="var(--pip-path-line)" strokeWidth={30} strokeLinecap="round" />
             <path d={d} fill="none" stroke={INK} strokeWidth={3} strokeDasharray="2 14" strokeLinecap="round" />

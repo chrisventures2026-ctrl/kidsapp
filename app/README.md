@@ -60,6 +60,33 @@ every child's progress (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#indexedd
 Safari can clear site data for web pages that are not added to the Home Screen. Tell families to add the app to the
 Home Screen and to use the backup file (Parent area › Data & privacy).
 
+## Testing and demos: open every week
+
+Add `?unlock=all` to the URL (for example `http://localhost:5173/?unlock=all`). While it is on:
+
+- every week is open on the path map (no fog), in every division,
+- "one new lesson a day" and the session timer do not stop play,
+- the strip under the path ("Demo · open") moves the child to Sprouts, Builders or Labs, so all 96 weeks can be
+  reached from one profile,
+- a "Demo mode" label shows on the path map.
+
+The device remembers the setting, so reloads keep it. `?unlock=off` turns it off. It is stored as one
+localStorage key (`pip.unlockAll`), not with any child's data, and progress is recorded as normal. An iPad Home Screen
+app has its own storage: open the Home Screen app once with `?unlock=all` as well. Code: [`src/devFlags.ts`](src/devFlags.ts).
+
+## Sharing a demo link (Cloudflare quick tunnel)
+
+To show the app to someone outside your network without deploying it, use a temporary HTTPS link:
+
+```bash
+npm run build && npm run preview -- --port 4173        # terminal 1: the production build
+cloudflared tunnel --url http://localhost:4173          # terminal 2: prints https://<random>.trycloudflare.com
+```
+
+Share `https://<random>.trycloudflare.com/?unlock=all`. The link works only while both commands run and the Mac is
+awake, and it changes each time `cloudflared` starts. `vite.config.ts` allows `*.trycloudflare.com` hosts for this.
+The link is HTTPS, so the service worker, Add to Home Screen and offline mode all work through it.
+
 ## Folder map
 
 | Path | What is in it |

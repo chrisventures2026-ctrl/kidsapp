@@ -25,6 +25,7 @@ import type {
   WeeklySummary,
   WeekStatus,
 } from '../contracts';
+import { allWeeksOpen } from '../devFlags';
 
 /** The plants that can grow in Pip's Garden (picture registry keys). */
 export const PLANTS: readonly PictureId[] = [
@@ -143,7 +144,7 @@ export function currentWeekId(profile: Profile, results: LessonResult[], all: We
  * whose status is already 'done'.
  */
 export function canStartNewLesson(profile: Profile, results: LessonResult[], now: number): boolean {
-  if (!profile.settings.oneNewLessonPerDay) return true;
+  if (!profile.settings.oneNewLessonPerDay || allWeeksOpen()) return true; // ?unlock=all: no pacing in demos
   const today = startOfLocalDay(now);
   // Next local midnight via setDate, so 23- and 25-hour DST days are handled.
   const end = new Date(today);

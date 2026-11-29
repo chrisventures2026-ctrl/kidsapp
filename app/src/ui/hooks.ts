@@ -3,6 +3,7 @@ import type { AppState, DivisionId, PracticePocket, Profile, StreakState } from 
 import { useAppStore } from '../data/store';
 import { graduation, practicePockets } from '../data/pathEngine';
 import { profileDivision } from '../data/division';
+import { allWeeksOpen } from '../devFlags';
 import { computeLabsStreak, streakEnabled } from '../data/streak';
 import { content } from '../content';
 import type { PipLook } from './Characters';
@@ -66,7 +67,8 @@ export function useWindDown(): WindDown {
     const t = window.setInterval(() => setNow(Date.now()), 10_000);
     return () => window.clearInterval(t);
   }, []);
-  const minutes = p?.settings.timerMinutes ?? 0;
+  // ?unlock=all (demos and testing): the session timer never sends the child to rest.
+  const minutes = allWeeksOpen() ? 0 : p?.settings.timerMinutes ?? 0;
   if (!minutes || !started) return { timeUp: false, almost: false };
   const left = started + minutes * 60_000 - now;
   return { timeUp: left <= 0, almost: left > 0 && left <= 120_000 };

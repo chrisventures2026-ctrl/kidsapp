@@ -43,5 +43,9 @@ export default defineConfig({
       },
     },
   },
+  // Demo sharing: Vite only answers requests for localhost/LAN hosts; also allow Cloudflare quick-tunnel links
+  // (`cloudflared tunnel --url http://localhost:4173`, see README "Sharing a demo link").
+  server: { allowedHosts: ['.trycloudflare.com'] },
+  preview: { allowedHosts: ['.trycloudflare.com'] },
   test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'] },
 });
