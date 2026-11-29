@@ -13,7 +13,24 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      workbox: { globPatterns: ['**/*.{js,css,html,woff,woff2,svg,png,json,mp3}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff,woff2,svg,png,json,mp3}'],
+        // Recorded voice (public/voice, ~70 MB per voice) is not precached: each sentence is kept the first time it
+        // plays, so lessons a child has heard read aloud offline afterwards. Anything else falls back to the device voice.
+        globIgnores: ['voice/**'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/voice\/[a-z]+\/[0-9a-z]+\.mp3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pip-voice', expiration: { maxEntries: 20000 }, rangeRequests: true, cacheableResponse: { statuses: [0, 200] } },
+          },
+          {
+            urlPattern: ({ url }) => /\/voice\/[a-z]+\/keys\.json$/.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'pip-voice-keys' },
+          },
+        ],
+      },
       manifest: {
         name: 'Pip & Logic',
         short_name: 'Pip & Logic',

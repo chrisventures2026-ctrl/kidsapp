@@ -113,6 +113,7 @@ const settingsSchema = z.object({
   pinnedAt: z.number().optional(),
   sounds: z.boolean().optional(),
   voiceSpeed: z.enum(['slow', 'normal', 'fast']).optional(),
+  voice: z.enum(['heart', 'bella', 'device']).optional(),
 });
 
 const savedWorkSchema = z.object({

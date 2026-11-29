@@ -63,7 +63,7 @@ Status key: **Built** as recommended · **Partly** built · **Differs** from the
 | A3 | Stack: Vite + React + TS + Tailwind v4 + Zustand. SPEC.md's Next.js and paywall are superseded |
 | A4 | Scope: T1 first (Sprouts weeks 1–4), then more Sprouts weeks; Builders/Labs as titles only. **Overtaken**: Phase 2 authored all Builders and Labs weeks |
 | A5 | Lesson text written by Claude from CURRICULUM §3/§10, a draft for the content team (C5/C7). Now applies to all 576 lessons |
-| A6 | Audio: device voice (`speechSynthesis`) until recorded audio exists. The parent-lock question is never spoken |
+| A6 | Audio: recorded computer voice (Kokoro-82M, Apache-2.0, rendered offline; voices `af_heart` and `af_bella` chosen by the founder on 2026-11-29 from an audition), with the device voice (`speechSynthesis`) as backup for lines that cannot be pre-recorded. The parent-lock question is never spoken or recorded |
 | A7 | Art: emoji and simple inline SVG placeholders until an illustrator delivers. Characters are drawn shapes, never "AI" |
 | A8 | Stories: a small set of pre-written stories (41) in content; the 768-story build-time pipeline is not run |
 | A9 | React 18 (not 19) for stability; TypeScript 7 |
@@ -129,6 +129,6 @@ Status key: **Built** as recommended · **Partly** built · **Differs** from the
 | Content review of all 576 draft lessons | Written by Claude (A5). Needs a teacher review per division (C5, C7, Q9). Questions raised during the build: Sprouts week 2 tagged Data (feeds the S1 Data pocket) — intended? Sprouts week 13 Try it has no Repeat button — intended? `writeUp` in Builders weeks 32/36 needs a reading-level review |
 | Story and answer-bank review | FR-36 / Labs FR-20 require a reviewer sign-off per story and answer; there is no sign-off field yet |
 | Art | Emoji placeholders for 384 picture ids; characters are simple drawn shapes; Labs dark mode keeps ink-outlined characters |
-| Audio | Device voice only (A6); recorded audio or a reviewed computer voice (Q2) |
+| Audio | Computer voice recorded (A6), not yet reviewed by ear line by line; a human voice actor is still an option (Q2) |
 | Real-iPad test | Safari / Home Screen install, offline, storage persistence, WebKit run, accessibility audit (M4) |
 | Business model, languages, book mapping | Q1, Q8, Q6 |

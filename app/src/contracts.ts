@@ -232,6 +232,9 @@ export interface ProfileSettings {
   sounds?: boolean;
   /** Read-aloud speed on top of the division's own pace (ui/speech.ts). Absent = 'normal'. */
   voiceSpeed?: 'slow' | 'normal' | 'fast';
+  /** Who reads aloud: a recorded Pip voice ('heart' warm, 'bella' lively) or the device's own voice
+   *  (ui/voiceLines.ts). Absent = 'heart'. */
+  voice?: 'heart' | 'bella' | 'device';
 }
 
 export interface LessonResult {
