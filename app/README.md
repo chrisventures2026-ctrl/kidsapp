@@ -90,7 +90,8 @@ The link is HTTPS, so the service worker, Add to Home Screen and offline mode al
 ## Pip's recorded voice
 
 Every sentence the app can read aloud is pre-recorded in two voices, **Pip (warm)** and **Pip (lively)**, in
-`public/voice/<voice>/`. A grown-up picks one under Parent area › Settings › Voice (or "Device voice"). A text whose
+`public/voice/<voice>/`. Pip (warm) is the default; the child switches with **Pip's voice: Warm / Lively** on the path
+screen (saved per child). A text whose
 sentences are all recorded plays from the files; anything else (a number or a child's answer in it, or a file not
 reachable offline) is read by the device voice. **After changing lesson text, record the new lines**: see
 [`scripts/voice/README.md`](scripts/voice/README.md). The test `src/ui/voice.test.ts` fails until every line has a file.

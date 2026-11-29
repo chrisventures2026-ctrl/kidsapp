@@ -308,6 +308,13 @@
   ]
  },
  {
+  "key": "1ibcx5b",
+  "text": "🔊 Pip's voice",
+  "from": [
+   "src/screens/PathMap.tsx"
+  ]
+ },
+ {
   "key": "1rcmwpa",
   "text": "🔓 Demo mode: every week is open · switch divisions below",
   "from": [
@@ -17265,8 +17272,8 @@
   "text": "Hi!",
   "from": [
    "content:sprouts-w01",
-   "src/screens/ParentArea.tsx",
-   "src/screens/WhoIsPlaying.tsx"
+   "src/screens/WhoIsPlaying.tsx",
+   "src/ui/voiceLines.ts"
   ]
  },
  {
@@ -18670,8 +18677,8 @@
   "key": "1081ls9",
   "text": "I'm Pip.",
   "from": [
-   "src/screens/ParentArea.tsx",
-   "src/screens/WhoIsPlaying.tsx"
+   "src/screens/WhoIsPlaying.tsx",
+   "src/ui/voiceLines.ts"
   ]
  },
  {
@@ -21557,7 +21564,7 @@
   "key": "1ypr36q",
   "text": "Let's find the pattern together.",
   "from": [
-   "src/screens/ParentArea.tsx"
+   "src/ui/voiceLines.ts"
   ]
  },
  {
@@ -22276,6 +22283,13 @@
   "text": "Little Sprouts",
   "from": [
    "content:divisions"
+  ]
+ },
+ {
+  "key": "1749py8",
+  "text": "Lively",
+  "from": [
+   "src/screens/PathMap.tsx"
   ]
  },
  {
@@ -30287,6 +30301,13 @@
   "text": "Pip's test notes are all in one pile.",
   "from": [
    "content:labs-w33"
+  ]
+ },
+ {
+  "key": "n95xzu",
+  "text": "Pip's voice",
+  "from": [
+   "src/screens/PathMap.tsx"
   ]
  },
  {
@@ -46317,6 +46338,13 @@
   "text": "warm",
   "from": [
    "content:labs-w13"
+  ]
+ },
+ {
+  "key": "1a8od4",
+  "text": "Warm",
+  "from": [
+   "src/screens/PathMap.tsx"
   ]
  },
  {

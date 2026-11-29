@@ -16,7 +16,8 @@ import { STREAK_COPY } from '../data/streak';
 import { COLLECTION } from '../ui/TopBar';
 import { MachinePart, PartGlyph } from '../ui/Parts';
 import { POCKET_ASK } from './PracticePocket';
-import { speak } from '../ui/speech';
+import { setVoiceChoice, speak } from '../ui/speech';
+import { RECORDED_VOICES, VOICE_SAMPLE, type RecordedVoice } from '../ui/voiceLines';
 import { play } from '../ui/sound';
 import { useIdle } from '../ui/motion';
 import { allWeeksOpen } from '../devFlags';
@@ -30,6 +31,8 @@ const ACCENT = 'var(--pip-accent)';
 const ROW_H = 172;
 const HEADER_H = 96;
 const STOP_R = 42;
+
+const VOICE_NAME: Record<RecordedVoice, string> = { heart: 'Warm', bella: 'Lively' };
 
 const COPY = {
   tap: 'Tap the glowing stop!',
@@ -391,6 +394,30 @@ export default function PathMap() {
       </span>
     </div>
   );
+  /** Pip's voice, picked by the child: Warm (default) or Lively. Saved per child; Pip says hello in the new voice. */
+  const voice = p.settings.voice ?? 'heart';
+  const pickVoice = (v: RecordedVoice) => {
+    void updateSettings(p.id, { voice: v });
+    void setVoiceChoice(v).then(() => speak(VOICE_SAMPLE));
+  };
+  const voiceSwitch = (
+    <div role="group" aria-label="Pip's voice" data-testid="voice-switch" className="flex flex-wrap items-center gap-2">
+      <span className="font-display text-[18px] font-semibold" aria-hidden="true">
+        🔊 Pip's voice
+      </span>
+      {RECORDED_VOICES.map((v) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={voice === v}
+          onClick={() => pickVoice(v)}
+          className={`pip-press min-h-[var(--pip-tap,48px)] rounded-full border-[2.5px] border-ink px-4 font-display text-[18px] font-semibold ${voice === v ? 'bg-ink text-white' : 'bg-sheet'}`}
+        >
+          {VOICE_NAME[v]}
+        </button>
+      ))}
+    </div>
+  );
   const themeToggle = isLabs && (
     <button
       type="button"
@@ -511,6 +538,7 @@ export default function PathMap() {
               {shown}
             </Bubble>
           </div>
+          {voiceSwitch}
           {isLabs && streak?.restarted && (
             <p className="m-0 rounded-[18px] border-2 border-line bg-teal-wash px-4 py-3 text-[16px] font-bold" data-testid="streak-restarted">
               {STREAK_COPY.restarted}

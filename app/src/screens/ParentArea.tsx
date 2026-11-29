@@ -7,12 +7,11 @@ import { useNav } from '../nav';
 import { Avatar, avatarName } from '../ui/Avatar';
 import { Button, LockIcon } from '../ui/Button';
 import { ageLabel, startLabel, weekLabel } from '../ui/format';
-import { setSpeechDivision, setVoiceChoice, setVoiceSpeed, speak, stopSpeaking } from '../ui/speech';
-import { VOICE_LABEL, type VoiceChoice } from '../ui/voiceLines';
+import { setSpeechDivision, setVoiceSpeed, speak, stopSpeaking } from '../ui/speech';
+import { VOICE_SAMPLE } from '../ui/voiceLines';
 import { play, setSoundEnabled } from '../ui/sound';
 
 /** What "Hear Pip" says when a grown-up tries the voice speed. */
-const VOICE_SAMPLE = "Hi! I'm Pip. Let's find the pattern together.";
 import { usePrefersReducedMotion } from '../ui/hooks';
 import { STRAND_CHILD } from './PracticePocket';
 import { Certificate } from '../ui/Certificate';
@@ -429,21 +428,6 @@ export default function ParentArea({ initialTab }: { initialTab?: Tab } = {}) {
               label="Read instructions aloud automatically"
               note={selDivision === 'sprouts' ? "Recommended for children who don't read yet. Words light up as they are read." : 'Off by default for Builders and Labs: the speaker button reads anything aloud on tap, and words light up as they are read.'}
             />
-            <div className="flex flex-col gap-2" data-testid="voice-choice">
-              <Seg<VoiceChoice>
-                label="Voice"
-                value={st.voice ?? 'heart'}
-                options={(['heart', 'bella', 'device'] as const).map((v) => ({ v, label: VOICE_LABEL[v] }))}
-                onChange={(v) => {
-                  upd({ voice: v });
-                  void setVoiceChoice(v).then(hearPip);
-                }}
-              />
-              <p className="m-0 text-[15px] font-semibold text-ink-soft">
-                Pip (warm) and Pip (lively) are recorded voices. A line with a number or your child's own answer in it is
-                read by the device voice. With no internet, lines not heard before are read by the device voice too.
-              </p>
-            </div>
             <div className="flex flex-wrap items-center gap-3">
               <Seg<'slow' | 'normal' | 'fast'>
                 label="Voice speed"

@@ -104,6 +104,9 @@ that has a number or your child's own answer in it is read by the iPad's built-i
 always comes from one voice. Recordings are kept on the iPad the first time they play; with no internet, lines not
 heard before are read by the built-in voice.
 
+Your child picks Pip's voice on the path screen: **🔊 Pip's voice: Warm / Lively**. Warm is the default. Pip says
+hello in the new voice, and the choice is saved for that child.
+
 Sounds and motion: taps, right answers, Pip's steps and the end of a lesson have soft sounds (never a buzzer or an
 alarm). Pip hops along the board, a right answer bounces, "look again" gives a small wiggle, and a few slow sparkles
 float up when a lesson is finished. Young children who sit still for a few seconds see a "tap here" hand on the next
@@ -146,7 +149,6 @@ Parent area › **Settings**, per child:
 | One new lesson a day | Off (default) / On | With it on, after one new lesson Pip says "That's today's new lesson. See you tomorrow! You can replay any lesson." Replays stay open |
 | Wind-down timer | Off, 15, 30 (default), 45, 60 minutes | When time is up, the current lesson finishes and Pip says "Time to rest. Let's colour on paper!" No countdown numbers are shown. "Grown-up: keep playing" (behind the lock) starts a new session |
 | Read instructions aloud automatically | On for Sprouts, off for Builders and Labs | Speaker buttons always work; words light up as they are read |
-| Voice | Pip (warm) (default) / Pip (lively) / Device voice | The two Pip voices are recordings; "Device voice" uses the iPad's built-in voice for everything. Choosing one plays a sample |
 | Voice speed | Slower / Normal (default) / Faster | On top of each division's own pace (Sprouts is read a little slower). "Hear Pip" plays a sample |
 | Sound effects | On (default) / Off | Soft taps, chimes and Pip's footsteps. The voice is separate |
 | Reduce motion | Off by default; also follows the iPad's own Reduce Motion setting | Still pictures instead of animation, including screen changes, sparkles and graduation |

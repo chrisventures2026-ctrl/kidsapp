@@ -20,7 +20,7 @@ import * as placement from '../../src/content/placement';
 import * as stories from '../../src/content/stories';
 import { ANIMALS, COLORS, COLOR_STYLE, animalName } from '../../src/ui/Avatar';
 import { KIND_META } from '../../src/ui/lessonKinds';
-import { speechSentences, voiceKey } from '../../src/ui/voiceLines';
+import { VOICE_SAMPLE, speechSentences, voiceKey } from '../../src/ui/voiceLines';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, '..', '..');
@@ -59,12 +59,10 @@ walk(stories, 'content:stories');
 
 // ── 2. UI code ──
 // Code that is never read aloud: content and engines (handled above / no copy), the Python interpreter's messages,
-// the grown-ups' screens and the certificate. The Parent area only speaks its voice sample, added below.
+// the grown-ups' screens and the certificate. The Parent area only speaks the voice sample, added below.
 const NOT_SPOKEN_DIRS = ['content', 'engines', 'pylite'];
 const NOT_SPOKEN_FILES = ['ParentArea.tsx', 'Certificate.tsx', 'voiceLines.ts'];
-const sample = /const VOICE_SAMPLE = "([^"]+)"/.exec(readFileSync(join(APP, 'src/screens/ParentArea.tsx'), 'utf8'))?.[1];
-if (!sample) throw new Error('VOICE_SAMPLE not found in ParentArea.tsx');
-add(sample, 'src/screens/ParentArea.tsx');
+add(VOICE_SAMPLE, 'src/ui/voiceLines.ts');
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
