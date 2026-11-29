@@ -94,14 +94,21 @@ export default function FactCheck({ activity, host, onComplete, speak, division 
             <span aria-hidden="true">📇</span> Fact card
           </h3>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {factCard.map((f, i) => (
-              <li key={i} className="flex items-start gap-2 font-body" style={{ fontSize: sizes.body }}>
-                <span aria-hidden="true" className="text-green-t">
-                  ✓
-                </span>
-                {f}
-              </li>
-            ))}
+            {factCard.map((f, i) =>
+              // A line ending in ':' names the source ("Museum page …:"); it is a heading, not a checked fact.
+              f.trim().endsWith(':') ? (
+                <li key={i} className="font-body font-extrabold" style={{ fontSize: sizes.body }}>
+                  {f}
+                </li>
+              ) : (
+                <li key={i} className="flex items-start gap-2 font-body" style={{ fontSize: sizes.body }}>
+                  <span aria-hidden="true" className="text-green-t">
+                    ✓
+                  </span>
+                  {f}
+                </li>
+              ),
+            )}
           </ul>
           <button type="button" onClick={() => speak(factCard.join(' '))} aria-label="Hear the fact card" className="mt-2 rounded-full border-2 border-ink bg-sheet px-3 font-bold" style={{ minHeight: sizes.target, minWidth: sizes.target }}>
             <span aria-hidden="true">🔊</span>

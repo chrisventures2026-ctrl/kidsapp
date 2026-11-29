@@ -92,7 +92,13 @@ order and replayed any time. Mistakes are treated as debugging: there are no liv
 are unlimited.
 
 Voice: for Sprouts, instructions are read aloud automatically. For Builders and Labs, tap the speaker button to hear
-any text. You can change this per child (Parent area › Settings › Voice and motion).
+any text. While Pip reads, each word lights up on screen (follow-along reading) and the character's mouth moves. You
+can change this per child (Parent area › Settings › Voice, sound and motion).
+
+Sounds and motion: taps, right answers, Pip's steps and the end of a lesson have soft sounds (never a buzzer or an
+alarm). Pip hops along the board, a right answer bounces, "look again" gives a small wiggle, and a few slow sparkles
+float up when a lesson is finished. Young children who sit still for a few seconds see a "tap here" hand on the next
+step. Labs is quieter and calmer than Sprouts.
 
 ## Collections: Garden, Workshop, Lab Log
 
@@ -130,8 +136,10 @@ Parent area › **Settings**, per child:
 |---|---|---|
 | One new lesson a day | Off (default) / On | With it on, after one new lesson Pip says "That's today's new lesson. See you tomorrow! You can replay any lesson." Replays stay open |
 | Wind-down timer | Off, 15, 30 (default), 45, 60 minutes | When time is up, the current lesson finishes and Pip says "Time to rest. Let's colour on paper!" No countdown numbers are shown. "Grown-up: keep playing" (behind the lock) starts a new session |
-| Read instructions aloud automatically | On for Sprouts, off for Builders and Labs | Speaker buttons always work |
-| Reduce motion | Off by default; also follows the iPad's own Reduce Motion setting | Still pictures instead of gentle animation, including graduation |
+| Read instructions aloud automatically | On for Sprouts, off for Builders and Labs | Speaker buttons always work; words light up as they are read |
+| Voice speed | Slower / Normal (default) / Faster | On top of each division's own pace (Sprouts is read a little slower). "Hear Pip" plays a sample |
+| Sound effects | On (default) / Off | Soft taps, chimes and Pip's footsteps. The voice is separate |
+| Reduce motion | Off by default; also follows the iPad's own Reduce Motion setting | Still pictures instead of animation, including screen changes, sparkles and graduation |
 
 ## Placement
 

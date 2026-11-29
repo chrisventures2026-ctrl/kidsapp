@@ -6,6 +6,7 @@ import type { WeatherObservation } from '../engines/schemas';
 import { Picture } from '../ui/Picture';
 import { Chip, sizesFor, Workshop } from './bkit';
 import { DoneButton, Feedback, Prompt, Screen, useCompleteOnce } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'spinner' }>;
 
@@ -72,6 +73,7 @@ export default function Spinner({ activity, host, onComplete, speak, reducedMoti
       if (d) drawn.push(d);
     }
     if (drawn.length === 0) return;
+    play('whoosh');
     const lastDrawn = drawn[drawn.length - 1]!;
     if (firstMatch === null) setFirstMatch(drawn[0] === guess);
     // Point the wheel so the arrow (at the top) lands inside the drawn wedge.

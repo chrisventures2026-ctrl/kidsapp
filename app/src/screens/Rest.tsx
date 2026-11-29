@@ -15,7 +15,7 @@ export default function Rest() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-8 bg-[#F6F1E5] px-4 py-8 text-center">
       <div className="flex flex-col items-center gap-6 md:flex-row">
-        <Character id="pip" size={190} mood="sleepy" look={look} />
+        <Character id="pip" size={190} mood="sleepy" look={look} talk />
         <Bubble size="lg" say={SAY} className="max-w-[560px] text-left">
           {SAY}
         </Bubble>

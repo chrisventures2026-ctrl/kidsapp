@@ -4,11 +4,16 @@
  * Calm feedback: problems use amber with a ◆ glyph, never red. Targets ≥ 48px, text 16–20px.
  * Used by CodeLab, TokenLab, Rubric and WriteUp (owned by the Labs lessons stream).
  */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { CharacterId, Choice } from '../contracts';
 import { Character } from '../ui/Characters';
 import { Picture } from '../ui/Picture';
-import { SpeakerIcon } from './kit';
+import { SpokenText } from '../ui/SpokenText';
+import { useIsSpeaking } from '../ui/SpeakButton';
+import { Sparkles } from '../ui/Sparkles';
+import { play } from '../ui/sound';
+import { useMotionOff } from '../ui/motion';
+import { SpeakerIcon, TONE_SOUND } from './kit';
 
 const LAB_CSS = `
 .pip-lab {
@@ -61,12 +66,14 @@ export function LabFrame({ children, label }: { children: ReactNode; label?: str
 }
 
 export function LabSpeak({ text, speak, label = 'Read aloud' }: { text: string; speak: (t: string) => void; label?: string }) {
+  const on = useIsSpeaking(text);
   return (
     <button
       type="button"
       aria-label={label}
+      data-speaking={on ? 'true' : 'false'}
       onClick={() => speak(text)}
-      className="inline-flex h-[var(--lab-tap)] w-[var(--lab-tap)] flex-none items-center justify-center rounded-full border-2 border-[var(--lab-edge)] bg-[var(--lab-surface)] text-[var(--lab-text)]"
+      className={`pip-press inline-flex h-[var(--lab-tap)] w-[var(--lab-tap)] flex-none items-center justify-center rounded-full border-2 border-[var(--lab-edge)] text-[var(--lab-text)] ${on ? 'pip-speaking-btn bg-[var(--lab-green-wash)]' : 'bg-[var(--lab-surface)]'}`}
     >
       <SpeakerIcon size={22} />
     </button>
@@ -77,10 +84,10 @@ export function LabSpeak({ text, speak, label = 'Read aloud' }: { text: string; 
 export function LabPrompt({ text, speak, host = 'pip', title }: { text: string; speak: (t: string) => void; host?: CharacterId; title?: string }) {
   return (
     <div className={`flex items-center gap-3 px-4 py-3 ${card}`}>
-      <Character id={host} size={48} mood="happy" look="labs" />
+      <Character id={host} size={48} mood="happy" look="labs" talk />
       <div className="flex-1">
         {title && <p className="m-0 text-[14px] font-bold uppercase tracking-wide text-[var(--lab-accent-text)]">{title}</p>}
-        <p className="m-0 font-display text-[21px] font-semibold leading-snug">{text}</p>
+        <p className="m-0 font-display text-[21px] font-semibold leading-snug"><SpokenText text={text} /></p>
       </div>
       <LabSpeak text={text} speak={speak} />
     </div>
@@ -104,14 +111,20 @@ const NOTE_GLYPH: Record<NoteTone, { g: string; c: string; word: string }> = {
 /** Calm message panel (role=status). Amber for problems, green for success. */
 export function LabNote({ text, tone = 'info', speak, children, title }: { text: string; tone?: NoteTone; speak?: (t: string) => void; children?: ReactNode; title?: string }) {
   const g = NOTE_GLYPH[tone];
+  const motionOff = useMotionOff();
+  useEffect(() => {
+    const snd = TONE_SOUND[tone];
+    if (snd) play(snd);
+  }, [text, tone]);
   return (
-    <div role="status" aria-live="polite" className={`flex items-start gap-3 rounded-[16px] border-2 border-[var(--lab-edge)] px-4 py-3 ${NOTE_BG[tone]}`} data-tone={tone}>
+    <div key={`${tone}:${text}`} role="status" aria-live="polite" className={`relative flex items-start gap-3 rounded-[16px] border-2 border-[var(--lab-edge)] px-4 py-3 ${NOTE_BG[tone]} ${tone === 'oops' ? 'pip-wiggle' : tone === 'yay' ? 'pip-bounce' : 'pip-pop-in'}`} data-tone={tone}>
+      {tone === 'yay' && <Sparkles division="labs" reducedMotion={motionOff} count={5} />}
       <span className={`mt-0.5 text-[20px] leading-none ${g.c}`} aria-hidden="true">
         {g.g}
       </span>
       <div className="flex-1">
         <p className="m-0 text-[14px] font-bold uppercase tracking-wide text-[var(--lab-soft)]">{title ?? g.word}</p>
-        <p className="m-0 text-[18px] leading-snug">{text}</p>
+        <p className="m-0 text-[18px] leading-snug"><SpokenText text={text} /></p>
         {children}
       </div>
       {speak && <LabSpeak text={text} speak={speak} />}

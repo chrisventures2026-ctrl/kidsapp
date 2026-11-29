@@ -125,6 +125,19 @@ describe('profiles', () => {
     expect(s().activeProfileId).toBeNull();
   });
 
+  it('a checkpoint answer that lands after a profile switch stays with the child who gave it', async () => {
+    const a = await s().createProfile('fox', 'blue');
+    const b = await s().createProfile('owl', 'green');
+    await s().switchProfile(a.id);
+    const pending = s().recordCheckpointAnswer('q1', 'x', true);
+    // The switch to b finishes before a's write lands (state as switchProfile leaves it).
+    useAppStore.setState({ activeProfileId: b.id, checkpointAnswers: [] });
+    await pending;
+    expect(s().checkpointAnswers).toEqual([]);
+    await s().switchProfile(a.id);
+    expect(s().checkpointAnswers.map((c) => c.questionId)).toEqual(['q1']);
+  });
+
   it('deleteProfile removes the profile and its records', async () => {
     const a = await s().createProfile('fox', 'blue');
     await s().switchProfile(a.id);

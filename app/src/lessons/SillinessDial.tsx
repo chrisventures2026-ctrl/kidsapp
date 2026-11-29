@@ -4,6 +4,7 @@ import { seededRng } from '../engines/rng';
 import { nextWordDistribution, sampleIndex, SILLINESS_STOPS } from '../engines/temperature';
 import { Picture } from '../ui/Picture';
 import { BigButton, DoneButton, Feedback, Prompt, Screen, SpeakButton, useCompleteOnce } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'sillinessDial' }>;
 
@@ -41,6 +42,7 @@ export default function SillinessDial({ activity, host, onComplete, speak }: Act
 
   const turn = (s: number) => {
     setStop(s);
+    play('turn');
     setPick(null);
     speak(stopName(s));
   };

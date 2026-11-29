@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Activity, ActivityProps } from '../contracts';
 import { Picture } from '../ui/Picture';
 import { DoneButton, Feedback, LOOK_AGAIN, PictureCard, Prompt, Screen, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'sequence' }>;
 
@@ -45,6 +46,7 @@ export default function Sequence({ activity, host, onComplete, speak }: Activity
     const next = [...slots];
     next[i] = id;
     setSlots(next);
+    play('place');
     setLook([]);
     evaluate(next);
   };

@@ -6,6 +6,11 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { CharacterId } from '../contracts';
 import { Character } from '../ui/Characters';
 import { Picture } from '../ui/Picture';
+import { SpokenText } from '../ui/SpokenText';
+import { useIsSpeaking } from '../ui/SpeakButton';
+import { Sparkles } from '../ui/Sparkles';
+import { play, type SoundName } from '../ui/sound';
+import { useDivisionAttr, useMotionOff } from '../ui/motion';
 
 export const LOOK_AGAIN = "Let's look again.";
 export const MISSES_BEFORE_HINT = 2;
@@ -53,18 +58,21 @@ export function SpeakerIcon({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
       <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+      <path className="pip-wave-1" d="M16.5 8.5a5 5 0 0 1 0 7" />
+      <path className="pip-wave-2" d="M19 6a8.5 8.5 0 0 1 0 12" />
     </svg>
   );
 }
 
 export function SpeakButton({ text, speak, label = 'Hear it again' }: { text: string; speak: (t: string) => void; label?: string }) {
+  const on = useIsSpeaking(text);
   return (
     <button
       type="button"
       aria-label={label}
+      data-speaking={on ? 'true' : 'false'}
       onClick={() => speak(text)}
-      className="inline-flex h-16 w-16 flex-none items-center justify-center rounded-full border-[2.5px] border-ink bg-sheet text-ink shadow-[0_3px_0_var(--color-ink)] active:translate-y-[3px] active:shadow-none"
+      className={`inline-flex h-16 w-16 flex-none items-center justify-center rounded-full border-[2.5px] border-ink text-ink shadow-[0_3px_0_var(--color-ink)] active:translate-y-[3px] active:shadow-none ${on ? 'pip-speaking-btn bg-teal-wash' : 'bg-sheet'}`}
     >
       <SpeakerIcon />
     </button>
@@ -97,9 +105,10 @@ export function PipFigure({ size = 72, mood = 'happy' }: { size?: number; mood?:
   );
 }
 
-/** The lesson host, drawn by the shared character art (src/ui/Characters). Never floats here (no motion in lessons). */
-export function HostFace({ host, size = 72, mood }: { host: CharacterId; size?: number; mood?: 'happy' | 'think' | 'oops' }) {
-  return <Character id={host} size={size * 0.86} mood={mood ?? 'happy'} />;
+/** The lesson host, drawn by the shared character art (src/ui/Characters). It blinks and talks while its words are read;
+ *  it never floats around in lessons (motion stays where it helps: feedback, Pip's moves). */
+export function HostFace({ host, size = 72, mood, talk = true }: { host: CharacterId; size?: number; mood?: 'happy' | 'think' | 'oops' | 'cheer'; talk?: boolean }) {
+  return <Character id={host} size={size * 0.86} mood={mood ?? 'happy'} talk={talk} />;
 }
 
 /** The single instruction strip: host face + big text + speaker. Auto-speaks on mount. */
@@ -108,11 +117,14 @@ export function Prompt({ text, speak, host = 'pip', mood }: { text: string; spea
   return (
     <div className="flex items-center gap-4 rounded-card border-[2.5px] border-ink bg-sheet px-5 py-3 shadow-sketch">
       <HostFace host={host} size={64} mood={mood} />
-      <p className="m-0 flex-1 font-display text-[28px] font-semibold leading-tight">{text}</p>
+      <p className="m-0 flex-1 font-display text-[28px] font-semibold leading-tight"><SpokenText text={text} /></p>
       <SpeakButton text={text} speak={speak} />
     </div>
   );
 }
+
+/** The sound each feedback tone makes (soft; never a buzzer). */
+export const TONE_SOUND: Record<'info' | 'oops' | 'yay' | 'hint', SoundName | null> = { info: null, oops: 'tryAgain', yay: 'success', hint: 'hint' };
 
 type Tone = 'plain' | 'go' | 'blue' | 'purple' | 'amber';
 const TONE: Record<Tone, string> = {
@@ -172,13 +184,21 @@ export function Feedback({
   children?: ReactNode;
 }) {
   useSpeakOnMount(speak, text, quiet);
+  const motionOff = useMotionOff();
+  const division = useDivisionAttr();
+  useEffect(() => {
+    const snd = TONE_SOUND[tone];
+    if (snd) play(snd);
+  }, [text, tone]);
   const bg = tone === 'oops' || tone === 'hint' ? 'bg-amber-wash' : tone === 'yay' ? 'bg-green-wash' : 'bg-sheet';
+  const anim = tone === 'oops' ? 'pip-wiggle' : tone === 'yay' ? 'pip-bounce' : 'pip-pop-in';
   return (
-    <div role="status" aria-live="polite" className={`flex items-center gap-4 rounded-[22px] border-[2.5px] border-ink px-5 py-3 ${bg}`}>
-      <HostFace host={host} size={56} mood={tone === 'oops' ? 'oops' : tone === 'hint' ? 'think' : 'happy'} />
+    <div key={`${tone}:${text}`} role="status" aria-live="polite" data-tone={tone} className={`relative flex items-center gap-4 rounded-[22px] border-[2.5px] border-ink px-5 py-3 ${bg} ${anim}`}>
+      {tone === 'yay' && <Sparkles division={division} reducedMotion={motionOff} count={division === 'labs' ? 5 : 8} />}
+      <HostFace host={host} size={56} mood={tone === 'oops' ? 'oops' : tone === 'hint' ? 'think' : tone === 'yay' ? 'cheer' : 'happy'} />
       <p className="m-0 flex-1 font-display text-[24px] font-semibold leading-snug">
         {tone === 'hint' && <span className="mr-2 text-amber-t" aria-hidden="true">◆</span>}
-        {text}
+        <SpokenText text={text} />
       </p>
       <SpeakButton text={text} speak={speak} />
       {children}
@@ -200,7 +220,10 @@ export function Screen({ children }: { children: ReactNode }) {
   return <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-5 p-4 font-body text-ink">{children}</div>;
 }
 
-/** A picture card button (≥ 64px target). `state` drives a calm outline. */
+/** Each card state's little motion: picked cards pop, a right card bounces, "look again" wiggles. */
+const STATE_ANIM: Partial<Record<string, string>> = { selected: 'pip-selected-anim', right: 'pip-bounce', look: 'pip-wiggle', hint: 'pip-wiggle' };
+
+/** A picture card button (≥ 64px target). `state` drives a calm outline and a small motion. */
 export function PictureCard({
   choice,
   onClick,
@@ -239,7 +262,8 @@ export function PictureCard({
         speak?.(choice.label);
         onClick?.();
       }}
-      className={`flex min-h-[64px] min-w-[64px] flex-col items-center justify-center gap-1 rounded-card border-[2.5px] border-ink p-3 shadow-sketch ${ring}`}
+      data-state={state}
+      className={`pip-press flex min-h-[64px] min-w-[64px] flex-col items-center justify-center gap-1 rounded-card border-[2.5px] border-ink p-3 shadow-sketch ${ring} ${STATE_ANIM[state] ?? ''}`}
     >
       <Picture id={choice.picture} size={size} label={choice.label} />
       <span className="font-display text-[22px] font-semibold leading-tight">{choice.label}</span>

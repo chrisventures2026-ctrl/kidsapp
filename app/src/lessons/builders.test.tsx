@@ -486,6 +486,15 @@ describe('Builders activities', () => {
     expect(onComplete).toHaveBeenCalledWith({ hintsUsed: 0, attempts: 2, correct: false });
   });
 
+  it('FactCheck: a source heading line ending in ":" gets no ✓', () => {
+    const answer = [{ text: 'Owls hunt at night.', madeUp: false }, { text: 'Owls can talk.', madeUp: true }];
+    render(<FactCheck {...base} activity={{ type: 'factCheck', prompt: 'Check it', question: 'Owls?', answer, factCard: ['Museum page “Owls”:', 'Owls hunt at night.'], explain: 'Check.' }} speak={() => {}} onComplete={vi.fn()} />);
+    const heading = screen.getByText('Museum page “Owls”:');
+    expect(heading.tagName).toBe('LI');
+    expect(heading.textContent).not.toContain('✓');
+    expect(screen.getByText('Owls hunt at night.', { selector: 'li' }).textContent).toContain('✓');
+  });
+
   it('TeachPip edge: fair training, then red ball, tomato, penguin with %', () => {
     const onComplete = vi.fn();
     render(<TeachPip {...base} activity={{ type: 'teachPip', prompt: 'Teach Pip', mode: 'edge', explain: 'Tricky things fool Pip.', showPercent: true }} speak={() => {}} onComplete={onComplete} />);

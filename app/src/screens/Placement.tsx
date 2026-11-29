@@ -11,6 +11,7 @@ import { Avatar, avatarName } from '../ui/Avatar';
 import { startLabel } from '../ui/format';
 import { usePrefersReducedMotion } from '../ui/hooks';
 import { speak } from '../ui/speech';
+import { play } from '../ui/sound';
 
 /** A target stop counts as "ready" when at least 3 of every 4 of its items were right on the first try. */
 const PASS_RATIO = 0.75;
@@ -129,7 +130,7 @@ export default function Placement({ profileId }: { profileId: string }) {
         {header}
         <main className="pip-scroll flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto px-4 pb-8">
           <div className="flex flex-col items-center gap-5 md:flex-row">
-            <Character id="pip" size={160} look={division} />
+            <Character id="pip" size={160} look={division} talk />
             <Bubble size="lg" say={introSay} className="max-w-[560px]">{introSay}</Bubble>
           </div>
           <p className="m-0 max-w-[620px] rounded-[20px] border-2 border-line bg-sheet px-5 py-3 text-center text-[18px] font-bold text-ink-soft">
@@ -158,8 +159,10 @@ export default function Placement({ profileId }: { profileId: string }) {
             division={division}
             onComplete={(r) => {
               setPassed((m) => new Map(m).set(item.id, r.correct !== false));
-              if (i + 1 >= items.length) setStage('confirm');
-              else setI(i + 1);
+              if (i + 1 >= items.length) {
+                setStage('confirm');
+                play('celebrate');
+              } else setI(i + 1);
             }}
           />
         </main>
@@ -174,7 +177,7 @@ export default function Placement({ profileId }: { profileId: string }) {
       {header}
       <main className="pip-scroll flex flex-1 flex-col items-center gap-6 overflow-y-auto px-4 pb-8">
         <div className="flex items-center gap-4">
-          <Character id="pip" size={120} mood="cheer" look={division} />
+          <Character id="pip" size={120} mood="cheer" look={division} talk />
           <Bubble say={thanks}>{thanks}</Bubble>
         </div>
         <section className="w-full max-w-[720px] rounded-card border-[2.5px] border-ink bg-sheet p-6 shadow-sketch">

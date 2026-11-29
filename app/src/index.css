@@ -116,6 +116,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* The profile's "Reduce motion" toggle (App.tsx sets .pip-reduce on <html>): same as the device setting. */
+:root.pip-reduce *, :root.pip-reduce *::before, :root.pip-reduce *::after { animation: none !important; transition: none !important; }
 
 /* Printable graduation certificate (ParentArea, behind the parent lock). Only the certificate prints. */
 @media print {

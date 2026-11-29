@@ -47,7 +47,7 @@ export default function Garden() {
       <TopBar back={() => reset({ name: 'path' })} title={view ? 'The view from the Workshop' : "Pip's Garden"} showGarden={view} />
       <main className="pip-scroll flex-1 overflow-y-auto pb-8">
         <div className="flex items-center gap-3 px-4 pb-5 md:px-8">
-          <Character id="pip" size={100} mood="happy" float={!reduced} look={look} />
+          <Character id="pip" size={100} mood="happy" float={!reduced} look={look} talk />
           <Bubble say={hello} className="flex-1">{hello}</Bubble>
         </div>
         {view && (
@@ -63,7 +63,7 @@ export default function Garden() {
               <Picture id="seed" size={96} label="A seed waiting to grow" />
             </div>
           ) : (
-            <ul className="m-0 grid list-none grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+            <ul className="pip-stagger m-0 grid list-none grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
               {items.map((g) => {
                 const found = content.getLesson(g.lessonId);
                 const name = found ? found.lesson.title : 'a lesson';

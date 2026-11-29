@@ -4,6 +4,7 @@ import { mode, weatherCounts, WEATHER_TYPES } from '../engines/stats';
 import type { WeatherObservation } from '../engines/schemas';
 import { Picture } from '../ui/Picture';
 import { DoneButton, Feedback, LOOK_AGAIN, Prompt, Screen, SpeakButton, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'weatherCount' }>;
 
@@ -40,6 +41,7 @@ export default function WeatherCount({ activity, host, onComplete, speak }: Acti
     if (tallying) {
       if (days[i] === w) {
         speak(WORD[w]);
+        play('place', i);
         setLook(null);
         setI((n) => n + 1);
       } else {

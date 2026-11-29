@@ -152,3 +152,14 @@ describe('division looks and collections', () => {
     }
   });
 });
+
+describe('html data-division follows the content on lesson and checkpoint screens', () => {
+  it('routeDivision uses the lesson or checkpoint division, else null (the child division)', async () => {
+    const { routeDivision } = await import('../App');
+    expect(routeDivision({ name: 'lesson', lessonId: 'builders-w03-try' })).toBe('builders');
+    expect(routeDivision({ name: 'lesson', lessonId: 'sprouts-w01-word' })).toBe('sprouts');
+    expect(routeDivision({ name: 'checkpoint', sectionId: 'L1' })).toBe('labs');
+    expect(routeDivision({ name: 'lesson', lessonId: 'no-such-lesson' })).toBeNull();
+    expect(routeDivision({ name: 'path' })).toBeNull();
+  });
+});

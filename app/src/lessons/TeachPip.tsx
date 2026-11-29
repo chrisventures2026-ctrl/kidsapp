@@ -3,6 +3,7 @@ import type { Activity, ActivityProps } from '../contracts';
 import { classify, GREEN_APPLE, PENGUIN, RED_APPLE, RED_BALL, TOMATO, type Label } from '../engines/classifier';
 import { Picture } from '../ui/Picture';
 import { BigButton, DoneButton, Feedback, LOOK_AGAIN, Prompt, Screen, SpeakButton, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'teachPip' }>;
 
@@ -92,6 +93,7 @@ export default function TeachPip({ activity, host, onComplete, speak }: Activity
       return;
     }
     setLook(0);
+    play('place');
     speak(toApple ? 'Apple' : 'Not apple');
     (toApple ? setApples : setNotApples)((xs) => [...xs, it]);
     if (phase.i + 1 < phase.items.length) setPhase({ ...phase, i: phase.i + 1 });

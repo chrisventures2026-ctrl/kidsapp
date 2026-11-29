@@ -3,6 +3,7 @@ import type { Activity, ActivityProps } from '../contracts';
 import { Picture } from '../ui/Picture';
 import { Chip, ConfidenceBar, sizesFor, Workshop } from './bkit';
 import { DoneButton, Feedback, LOOK_AGAIN, Prompt, Screen, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 import { accuracyPercent, confusionMatrix, isUnbalanced, knnClassify } from './knn';
 
 type A = Extract<Activity, { type: 'trainModel' }>;
@@ -80,6 +81,7 @@ export default function TrainModel({ activity, host, onComplete, speak, division
   const train = () => {
     if (!ready) return;
     setPhase('test');
+    play('grow');
     setTrainings((n) => n + 1);
     speak('Pip found a pattern in your examples. Let us test it.');
   };

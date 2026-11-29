@@ -17,6 +17,8 @@ import { COLLECTION } from '../ui/TopBar';
 import { MachinePart, PartGlyph } from '../ui/Parts';
 import { POCKET_ASK } from './PracticePocket';
 import { speak } from '../ui/speech';
+import { play } from '../ui/sound';
+import { useIdle } from '../ui/motion';
 
 // CSS variables so the Labs dark theme and division colours restyle the map (index.css).
 const INK = 'var(--color-ink)';
@@ -116,6 +118,8 @@ export default function PathMap() {
   const currentRef = useRef<SVGGElement>(null);
   const [cols, setCols] = useState(4);
   const [note, setNote] = useState<string | null>(null);
+  /** Pre-readers who sit still get a "tap here" hand on the glowing stop (Sprouts and Builders). */
+  const idle = useIdle(divisionId === 'labs' ? Infinity : 7000);
 
   useEffect(() => {
     if (!p) reset({ name: 'who' });
@@ -207,11 +211,13 @@ export default function PathMap() {
 
   const openStop = (s: Placed) => {
     if (s.status === 'fog') {
+      play('fog');
       setNote(COPY.fog);
       speak(COPY.fog);
       return;
     }
     if (s.status === 'unbuilt') {
+      play('fog');
       setNote(COPY.unbuilt);
       speak(COPY.unbuilt);
       return;
@@ -239,7 +245,7 @@ export default function PathMap() {
   const last = pts[pts.length - 1];
   if (last && laterDivisions.length) d += ` Q${last.x} ${layout.fogStart + 20} ${layout.W / 2} ${layout.fogStart + 56}`;
 
-  const stopEl = (s: Placed) => {
+  const stopEl = (s: Placed, idx: number) => {
     const { x, y, status, week } = s;
     const fog = status === 'fog' || status === 'unbuilt';
     const isGate = week.kind === 'checkpoint';
@@ -273,7 +279,9 @@ export default function PathMap() {
         aria-label={aria}
         onClick={() => openStop(s)}
         onKeyDown={(e) => onKey(e, s)}
-        className="cursor-pointer outline-none focus-visible:[&_.ring]:stroke-blue"
+        className={`cursor-pointer outline-none focus-visible:[&_.ring]:stroke-blue ${reduced ? '' : 'pip-stop-in'}`}
+        style={reduced ? undefined : { animationDelay: `${Math.min(idx, 24) * 28}ms` }}
+        data-stop={week.id}
       >
         {/* generous invisible hit area */}
         <circle cx={x} cy={y + 14} r={66} fill="transparent" />
@@ -487,7 +495,7 @@ export default function PathMap() {
         {/* side: Pip + the one primary action */}
         <aside className="flex shrink-0 flex-col gap-3 lg:w-[340px]">
           <div className="flex items-start gap-3">
-            <Character id="pip" size={isLabs ? 84 : 96} mood={wind.almost ? 'sleepy' : 'happy'} float={!reduced} look={look} />
+            <Character id="pip" size={isLabs ? 84 : 96} mood={wind.almost ? 'sleepy' : 'happy'} float={!reduced} look={look} talk />
             <Bubble say={shown} sub={note ? undefined : subLine} className="flex-1">
               {shown}
             </Bubble>
@@ -540,6 +548,23 @@ export default function PathMap() {
 
             {layout.stops.map(stopEl)}
             {layout.pockets.map(pocketEl)}
+            {/* "You are here": Pip stands next to the glowing stop. */}
+            {(() => {
+              const cur = layout.stops.find((st) => st.status === 'current');
+              if (!cur) return null;
+              return (
+                <g aria-hidden="true" data-testid="you-are-here" transform={`translate(${cur.x + STOP_R + 10} ${cur.y - 46})`} style={{ pointerEvents: 'none' }}>
+                  <g className={reduced ? '' : 'pip-bob'}>
+                    <Character id="pip" size={46} look={look} mood="happy" />
+                  </g>
+                  {idle && !reduced && (
+                    <text className="pip-hand" x={-(STOP_R * 2 + 66)} y={62} fontSize={38} data-testid="tap-hint">
+                      👉
+                    </text>
+                  )}
+                </g>
+              );
+            })()}
 
             {laterDivisions.length > 0 && (
               <g aria-hidden="true">

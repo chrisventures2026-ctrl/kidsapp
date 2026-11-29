@@ -21,6 +21,7 @@ export function checkpointIntro(division: DivisionId, n: number): string {
   return `Section checkpoint: ${n} questions. No score and no timer: your answers help a grown-up see what to explore next.`;
 }
 import { speak } from '../ui/speech';
+import { play } from '../ui/sound';
 
 /**
  * Gentle section check (CURRICULUM §5): 3 picture questions for Sprouts. Answers are stored for grown-ups only.
@@ -53,7 +54,7 @@ export default function Checkpoint({ sectionId }: { sectionId: SectionId }) {
       <div className="paperlines flex h-full flex-col">
         <TopBar back={back} title="Checkpoint" />
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
-          <div className="flex items-center gap-4"><Character id="duck" size={140} mood="think" /><Bubble size="lg" say={msg}>{msg}</Bubble></div>
+          <div className="flex items-center gap-4"><Character id="duck" size={140} mood="think" talk /><Bubble size="lg" say={msg}>{msg}</Bubble></div>
           <Button variant="go" size="xl" onClick={back}>Back to the path</Button>
         </main>
       </div>
@@ -63,7 +64,7 @@ export default function Checkpoint({ sectionId }: { sectionId: SectionId }) {
   const dots = (
     <div className="flex items-center gap-2" aria-label={`${division === 'sprouts' ? 'Picture' : 'Question'} ${Math.min(i + 1, questions.length)} of ${questions.length}`}>
       {questions.map((qq, k) => (
-        <span key={qq.id} className={`${questions.length > 5 ? 'h-4 w-4' : 'h-5 w-5'} rounded-full border-2 border-ink ${k < i || stage === 'end' ? 'bg-ink-soft' : k === i ? 'bg-amber' : 'bg-sheet'}`} />
+        <span key={`${qq.id}:${k === i ? 'now' : k < i ? 'done' : 'todo'}`} className={`${questions.length > 5 ? 'h-4 w-4' : 'h-5 w-5'} rounded-full border-2 border-ink ${k < i || stage === 'end' ? 'bg-ink-soft' : k === i ? 'bg-amber pip-bounce' : 'bg-sheet'}`} />
       ))}
     </div>
   );
@@ -74,7 +75,7 @@ export default function Checkpoint({ sectionId }: { sectionId: SectionId }) {
       {stage === 'intro' && (
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
           <div className="flex flex-col items-center gap-5 md:flex-row">
-            <Character id="duck" size={170} float={!reduced} />
+            <Character id="duck" size={170} float={!reduced} talk />
             <Bubble size="lg" say={intro} className="max-w-[560px]">{intro}</Bubble>
           </div>
           <Button variant="go" size="xl" onClick={() => setStage('play')}>▶ Start</Button>
@@ -91,8 +92,10 @@ export default function Checkpoint({ sectionId }: { sectionId: SectionId }) {
             division={division}
             onComplete={(r) => {
               void record(q.id, r.answer ?? '', r.correct ?? false);
-              if (i + 1 >= questions.length) setStage('end');
-              else setI(i + 1);
+              if (i + 1 >= questions.length) {
+                setStage('end');
+                play('celebrate');
+              } else setI(i + 1);
             }}
           />
         </main>
@@ -100,7 +103,7 @@ export default function Checkpoint({ sectionId }: { sectionId: SectionId }) {
       {stage === 'end' && (
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
           <div className="flex flex-col items-center gap-5 md:flex-row">
-            <Character id="duck" size={170} mood="cheer" />
+            <Character id="duck" size={170} mood="cheer" talk />
             <Bubble size="lg" say={end} className="max-w-[560px]">{end}</Bubble>
           </div>
           <Button variant="go" size="xl" onClick={back}>Back to the path</Button>

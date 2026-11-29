@@ -52,11 +52,11 @@ export default function PracticePocket({ pocketId }: { pocketId: string }) {
       <TopBar back={back} title="Practice with Pip" />
       <main className="pip-scroll flex-1 overflow-y-auto px-4 pb-8 md:px-8">
         <div className="flex items-center gap-3 pb-5">
-          <Character id="pip" size={110} mood="happy" look={look} />
+          <Character id="pip" size={110} mood="happy" look={look} talk />
           <Bubble say={hello} className="flex-1">{hello}</Bubble>
         </div>
         {pocket ? (
-          <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="pip-stagger m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {pocket.lessonIds.map((id, i) => {
               const found = content.getLesson(id);
               if (!found) return null;

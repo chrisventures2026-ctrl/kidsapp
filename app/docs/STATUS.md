@@ -1,6 +1,6 @@
 # Status
 
-Snapshot of the build on **2026-11-29, re-measured 06:10 UTC after Sprint 7**. Re-run the commands below for current numbers. The running log is in [HANDOFF.md](../HANDOFF.md) and
+Snapshot of the build on **2026-11-29, re-measured after the bug-fix pass (clean `npm install`, Node 22.22)**. Re-run the commands below for current numbers. The running log is in [HANDOFF.md](../HANDOFF.md) and
 the plan in [SPRINTS.md](../SPRINTS.md).
 
 ## Measured
@@ -8,9 +8,9 @@ the plan in [SPRINTS.md](../SPRINTS.md).
 | Command | Result |
 |---|---|
 | `npx tsx scripts/validate-content.ts` | Valid. 96 weeks (all authored: Sprouts 24, Builders 36, Labs 36), 576 lessons, 76 robot/blockCode activities solved, 32 placement items, 42 checkpoint questions, 41 stories, every picture id registered |
-| `npx vitest run` | 19 files, 298 tests, 298 passing |
+| `npx vitest run` | 20 files, 316 tests, 316 passing |
 | `npx tsc --noEmit -p tsconfig.json` | 0 errors |
-| `npm run build` (validator → tsc → vite) | OK. 47 precached files (1,496 KiB); code-split, main chunk 132 KB, largest chunk 236 KB |
+| `npm run build` (validator → tsc → vite) | OK. 47 precached files (~1,500 KiB); code-split, main chunk 132 KB, largest chunk 236 KB |
 
 Activity types used (576 lessons): wordCard 96, talkCard 95, scene 54, blockCode 53, codeLab 55, tapChoice 51,
 sort 26, chartLab 18, writeUp 18, trainModel 16, promptLab 14, factCheck 11, robotBuild 10, sequence 10, teachPip 9,
@@ -42,7 +42,7 @@ weatherCount 2. Per week: [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
 | Lesson text (576 lessons), stories (41), answer banks | Drafts written by Claude | Teacher/content review per division; reviewer sign-off per story and answer (FR-36, Labs FR-20) |
 | Art | Emoji in the picture registry (384 ids); characters as simple drawn shapes; Labs dark mode keeps ink-outlined characters | Illustrated art (A7) |
 | "Real or AI-made?" pictures | Emoji with an "AI-made" badge | Curated, rights-cleared images with a recorded source (FR-42, Labs FR-24) |
-| Audio | Device voice (`speechSynthesis`, en-US, rate 0.9). `ui/speech.ts` mentions `public/audio/<key>.mp3` clips, but no clip lookup is implemented yet | Recorded audio or a reviewed voice for every child-facing word (FR-16) |
+| Audio | Device voice (`speechSynthesis`): best on-device English voice, pace and pitch per division, grown-up speed setting, word-by-word highlighting. Sound effects are synthesised with Web Audio (no files). No recorded clips yet | Recorded audio or a reviewed voice for every child-facing word (FR-16); a sound designer's pass on the effects |
 | Teach Pip / trainModel inputs | Preset pictures and authored feature vectors | Drawing canvas, photos (D5, FR-22–25, FR-34, Labs FR-10–15) |
 
 ## Known issues and gaps
@@ -56,7 +56,6 @@ weatherCount 2. Per week: [CURRICULUM-MAP.md](CURRICULUM-MAP.md).
 | Translation files | FR-52, NFR-20 | Copy is in content files and component strings |
 | Add-to-Home-Screen guide | FR-51, Labs FR-32 | Not built (storage-persist request now made after the first profile) |
 | Two instructions per Builders/Labs lesson (intro bubble + activity prompt) | Design | Open design call |
-| Lab Log titles repeat the week name; `labs-w20-fix` fact-card heading shows a ✓ | Polish | Minor |
 | Labs block editor with variables, functions, lists, events | Labs FR-04–05 | Labs uses Python (pylite) with a blocks view for robot code; no general block editor |
 | Device and accessibility checks | M4, NFR-10–13, NFR-17–18 | No real-iPad pass, WebKit run, axe-core audit or network-off test yet |
 

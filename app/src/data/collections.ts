@@ -96,7 +96,7 @@ export function labLog(results: LessonResult[], savedWork: SavedWork[], all: Wee
   for (const r of first.values()) {
     const info = lessons.get(r.lessonId);
     if (div.get(r.weekId) !== 'labs' || info?.kind !== 'project') continue;
-    out.push({ kind: 'project', lessonId: r.lessonId, weekId: r.weekId, title: `${info.week.title}: ${info.title}`, at: r.finishedAt });
+    out.push({ kind: 'project', lessonId: r.lessonId, weekId: r.weekId, title: `${info.week.title} · ${info.title}`, at: r.finishedAt });
   }
   for (const s of savedWork) {
     const info = lessons.get(s.lessonId);

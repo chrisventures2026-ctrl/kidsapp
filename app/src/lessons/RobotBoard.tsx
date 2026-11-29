@@ -6,6 +6,17 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Arrow, Cell, Level, TraceStep } from '../engines/robotEngine';
 import { PipFigure } from './kit';
 import { ARROW_GLYPH, ARROW_WORD } from './robot';
+import { play } from '../ui/sound';
+import { Sparkles } from '../ui/Sparkles';
+import { useDivisionAttr } from '../ui/motion';
+
+/** Sound for one replayed step: a rising note per move (children hear how long the program is), a click per turn. */
+function stepSound(trace: readonly TraceStep[], i: number, start: TraceStep['state']) {
+  const prev = i > 0 ? trace[i - 1]!.state : start;
+  const cur = trace[i]!.state;
+  if (cur.x !== prev.x || cur.y !== prev.y) play('step', i);
+  else if (cur.dir !== prev.dir) play('turn');
+}
 
 export const STEP_MS = 450;
 
@@ -65,6 +76,7 @@ export default function RobotBoard(props: RobotBoardProps) {
     const id = window.setInterval(() => {
       i += 1;
       setShown(i);
+      stepSound(trace, i - 1, level.start);
       stepCb.current?.(i - 1);
       if (i >= trace.length) {
         window.clearInterval(id);
@@ -85,6 +97,15 @@ export default function RobotBoard(props: RobotBoardProps) {
   const marks = new Map((props.marks ?? []).map((m) => [key(m.cell), m.tone]));
   const done = trace ? shown >= trace.length : true;
   const bumpedKey = props.bumped && done ? key(props.bumped) : null;
+  const atGoal = !!trace && trace.length > 0 && done && !props.hideGoal && pos.x === level.goal.x && pos.y === level.goal.y;
+  const division = useDivisionAttr();
+  // End of a replay: a soft "boing" for a bump, a little tune at the star.
+  useEffect(() => {
+    if (!done || !trace || trace.length === 0) return;
+    if (bumpedKey) play('bump');
+    else if (atGoal) play('goal');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, runId, bumpedKey, atGoal]);
   const maze = props.look === 'maze';
   const routeTone = new Map<string, 'helper' | 'mine' | 'both'>();
   for (const r of props.routes ?? []) for (const c of r.cells) {
@@ -123,7 +144,12 @@ export default function RobotBoard(props: RobotBoardProps) {
               }`}
             />
           )}
-          {isGoal && <Star size={cell * 0.62} />}
+          {isGoal && (
+            <span className={atGoal && !reducedMotion ? 'pip-star-win inline-flex' : 'inline-flex'}>
+              <Star size={cell * 0.62} />
+            </span>
+          )}
+          {isGoal && atGoal && <Sparkles division={division} reducedMotion={reducedMotion} count={division === 'labs' ? 5 : 8} seed={runId + 3} />}
           {isStart && !isGoal && (
             <span className="absolute left-1.5 top-1 text-[15px] text-green-t" aria-hidden="true">
               ●
@@ -191,7 +217,9 @@ export default function RobotBoard(props: RobotBoardProps) {
           transition: reducedMotion ? 'none' : `transform ${STEP_MS - 70}ms ease-in-out`,
         }}
       >
-        <PipFigure size={cell * 0.8} mood={bumpedKey ? 'oops' : 'happy'} />
+        <span key={`${runId}:${shown}`} className={`inline-flex ${reducedMotion ? '' : bumpedKey ? 'pip-bonk' : shown > 0 ? 'pip-step-hop' : ''}`}>
+          <PipFigure size={cell * 0.8} mood={bumpedKey ? 'oops' : 'happy'} />
+        </span>
         {props.facing && <FacingArrow dir={pos.dir} size={cell} reducedMotion={reducedMotion} />}
       </div>
     </div>

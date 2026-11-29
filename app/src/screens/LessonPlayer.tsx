@@ -118,7 +118,7 @@ export default function LessonPlayer({ lessonId, returnTo }: { lessonId: string;
         <TopBar back={() => reset({ name: 'path' })} />
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
           <div className="flex items-center gap-4">
-            <Character id="pip" size={150} mood="think" />
+            <Character id="pip" size={150} mood="think" talk />
             <Bubble size="lg" say={msg}>{msg}</Bubble>
           </div>
           <Button variant="go" size="xl" onClick={() => reset({ name: 'path' })}>Back to the path</Button>
@@ -135,7 +135,7 @@ export default function LessonPlayer({ lessonId, returnTo }: { lessonId: string;
         <TopBar back={toWeek} backLabel="Week" />
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
           <div className="flex flex-col items-center gap-5 md:flex-row">
-            <Character id={lesson.host} size={160} mood="sleepy" />
+            <Character id={lesson.host} size={160} mood="sleepy" talk />
             <Bubble size="lg" say={PACING} className="max-w-[600px]">{PACING}</Bubble>
           </div>
           <Button variant="go" size="xl" onClick={toWeek}>Back to the week</Button>
@@ -166,7 +166,7 @@ export default function LessonPlayer({ lessonId, returnTo }: { lessonId: string;
     <div className="paperlines flex h-full flex-col">
       <TopBar back={toWeek} backLabel={returnTo ? 'Back' : 'Week'} title={lesson.title} showBook={false} showGarden={false} />
       <div className="flex shrink-0 items-center gap-3 px-4 pb-3 md:px-7">
-        <Character id={lesson.host} size={division === 'labs' ? 60 : 72} mood="happy" look={look} />
+        <Character id={lesson.host} size={division === 'labs' ? 60 : 72} mood="happy" look={look} talk />
         <Bubble say={lesson.intro} className="flex-1">{lesson.intro}</Bubble>
       </div>
       <main className="pip-scroll relative min-h-0 flex-1 overflow-y-auto px-3 pb-4 md:px-6">

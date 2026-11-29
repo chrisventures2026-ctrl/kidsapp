@@ -87,8 +87,12 @@ Status key: **Built** as recommended · **Partly** built · **Differs** from the
 | Portfolio | Projects only; personal-looking keys scrubbed at any depth | `data/collections.ts` `scrubPersonal` |
 | Saved work | Never overwritten; an identical repeat save is skipped | `data/store.ts` |
 | Voice default | Auto-play for Sprouts; on tap for Builders and Labs; set when the age range or division changes | `store.autoVoiceDefault` |
-| Reduced motion | Profile toggle defaults off; the device setting is read live and OR-ed with it | `ui/hooks.ts` |
-| Wind-down timer | Options Off / 10 / 15 / 20 / 30 min, default Off. **Differs** from FR-49 (15 / 30 default / 45 / 60 / Off) | `screens/ParentArea.tsx` |
+| Reduced motion | Profile toggle defaults off; the device setting is read live and OR-ed with it. Either one puts `.pip-reduce` on `<html>`, which stops every CSS animation | `ui/hooks.ts`, `App.tsx`, `index.css` |
+| Sound effects | Synthesised with Web Audio (no audio files, offline). Soft, never a buzzer (DESIGN §4.3): a miss is a quiet two-note "hmm". A set per division (Sprouts bubbly, Builders wooden clicks, Labs quiet); the grown-up area uses the quiet set. Grown-up switch `settings.sounds` (absent = on) | `ui/sound.ts` |
+| Read-aloud | Best on-device English voice (works offline); rate/pitch per division (Sprouts 0.86/1.12, Builders 0.94/1.05, Labs 1.0/1.0) × grown-up speed (0.82 / 1 / 1.15). Words light up as they are read (voice word events, or a timed estimate when a voice sends none); the host next to the bubble moves its mouth | `ui/speech.ts`, `ui/SpokenText.tsx` |
+| Motion in lessons | Changed from "no motion in lessons": hosts blink and talk; motion marks feedback only (right = bounce + a few sparkles, look again = small wiggle, Pip hops per step). Lesson end: chime, plant grows, "+1" at the basket, slow sparkles drawn behind text. Still no flashing and no confetti storm. Screen changes spring in (Sprouts), slide (Builders) or fade quickly (Labs) | `ui/ui.css` "Motion system", `ui/Sparkles.tsx` |
+| "Tap here" hand | Sprouts and Builders: after 7 s without a tap, a pointing hand appears on the glowing path stop and the Next lesson card. Not in Labs | `ui/motion.ts` `useIdle` |
+| Wind-down timer | Options Off / 15 / 30 / 45 / 60 min, default 30 for new profiles, as FR-49. Older profiles set to 10 or 20 keep that value and still see it as an option | `screens/ParentArea.tsx`, `data/store.ts` |
 | Touch targets | 64 / 56 / 48 px CSS for Sprouts / Builders / Labs (Labs requirement says ≥ 44 pt [VERIFY]) | `index.css` |
 | AI-made pictures | Any `ai-*` picture id always shows an "AI-made" badge | `ui/Picture.tsx` |
 | Teach Pip / trainModel data | Preset pictures and authored feature vectors instead of drawings or photos | D5 / Labs D5 above |

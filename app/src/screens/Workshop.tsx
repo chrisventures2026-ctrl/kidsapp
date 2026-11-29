@@ -77,7 +77,7 @@ export default function Workshop() {
       <TopBar back={() => reset({ name: 'path' })} title="Pip's Workshop" />
       <main className="pip-scroll flex-1 overflow-y-auto pb-8">
         <div className="flex items-center gap-3 px-4 pb-5 md:px-8">
-          <Character id="pip" size={100} mood="happy" float={!reduced} look={look} />
+          <Character id="pip" size={100} mood="happy" float={!reduced} look={look} talk />
           <Bubble say={hello} className="flex-1">{hello}</Bubble>
         </div>
 
@@ -104,7 +104,7 @@ export default function Workshop() {
                 <Picture id="toolbox" size={96} label="An empty toolbox waiting for parts" />
               </div>
             ) : (
-              <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-5">
+              <ul className="pip-stagger m-0 grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-5">
                 {parts.map((x) => {
                   const found = content.getLesson(x.lessonId);
                   const name = found ? found.lesson.title : 'a lesson';

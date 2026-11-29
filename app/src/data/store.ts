@@ -111,6 +111,8 @@ const settingsSchema = z.object({
   labsExtraFreezes: z.number().int().min(0).max(20).optional(),
   pinnedDivision: z.enum(['sprouts', 'builders', 'labs']).optional(),
   pinnedAt: z.number().optional(),
+  sounds: z.boolean().optional(),
+  voiceSpeed: z.enum(['slow', 'normal', 'fast']).optional(),
 });
 
 const savedWorkSchema = z.object({
@@ -347,7 +349,8 @@ export const useAppStore = create<AppState>((set, get) => {
       const profileId = requireActive();
       const entry = { questionId, answer, correct, at: stamp() };
       await (await getDb()).add('checkpointAnswers', { ...entry, profileId } as CheckpointRecord);
-      set((s) => ({ checkpointAnswers: [...s.checkpointAnswers, entry] }));
+      // Ignore the write if the child switched profile meanwhile (same rule as completeLesson / saveWork).
+      if (get().activeProfileId === profileId) set((s) => ({ checkpointAnswers: [...s.checkpointAnswers, entry] }));
     },
 
     async saveWork(w: Omit<SavedWork, 'savedAt' | 'profileId'>) {

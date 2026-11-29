@@ -16,6 +16,9 @@ import { POCKET_ASK, STRAND_CHILD } from './PracticePocket';
 import { GRADUATION_COPY } from './Graduation';
 import { speak } from '../ui/speech';
 import { divisionWeekStatus } from '../data/division';
+import { useIdle } from '../ui/motion';
+import { play } from '../ui/sound';
+import { useReducedMotion } from '../ui/hooks';
 
 const PACING = "That's today's new lesson. See you tomorrow! You can replay any lesson.";
 const FOG = "Let's do the glowing stop on the path first.";
@@ -30,6 +33,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
   const [note, setNote] = useState<string | null>(null);
   const pockets = usePracticePockets().filter((x) => x.anchorWeekId === weekId && !x.done);
   const look = usePipLook();
+  const reduced = useReducedMotion();
 
   const week = content.getWeek(weekId);
   const all = content.allWeeks;
@@ -56,6 +60,8 @@ export default function WeekStop({ weekId }: { weekId: string }) {
   const doneCount = week ? week.lessons.filter((l) => statuses.get(l.id) === 'done').length : 0;
   const next = week?.lessons.find((l) => statuses.get(l.id) === 'next');
   const canNew = p ? pathEngine.canStartNewLesson(p, results, Date.now()) : true;
+  /** Pre-readers who sit still get a "tap here" hand on the Next lesson (Sprouts and Builders). */
+  const idle = useIdle(division === 'labs' ? Infinity : 7000);
 
   let hello: string;
   if (!week || week.lessons.length === 0) hello = 'Pip is still building this stop. Let’s play another one!';
@@ -74,7 +80,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
         <TopBar back={back} title={week ? `Week ${week.number} · ${week.title}` : 'Coming soon'} />
         <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4">
           <div className="flex items-center gap-4">
-            <Character id="pip" size={150} mood="think" />
+            <Character id="pip" size={150} mood="think" talk />
             <Bubble size="lg" say={hello} className="max-w-[520px]">{hello}</Bubble>
           </div>
           <Button variant="go" size="xl" onClick={back}>Back to the path</Button>
@@ -86,6 +92,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
   const open = (lessonId: string) => {
     const st = statuses.get(lessonId);
     if (st === 'fog') {
+      play('fog');
       setNote(FOG);
       speak(FOG);
       return;
@@ -110,7 +117,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
       <main className="pip-scroll flex-1 overflow-y-auto pb-8">
         <div className="flex flex-col gap-4 px-4 pb-4 md:flex-row md:items-center md:px-8">
           <div className="flex flex-1 items-center gap-3">
-            <Character id={week.lessons[0]?.host ?? 'pip'} size={division === 'labs' ? 90 : 110} mood="happy" look={look} />
+            <Character id={week.lessons[0]?.host ?? 'pip'} size={division === 'labs' ? 90 : 110} mood="happy" look={look} talk />
             <Bubble say={shown} className="flex-1">{shown}</Bubble>
           </div>
           {word && (
@@ -129,7 +136,7 @@ export default function WeekStop({ weekId }: { weekId: string }) {
           )}
         </div>
 
-        <ol className="m-0 grid list-none grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
+        <ol className="pip-stagger m-0 grid list-none grid-cols-1 gap-4 px-4 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
           {week.lessons.map((l, i) => {
             const st = statuses.get(l.id) ?? 'open';
             const meta = KIND_META[l.kind];
@@ -162,6 +169,11 @@ export default function WeekStop({ weekId }: { weekId: string }) {
                   <span className="font-display text-[length:calc(var(--pip-text,20px)+5px)] leading-tight font-semibold">{meta.name}</span>
                   <span className="text-[length:calc(var(--pip-text,20px)-2px)] leading-snug font-bold text-ink-soft">{l.kind === 'word' && word ? `This week: “${word.text}”` : l.title}</span>
                   <span className="mt-auto text-[16px] font-extrabold text-ink-soft">{stateText}</span>
+                  {st === 'next' && !tomorrow && idle && !reduced && (
+                    <span className="pip-hand pointer-events-none absolute top-1/2 -right-4 -translate-y-1/2 text-[44px]" aria-hidden="true" data-testid="tap-hint">
+                      👈
+                    </span>
+                  )}
                 </button>
               </li>
             );

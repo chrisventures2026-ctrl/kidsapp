@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Activity, ActivityProps } from '../contracts';
 import { Picture } from '../ui/Picture';
 import { DoneButton, Feedback, LOOK_AGAIN, PictureCard, Prompt, Screen, SpeakButton, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 
 type A = Extract<Activity, { type: 'sort' }>;
 
@@ -29,6 +30,7 @@ export default function Sort({ activity, host, onComplete, speak }: ActivityProp
     tries.attempt();
     if (it.basket === basketId) {
       setPlaced((p) => ({ ...p, [it.id]: basketId }));
+      play('place');
       setSelected(null);
       setLook(null);
       const b = baskets.find((x) => x.id === basketId);

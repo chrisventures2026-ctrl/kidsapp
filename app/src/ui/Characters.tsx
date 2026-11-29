@@ -22,7 +22,7 @@ export const CHARACTER_NAMES: Record<CharacterId, string> = {
 function Eyes({ x1, x2, y, mood, r = 7.5 }: { x1: number; x2: number; y: number; mood: Mood; r?: number }) {
   if (mood === 'sleepy') {
     return (
-      <g stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round">
+      <g className="pip-eyes" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round">
         <path d={`M${x1 - 6} ${y} Q${x1} ${y + 5} ${x1 + 6} ${y}`} />
         <path d={`M${x2 - 6} ${y} Q${x2} ${y + 5} ${x2 + 6} ${y}`} />
       </g>
@@ -30,7 +30,7 @@ function Eyes({ x1, x2, y, mood, r = 7.5 }: { x1: number; x2: number; y: number;
   }
   if (mood === 'cheer') {
     return (
-      <g stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round">
+      <g className="pip-eyes" stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round">
         <path d={`M${x1 - 6} ${y + 2} Q${x1} ${y - 6} ${x1 + 6} ${y + 2}`} />
         <path d={`M${x2 - 6} ${y + 2} Q${x2} ${y - 6} ${x2 + 6} ${y + 2}`} />
       </g>
@@ -39,7 +39,7 @@ function Eyes({ x1, x2, y, mood, r = 7.5 }: { x1: number; x2: number; y: number;
   const dx = mood === 'think' ? 2 : 0;
   const dy = mood === 'think' ? -3 : mood === 'oops' ? 1 : 0;
   return (
-    <g>
+    <g className="pip-eyes">
       {[x1, x2].map((x) => (
         <g key={x}>
           <circle cx={x} cy={y} r={r} fill="#fff" stroke={FACE} strokeWidth={3} />
@@ -51,7 +51,11 @@ function Eyes({ x1, x2, y, mood, r = 7.5 }: { x1: number; x2: number; y: number;
   );
 }
 
-function Mouth({ x, y, mood }: { x: number; y: number; mood: Mood }) {
+function Mouth(props: { x: number; y: number; mood: Mood }) {
+  return <g className="pip-mouth"><MouthShape {...props} /></g>;
+}
+
+function MouthShape({ x, y, mood }: { x: number; y: number; mood: Mood }) {
   if (mood === 'oops') return <ellipse cx={x} cy={y + 2} rx={4} ry={3.4} fill={FACE} />;
   if (mood === 'think') return <path d={`M${x - 7} ${y + 2} Q${x} ${y} ${x + 7} ${y + 3}`} stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />;
   if (mood === 'sleepy') return <path d={`M${x - 5} ${y + 1} Q${x} ${y + 4} ${x + 5} ${y + 1}`} stroke={FACE} strokeWidth={3} fill="none" strokeLinecap="round" />;
@@ -184,7 +188,7 @@ function Duck({ mood }: { mood: Mood }) {
       <circle cx="56" cy="46" r="26" fill="#FDE68A" stroke={INK} strokeWidth="3" />
       <path d="M54 20 Q56 10 62 14 Q58 16 60 22" stroke={INK} strokeWidth="2.6" fill="#FDE68A" strokeLinecap="round" />
       <Eyes x1={46} x2={66} y={42} mood={mood} r={6.5} />
-      <path d={mood === 'oops' ? 'M44 56 Q56 50 68 56 Q60 66 52 66 Q44 63 44 56 Z' : 'M42 55 Q56 49 70 55 Q62 63 52 63 Q44 61 42 55 Z'} fill="#FB923C" stroke={FACE} strokeWidth="2.6" strokeLinejoin="round" />
+      <path className="pip-mouth" d={mood === 'oops' ? 'M44 56 Q56 50 68 56 Q60 66 52 66 Q44 63 44 56 Z' : 'M42 55 Q56 49 70 55 Q62 63 52 63 Q44 61 42 55 Z'} fill="#FB923C" stroke={FACE} strokeWidth="2.6" strokeLinejoin="round" />
       <circle cx="38" cy="52" r="3.4" fill="#FBCFE8" />
       <circle cx="74" cy="52" r="3.4" fill="#FBCFE8" />
     </>
@@ -223,7 +227,13 @@ export function Character({
   float = false,
   look = 'sprouts',
   className = '',
+  talk = false,
+  still = false,
 }: {
+  /** This character's mouth moves while the app is reading aloud (put it on the host next to the spoken bubble). */
+  talk?: boolean;
+  /** No idle blinking/breathing (e.g. tiny icons). Reduced motion stops all of it anyway. */
+  still?: boolean;
   id: CharacterId;
   /** Pip only: which division look to draw. Other characters ignore it. */
   look?: PipLook;
@@ -247,9 +257,11 @@ export function Character({
             ? 'Pip the robot, with a backpack and tools'
             : (CHARACTER_NAMES[id] ?? 'Pip the robot')
       }
-      className={`shrink-0 ${float ? 'pip-float' : ''} ${className}`}
+      className={`shrink-0 ${still ? '' : 'pip-char'} ${talk ? 'pip-talker' : ''} ${mood === 'cheer' ? 'pip-cheer' : ''} ${float ? 'pip-float' : ''} ${className}`}
     >
-      {body}
+      <g className="pip-hopper">
+        <g className="pip-body">{body}</g>
+      </g>
     </svg>
   );
 }

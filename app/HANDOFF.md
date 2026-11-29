@@ -3,8 +3,9 @@
 **Read this first if you are picking this up in a new session or account.**
 
 ## Where things are
-- Saved copy (durable): `/mnt/project-files/kidsapp-main/app/` (no node_modules). Working copy during a session: `/home/claude/pip-app/`.
-- To resume: copy `app/` to a local disk folder, `npm install`, `npm run dev`. Re-sync with `scripts/sync-to-project.sh`.
+- The app is `app/` inside the workspace (no node_modules checked in). To resume: `cd app && npm install && npm run dev`.
+  (Earlier sessions worked in `/home/claude/pip-app/` and synced to `/mnt/project-files/kidsapp-main/app/` with a script
+  that has since been removed.)
 - Plan and status: `SPRINTS.md`. Contracts between workstreams: `src/contracts.ts`.
 - Source docs (read-only): `docs/CURRICULUM.md` (source of truth for the path), `final/src/pip-logic-requirements.md`,
   `final/src/pip-logic-design.md`, `stakeholder/mockups/pip-logic-sprouts-builders/index.html` (visual reference).
@@ -133,3 +134,28 @@ Static offline web app. No server, no accounts, no analytics, no network calls a
   graduated 7–8 profile replaying Builders lessons gets Labs-size targets (html data-division follows the profile, not the lesson).
 - 06:11Z Sprint 7 verified by integrator (298 tests, build w/ validator OK). docs/STATUS.md + USER-GUIDE refreshed. App preview republished (v2).
 - 06:13Z Build report published: https://claude.ai/artifact/Av9EsUR9aTuoeGqENoKJkY (source docs/build-report.html). Phase 2 complete; next = test & validation pass when Leo asks.
+- 2026-11-29 **Validation + bug-fix pass** (clean `npm install`, Node 22.22): validator OK (96 weeks / 576 lessons), tsc 0 errors,
+  vitest 19 files / 298 → **301** tests, `npm run build` OK (47 precached). Fixes, each with a regression test:
+  (1) `<html data-division>` now follows the lesson's or checkpoint's own division (`routeDivision` in App.tsx), so a graduated
+  child replaying an earlier division's lessons gets that division's text and target sizes (and no Labs dark theme on Builders lessons);
+  (2) `recordCheckpointAnswer` no longer adds an answer to another child's in-memory list when the profile switched mid-write;
+  (3) FactCheck: fact-card lines ending in ':' (source names, e.g. labs-w20) are headings without a ✓;
+  (4) Lab Log project titles use ' · ' between week and lesson ("Capstone 3: fix and reflect · Show the new version").
+  Clean-up: removed byte-identical copies (root copies of the app docs, `prototype/` = `src/engines/`, the unpacked
+  Google Sites kit and its zip outside the Final Pack, unreferenced mockup `screens/` PNGs = `final/img/`), the stale
+  `app-build/` (rebuild with `npm run build` → `dist/`) and `scripts/sync-to-project.sh`. Moved to
+  `~/Downloads/kidsapp-main-2-removed-2026-11-29/`, not deleted. `npm audit`: 4 moderate, build-time only (workbox-build glob).
+- 2026-11-29 **Engagement pass: sound, read-aloud and motion** (all within DESIGN §4.3: no buzzer, no flashing, no confetti
+  storm; reduced motion stops everything). New: `ui/sound.ts` (Web Audio synth, 17 sounds × 3 division sets, grown-up switch),
+  `ui/speech.ts` rewrite (best local voice, per-division rate/pitch, voice speed, word-boundary state + timed fallback,
+  `html.pip-speaking`), `ui/SpokenText.tsx` (word highlighting), `ui/Sparkles.tsx`, `ui/motion.ts`, ui.css "Motion system".
+  Wired centrally: App (tap sound for every button, route enter animation, `.pip-reduce`), Feedback/LabNote (tone sounds +
+  bounce/wiggle/sparkles), Bubble/Prompt/notes (read-along), Characters (blink, breathe, talk, cheer hop), RobotBoard (step
+  notes, hops, bump, star spin), Celebration (chime, grow, land "+1", rising sparkles behind text), WordCard (letters drop
+  in), PathMap (Pip on the current stop, stop pop-in, fog puff, idle "tap here" hand), WeekStop (hand on Next), Graduation
+  (fanfare), Who's playing ("Hi, Blue Fox!"), Word Book, Scene/Story pages, Sort/Sequence/TeachPip/Weather/Spinner/Dial/
+  TrainModel/ChartLab action sounds. Settings (additive, optional): `sounds`, `voiceSpeed`; ParentArea "Voice, sound and
+  motion" card with "Hear Pip". Checks: tsc 0, vitest 20 files / 316 (new ui/engagement.test.tsx 15), build OK (47 precached);
+  headless Chrome walkthrough (Sprouts, Builders, Labs, reduced motion): no console errors, screenshots reviewed.
+  Not done: listening test on a real iPad (volume balance, Safari voices, word events), sound designer review.
+

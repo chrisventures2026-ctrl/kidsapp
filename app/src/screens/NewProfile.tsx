@@ -75,7 +75,7 @@ export default function NewProfile() {
             <section className="rounded-card border-[2.5px] border-ink bg-sheet p-5 shadow-sketch md:p-6">
               <h2 className="m-0 font-display text-[24px] font-semibold">1 · Your child picks an animal and a colour</h2>
               <p className="mt-1 mb-4 text-[17px] font-bold text-ink-soft">No names, birthdays or photos. The animal and colour are the player's name.</p>
-              <div className="grid grid-cols-4 gap-3" role="group" aria-label="Animal">
+              <div className="pip-stagger grid grid-cols-4 gap-3" role="group" aria-label="Animal">
                 {ANIMALS.map((a) => (
                   <button
                     key={a}

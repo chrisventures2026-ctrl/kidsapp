@@ -3,6 +3,7 @@ import type { Activity, ActivityProps, Choice } from '../contracts';
 import { Picture, pictureEmoji } from '../ui/Picture';
 import { Chip, Question, sizesFor, Workshop, type Sizes } from './bkit';
 import { DoneButton, Feedback, Prompt, Screen, useCompleteOnce, useTries } from './kit';
+import { play } from '../ui/sound';
 import { mean, meanIsPulled, median, round1 } from './knn';
 
 type A = Extract<Activity, { type: 'chartLab' }>;
@@ -62,6 +63,7 @@ export default function ChartLab({ activity, host, onComplete, speak, division }
       return;
     }
     setOver(null);
+    play('step', next - 1);
     speak(`${data[i]!.label}, ${next}`);
     setBuilt((b) => b.map((n, j) => (j === i ? next : n)));
   };

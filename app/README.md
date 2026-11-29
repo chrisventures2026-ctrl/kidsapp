@@ -22,29 +22,32 @@ Requires Node.js 20.19+ or 22.12+ (Vite 8) and npm. Measured with Node 22.23.
 ```bash
 npm install
 npm run dev               # dev server with hot reload (content is validated on import)
-npm run build             # type-check (tsc) + production build into dist/
+npm run build             # content validator + type-check (tsc) + production build into dist/
 npm run preview           # serve dist/ locally to try the built app and service worker
 npm test                  # vitest: engines, data layer, lessons, pylite, UI
 npm run typecheck         # tsc only
 npm run validate:content  # full content check, including running every Python starter
 ```
 
-`npm run build` does **not** run the content validator. Run `npm run validate:content` before building a release.
+`npm run build` runs the content validator first and stops if the content is invalid.
 
-Measured on 2026-11-29 05:45 UTC (another workstream was still fixing bugs, so these may have moved):
+Measured on 2026-11-29 with Node 22.22 after a clean `npm install`:
 
 | Check | Result |
 |---|---|
-| `npm run validate:content` | 96 weeks, 576 lessons, 32 placement items, 42 checkpoint questions, 41 stories, all picture ids registered: valid |
-| `npx vitest run` | 19 test files, 297 tests, all passing |
+| `npm run validate:content` | 96 weeks, 576 lessons, 76 robot/blockCode activities solved, 32 placement items, 42 checkpoint questions, 41 stories, all picture ids registered: valid |
+| `npx vitest run` | 20 test files, 316 tests, all passing |
 | `tsc --noEmit` | 0 errors |
-| `vite build` | OK; service worker precaches 35 files (1,397 KiB); main JS chunk 1,004 KB (293 KB gzip) |
+| `npm run build` | OK; service worker precaches 47 files (~1,500 KiB); code-split, main JS chunk 132 KB, largest chunk 236 KB |
+
+`npm audit` reports 4 moderate advisories in `glob`/`minimatch` under `vite-plugin-pwa` → `workbox-build`. They are
+build-time tooling only (nothing ships to the iPad); the offered fix is a breaking downgrade, so they are left for now.
 
 ## Deploying
 
 The build is a folder of static files. `vite.config.ts` sets `base: './'`, so `dist/` works from any path.
 
-1. `npm run validate:content && npm run build`
+1. `npm run build`
 2. Upload the contents of `dist/` to any static host (S3/CloudFront, Netlify, GitHub Pages, nginx, a school web server).
 3. Serve it over **HTTPS** (service workers do not register on plain HTTP, except on `localhost`).
 4. On the iPad: open the URL in Safari once while online, then Share › Add to Home Screen. After the first load the
@@ -69,7 +72,7 @@ Home Screen and to use the backup file (Parent area › Data & privacy).
 | [`src/screens/`](src/screens/) | 16 screens (path map, week stop, lesson player, parent area, …) |
 | [`src/ui/`](src/ui/) | UI kit: buttons, bubbles, characters, picture registry, certificate, speech, hooks |
 | [`src/nav.ts`](src/nav.ts), [`src/App.tsx`](src/App.tsx) | In-memory router and screen switch |
-| [`scripts/`](scripts/) | `validate-content.ts`, `sync-to-project.sh` (copies the source to the shared project folder) |
+| [`scripts/`](scripts/) | `validate-content.ts` (the full content check) |
 | [`docs/`](docs/) | This documentation |
 | [`HANDOFF.md`](HANDOFF.md), [`SPRINTS.md`](SPRINTS.md) | Build log, assumptions and sprint plan |
 
@@ -84,5 +87,6 @@ Home Screen and to use the backup file (Parent area › Data & privacy).
 | [docs/DECISIONS-AND-ASSUMPTIONS.md](docs/DECISIONS-AND-ASSUMPTIONS.md) | What was decided, what was assumed, what still needs the founder or counsel |
 | [docs/STATUS.md](docs/STATUS.md) | What is done, what is placeholder, known gaps, next steps |
 
-Product source documents (read-only, outside this repo): `kidsapp-main/docs/CURRICULUM.md` (source of truth for the
-path), `kidsapp-main/final/src/pip-logic-requirements.md`, `kidsapp-main/final/src/pip-labs-requirements.md`.
+Product source documents (one level up, read-only for the build): [`../docs/CURRICULUM.md`](../docs/CURRICULUM.md)
+(source of truth for the path), [`../final/src/pip-logic-requirements.md`](../final/src/pip-logic-requirements.md),
+[`../final/src/pip-labs-requirements.md`](../final/src/pip-labs-requirements.md).

@@ -14,7 +14,8 @@ How the Pip & Logic web app is built, and why. Paths are relative to this file.
 8. [Division awareness](#division-awareness)
 9. [Pip's Python (pylite)](#pips-python-pylite)
 10. [Engines](#engines)
-11. [Testing strategy](#testing-strategy)
+11. [Sound, speech and motion](#sound-speech-and-motion)
+12. [Testing strategy](#testing-strategy)
 
 ## No-server privacy architecture
 
@@ -220,8 +221,8 @@ serving deep links. A reload starts at the "Who's playing?" screen; the last pro
 
 [`vite.config.ts`](../vite.config.ts) uses `vite-plugin-pwa` in `generateSW` mode:
 
-- `globPatterns: ['**/*.{js,css,html,woff,woff2,svg,png,json,mp3}']`: every built file is precached (35 entries,
-  1,397 KiB at the last build).
+- `globPatterns: ['**/*.{js,css,html,woff,woff2,svg,png,json,mp3}']`: every built file is precached (47 entries,
+  ~1,500 KiB at the last build).
 - `registerType: 'autoUpdate'`, `injectRegister: 'auto'`: the new version activates on the next open.
 - Web app manifest: name "Pip & Logic", `display: standalone`, `orientation: any`, `icon.svg`.
 - `base: './'`, so the build can be hosted at any path.
@@ -244,6 +245,7 @@ The division then drives:
 | Aspect | Sprouts | Builders | Labs |
 |---|---|---|---|
 | `<html data-division>` text size / touch target (CSS vars `--pip-text`, `--pip-tap`) | 20 px / 64 px | 18 px / 56 px | 17 px / 48 px CSS (`DIVISION_SCALE` says 44) |
+| Which division sets it | The child's, except on a lesson or checkpoint screen, which use that content's own division (`routeDivision` in `App.tsx`) | | |
 | Voice | Auto-plays | On tap | On tap |
 | Robot code | Absolute arrows, Repeat ×2/×3 unrolled (engine band 3–6) | Relative blocks, LOOP ≤ 5, IF wall (band 7–8) | Python (pylite) with a blocks view |
 | Collection | Garden | Workshop | Lab Log |
@@ -318,22 +320,43 @@ Lesson-side helpers: `lessons/knn.ts` (k-nearest, k = 3, for `trainModel` and it
 `lessons/maze.ts` (block tree editing, BFS shortest path for "Pip's helper", Python line map),
 `lessons/robot.ts` (Sprouts strips: Repeat items expanded to MOVEs before running).
 
+## Sound, speech and motion
+
+Everything here is an enhancement: it is a no-op where the browser lacks the API, and nothing in it can stop a lesson.
+
+| Module | What it does |
+|---|---|
+| [`ui/sound.ts`](../src/ui/sound.ts) | Sound effects synthesised with the Web Audio API (oscillators + filtered noise), so there are no audio files and it works offline. `play(name, arg?, delayMs?)` with 17 named sounds (`tap`, `success`, `tryAgain`, `step`, `bump`, `goal`, `celebrate`, `grow`, `land`, `graduate`, …). A set per division; volume falls with age. Same-sound repeats within ~120 ms are skipped (StrictMode, double taps). `unlockAudio()` runs on the first tap (iPad Safari needs a gesture) |
+| [`ui/speech.ts`](../src/ui/speech.ts) | `speak(text)` (unchanged signature). Picks the best local English voice (`scoreVoice`), sets rate/pitch from the division and the grown-up's speed, and publishes `{ text, charIndex }` through `useSpeech()`. Word positions come from `onboundary`, or a timed estimate when the voice sends none. Toggles `<html class="pip-speaking">` |
+| [`ui/SpokenText.tsx`](../src/ui/SpokenText.tsx) | Highlights the word being read when this text (or a text containing it) is spoken; plain text otherwise, so tests and screen readers see one string |
+| [`ui/Sparkles.tsx`](../src/ui/Sparkles.tsx) | A few slow SVG pieces per division (petals, bolts, dots). `burst` for right answers, `rise` (drawn behind text) for lesson end and graduation. Nothing under reduced motion |
+| [`ui/motion.ts`](../src/ui/motion.ts) | `useMotionOff`, `useDivisionAttr`, `useIdle(ms)` (the "tap here" hand) |
+| [`ui/ui.css`](../src/ui/ui.css) "Motion system" | Keyframes and per-division timing variables (`--pip-screen-dur`, `--pip-pop-scale`, …): screen enter, list stagger, bounce, wiggle, blink, breathe, talk, hop, star spin, letter drop, path stop pop-in |
+
+Wiring: `App.tsx` pushes the division and the profile's `sounds` / `voiceSpeed` into these modules, puts `.pip-reduce`
+on `<html>` when motion is off, keys a `.pip-screen` wrapper per route (so each screen animates in once), and plays
+`tap` for every button through one capture listener (`data-sound="off"` opts out). Feedback sounds are central:
+`Feedback` (lessons/kit) and `LabNote` (LabKit) play by tone (`yay` → success, `oops` → tryAgain, `hint` → hint),
+so most activities needed no changes. `RobotBoard` plays a rising note per step, a click per turn, a soft boing on a
+bump and a tune at the star.
+
 ## Testing strategy
 
-| Layer | How it is tested | Files (tests, measured 2026-11-29 05:45 UTC) |
+| Layer | How it is tested | Files (tests, measured 2026-11-29) |
 |---|---|---|
 | Engines | Unit tests carried over from the prototype | robotEngine 16, schemas 13, regionFill 10, stats 10, classifier 9, temperature 8, regression 7, parentGate 5 |
-| Data | Store against `fake-indexeddb`; pure path rules; platform (streak, division, collections, backup v2, portfolio) | pathEngine 21, platform 26, store 16, practicePockets 14 |
-| Lessons | Components in jsdom with Testing Library | builders 29, labs 15, lessons 9, registry 3 |
+| Data | Store against `fake-indexeddb`; pure path rules; platform (streak, division, collections, backup v2, portfolio) | pathEngine 21, platform 26, store 18, practicePockets 14 |
+| Lessons | Components in jsdom with Testing Library | builders 30, labs 15, lessons 9, registry 3 |
 | pylite | Interpreter, errors, limits, blocks ↔ Python, check runner | 71 |
-| UI | Platform UI and Sprint 5 screens | ui/platform 11, ui/sprint5 4 |
+| UI | Platform UI, Sprint 5 screens, sound/speech/motion (fake Web Audio and speech) | ui/platform 12, ui/sprint5 4, ui/engagement 15 |
 | Content | `npm run validate:content`: zod + structural + solvability + copy rules + runs every Python starter | 576 lessons |
 
-Total: 19 files, 297 tests, all passing. Vitest runs in jsdom (`vite.config.ts` › `test`).
+Total: 20 files, 316 tests, all passing. Vitest runs in jsdom (`vite.config.ts` › `test`).
 
 Content is also validated on import in dev mode (`import.meta.env.DEV` in `content/index.ts`), so a broken week
 fails `npm run dev` loudly; that path skips the Python starter checks, which only the script runs.
 
 Not automated yet: end-to-end runs on WebKit, an axe-core accessibility audit, a network-off test, and a real iPad
-pass. The Sprouts path (144 lessons) was played end to end headless with Playwright in Sprint 5 (0 failures); see
+pass. All 576 lessons were played end to end headless with Playwright (Sprouts in Sprint 5, Builders and Labs in
+Sprint 7; 0 failures); see
 [STATUS.md](STATUS.md).

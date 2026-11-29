@@ -59,3 +59,130 @@
 .pip-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+
+/* ═════════════ Motion system (engagement pass) ═════════════
+   Every animation below is switched off by `prefers-reduced-motion` (index.css) and by the profile's
+   "Reduce motion" toggle (App.tsx puts `.pip-reduce` on <html>). No flashing, nothing faster than ~3 Hz.
+   Each division has its own feel: Sprouts bouncy, Builders snappy, Labs quick and subtle. */
+:root {
+  --pip-screen-dur: 460ms;
+  --pip-screen-ease: cubic-bezier(.34, 1.45, .64, 1);
+  --pip-screen-from: translateY(18px) scale(.97);
+  --pip-pop-scale: 1.12;
+  --pip-wiggle: 6px;
+}
+:root[data-division="builders"] {
+  --pip-screen-dur: 320ms;
+  --pip-screen-ease: cubic-bezier(.2, .9, .3, 1.1);
+  --pip-screen-from: translateX(22px);
+  --pip-pop-scale: 1.08;
+  --pip-wiggle: 5px;
+}
+:root[data-division="labs"] {
+  --pip-screen-dur: 220ms;
+  --pip-screen-ease: ease-out;
+  --pip-screen-from: translateY(6px);
+  --pip-pop-scale: 1.04;
+  --pip-wiggle: 3px;
+}
+
+/* Screen change: each route fades/springs in (App.tsx keys a wrapper per route). */
+@keyframes pip-screen-in { from { opacity: 0; transform: var(--pip-screen-from); } to { opacity: 1; transform: none; } }
+.pip-screen { animation: pip-screen-in var(--pip-screen-dur) var(--pip-screen-ease) both; }
+
+/* Lists and grids: children rise in one after another. */
+@keyframes pip-rise { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+.pip-stagger > * { animation: pip-rise 420ms var(--pip-screen-ease) both; }
+.pip-stagger > :nth-child(2) { animation-delay: 50ms; }
+.pip-stagger > :nth-child(3) { animation-delay: 100ms; }
+.pip-stagger > :nth-child(4) { animation-delay: 150ms; }
+.pip-stagger > :nth-child(5) { animation-delay: 200ms; }
+.pip-stagger > :nth-child(6) { animation-delay: 250ms; }
+.pip-stagger > :nth-child(7) { animation-delay: 300ms; }
+.pip-stagger > :nth-child(8) { animation-delay: 350ms; }
+.pip-stagger > :nth-child(9) { animation-delay: 400ms; }
+.pip-stagger > :nth-child(n+10) { animation-delay: 450ms; }
+
+/* Buttons: Sprouts buttons squish a little when pressed (feels like a real button). */
+:root:not([data-division="labs"]) .pip-press:active:not(:disabled) { transform: translateY(3px) scale(.97); }
+
+/* Feedback: a right answer pops, "look again" gives a small friendly wiggle (never a shake-the-screen). */
+@keyframes pip-bounce { 0% { transform: scale(1); } 35% { transform: scale(var(--pip-pop-scale)); } 65% { transform: scale(.98); } 100% { transform: scale(1); } }
+.pip-bounce { animation: pip-bounce 520ms ease-out both; }
+@keyframes pip-wiggle {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(calc(var(--pip-wiggle) * -1)) rotate(-1.5deg); }
+  45% { transform: translateX(var(--pip-wiggle)) rotate(1.5deg); }
+  70% { transform: translateX(calc(var(--pip-wiggle) * -.5)) rotate(-.5deg); }
+}
+.pip-wiggle { animation: pip-wiggle 480ms ease-in-out both; }
+@keyframes pip-pop-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+.pip-pop-in { animation: pip-pop-in 360ms var(--pip-screen-ease) both; }
+@keyframes pip-select { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1.02); } }
+.pip-selected-anim { animation: pip-select 260ms ease-out both; }
+
+/* Read-along: the word being spoken lights up; words already read stay a touch softer. */
+.pip-word { border-radius: 8px; transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease; }
+.pip-word-on { background: var(--color-amber-wash); box-shadow: 0 0 0 3px var(--color-amber-wash), inset 0 -3px 0 var(--color-amber); color: var(--color-ink); }
+:root.labs-dark .pip-word-on { background: #3A2A0C; box-shadow: 0 0 0 3px #3A2A0C, inset 0 -3px 0 var(--color-amber); }
+
+/* Speaker buttons: sound waves move while that text is read. */
+@keyframes pip-wave { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.pip-speaking-btn .pip-wave-1 { animation: pip-wave 900ms ease-in-out infinite; }
+.pip-speaking-btn .pip-wave-2 { animation: pip-wave 900ms ease-in-out 300ms infinite; }
+.pip-speaking-btn { box-shadow: 0 0 0 4px var(--color-teal-wash), 0 3px 0 var(--color-ink) !important; }
+
+/* Characters: blink, breathe, talk while speaking, hop when cheering. */
+.pip-eyes, .pip-mouth, .pip-body, .pip-hopper { transform-box: fill-box; transform-origin: center; }
+.pip-body { transform-origin: center bottom; }
+@keyframes pip-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+.pip-char .pip-eyes { animation: pip-blink 5.2s ease-in-out infinite; }
+.pip-char:nth-of-type(2n) .pip-eyes { animation-delay: 1.7s; }
+@keyframes pip-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.022); } }
+.pip-char .pip-body { animation: pip-breathe 3.6s ease-in-out infinite; }
+@keyframes pip-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.7) scaleX(.86); } }
+:root.pip-speaking .pip-talker .pip-mouth { animation: pip-talk 260ms ease-in-out infinite; }
+@keyframes pip-hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-14%); } 55% { transform: translateY(0); } 70% { transform: translateY(-5%); } }
+.pip-cheer .pip-hopper { animation: pip-hop 900ms ease-out 2; }
+
+/* Robot board: Pip hops on every step; the star spins when reached. */
+@keyframes pip-step-hop { 0% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-16%) scale(.96, 1.04); } 75% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; } }
+.pip-step-hop { animation: pip-step-hop 380ms ease-out both; }
+@keyframes pip-bonk { 0%, 100% { transform: none; } 30% { transform: rotate(-9deg) translateX(-4%); } 60% { transform: rotate(6deg); } }
+.pip-bonk { animation: pip-bonk 520ms ease-in-out both; }
+@keyframes pip-star-win { 0% { transform: scale(1) rotate(0); } 50% { transform: scale(1.35) rotate(180deg); } 100% { transform: scale(1.1) rotate(360deg); } }
+.pip-star-win { animation: pip-star-win 900ms ease-out both; }
+
+/* Sparkles (ui/Sparkles.tsx): slow, soft, once. */
+@keyframes pip-spark-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1) rotate(var(--sr)); }
+}
+.pip-spark-burst { animation: pip-spark-burst 1200ms ease-out both; }
+@keyframes pip-spark-rise {
+  0% { opacity: 0; transform: translate(0, 40px) scale(.5) rotate(0); }
+  15% { opacity: 1; }
+  80% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1) rotate(var(--sr)); }
+}
+.pip-spark-rise { animation: pip-spark-rise 3000ms ease-out both; }
+
+/* Word of the week: letters drop in one by one. */
+@keyframes pip-letter { 0% { opacity: 0; transform: translateY(-40%) scale(.6); } 60% { opacity: 1; transform: translateY(6%) scale(1.08); } 100% { transform: none; } }
+.pip-letter { display: inline-block; animation: pip-letter 480ms var(--pip-screen-ease) both; }
+
+/* "Tap here" hand for children who do not read yet (Sprouts, Builders): appears after a quiet moment. */
+@keyframes pip-hand { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-12px); } }
+@keyframes pip-hand-in { from { opacity: 0; } to { opacity: 1; } }
+.pip-hand { animation: pip-hand-in 400ms ease-out both, pip-hand 1.3s ease-in-out 400ms infinite; transform-box: fill-box; }
+
+/* Path map: stops pop in; Pip stands on the current stop and bobs. */
+@keyframes pip-stop-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.pip-stop-in { transform-box: fill-box; transform-origin: center; animation: pip-stop-in 420ms var(--pip-screen-ease) both; }
+@keyframes pip-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.pip-bob { animation: pip-bob 2.2s ease-in-out infinite; }
+
+/* Collection basket: a "+1" floats up when something lands. */
+@keyframes pip-plus { 0% { opacity: 0; transform: translateY(6px) scale(.6); } 20% { opacity: 1; transform: translateY(0) scale(1.1); } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
+.pip-plus { animation: pip-plus 1400ms ease-out both; }

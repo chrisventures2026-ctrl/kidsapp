@@ -7,7 +7,11 @@ import { useNav } from '../nav';
 import { Avatar, avatarName } from '../ui/Avatar';
 import { Button, LockIcon } from '../ui/Button';
 import { ageLabel, startLabel, weekLabel } from '../ui/format';
-import { stopSpeaking } from '../ui/speech';
+import { setSpeechDivision, setVoiceSpeed, speak, stopSpeaking } from '../ui/speech';
+import { play, setSoundEnabled } from '../ui/sound';
+
+/** What "Hear Pip" says when a grown-up tries the voice speed. */
+const VOICE_SAMPLE = "Hi! I'm Pip. Let's find the pattern together.";
 import { usePrefersReducedMotion } from '../ui/hooks';
 import { STRAND_CHILD } from './PracticePocket';
 import { Certificate } from '../ui/Certificate';
@@ -394,6 +398,11 @@ export default function ParentArea({ initialTab }: { initialTab?: Tab } = {}) {
     if (!sel) return <Card title="No children yet" sub="Add a child first." />;
     const st = sel.settings;
     const upd = (patch: Partial<ProfileSettings>) => void store().updateSettings(sel.id, patch);
+    /** Preview the voice as this child hears it (their division's pace and pitch). */
+    const hearPip = () => {
+      setSpeechDivision(selDivision);
+      speak(VOICE_SAMPLE);
+    };
     const sections = content.divisions.find((d) => d.id === selDivision)?.sections ?? [];
     const doneSet = new Set(sel.markedDoneWeekIds);
     return (
@@ -411,13 +420,42 @@ export default function ParentArea({ initialTab }: { initialTab?: Tab } = {}) {
             onChange={(m) => upd({ timerMinutes: m })}
           />
         </Card>
-        <Card title="Voice and motion">
+        <Card title="Voice, sound and motion">
           <div className="flex flex-col gap-3">
             <Switch
               on={st.autoVoice}
               onChange={(v) => upd({ autoVoice: v })}
               label="Read instructions aloud automatically"
-              note={selDivision === 'sprouts' ? "Recommended for children who don't read yet." : 'Off by default for Builders and Labs: the speaker button reads anything aloud on tap.'}
+              note={selDivision === 'sprouts' ? "Recommended for children who don't read yet. Words light up as they are read." : 'Off by default for Builders and Labs: the speaker button reads anything aloud on tap, and words light up as they are read.'}
+            />
+            <div className="flex flex-wrap items-center gap-3">
+              <Seg<'slow' | 'normal' | 'fast'>
+                label="Voice speed"
+                value={st.voiceSpeed ?? 'normal'}
+                options={[
+                  { v: 'slow', label: 'Slower' },
+                  { v: 'normal', label: 'Normal' },
+                  { v: 'fast', label: 'Faster' },
+                ]}
+                onChange={(v) => {
+                  upd({ voiceSpeed: v });
+                  setVoiceSpeed(v);
+                  hearPip();
+                }}
+              />
+              <Button size="sm" onClick={hearPip} icon={<span>🔊</span>}>
+                Hear Pip
+              </Button>
+            </div>
+            <Switch
+              on={st.sounds !== false}
+              onChange={(v) => {
+                upd({ sounds: v });
+                setSoundEnabled(v);
+                if (v) play('success');
+              }}
+              label="Sound effects"
+              note="Soft taps, chimes and Pip's footsteps. Never a buzzer or an alarm. The device voice is controlled separately above."
             />
             <Switch
               on={st.reducedMotion || sysReduced}

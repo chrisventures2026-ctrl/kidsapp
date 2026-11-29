@@ -223,6 +223,10 @@ export interface ProfileSettings {
    *  division starts here; graduating from it after `pinnedAt` still moves the child up (data/division.ts). */
   pinnedDivision?: DivisionId;
   pinnedAt?: number;
+  /** Soft sound effects (taps, chimes, Pip's steps). Grown-up switch; absent = on. Never a buzzer (DESIGN §4.3). */
+  sounds?: boolean;
+  /** Read-aloud speed on top of the division's own pace (ui/speech.ts). Absent = 'normal'. */
+  voiceSpeed?: 'slow' | 'normal' | 'fast';
 }
 
 export interface LessonResult {

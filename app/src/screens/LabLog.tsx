@@ -111,7 +111,7 @@ export default function LabLog() {
       <main className="pip-scroll flex-1 overflow-y-auto pb-8">
         <div className="flex flex-col gap-3 px-4 pb-5 md:flex-row md:items-center md:px-8">
           <div className="flex flex-1 items-center gap-3">
-            <Character id="pip" size={90} mood="happy" look={look} />
+            <Character id="pip" size={90} mood="happy" look={look} talk />
             <Bubble say={hello} className="flex-1">{hello}</Bubble>
           </div>
           <div className="flex flex-wrap gap-2 md:flex-col">
@@ -131,7 +131,7 @@ export default function LabLog() {
           </div>
         </div>
 
-        <ol className="mx-4 m-0 flex list-none flex-col gap-3 p-0 md:mx-8" aria-label="Lab Log entries, newest first">
+        <ol className="pip-stagger mx-4 m-0 flex list-none flex-col gap-3 p-0 md:mx-8" aria-label="Lab Log entries, newest first">
           {entries.length === 0 && (
             <li className="grid min-h-[200px] place-items-center rounded-card border-[2.5px] border-dashed border-ink bg-sheet p-6 text-center shadow-sketch">
               <Picture id="notebook" size={80} label="An empty lab notebook" />
