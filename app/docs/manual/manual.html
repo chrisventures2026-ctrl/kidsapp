@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Pip &amp; Logic: User Manual for Children and Grown-ups</title>
+<style>
+  @font-face { font-family: 'Fredoka'; font-weight: 600; src: url('fonts/fredoka-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 400; src: url('fonts/nunito-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 700; src: url('fonts/nunito-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 800; src: url('fonts/nunito-latin-800-normal.woff2') format('woff2'); }
+  @page { size: A4; margin: 0; }
+  :root { --ink: #18181B; --soft: #52525B; --teal: #0D9488; --deep: #115E59; --amber: #F59E0B; --paper: #F6F3EC; --green: #16A34A; --blue: #2563EB; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Nunito', Arial, sans-serif; color: var(--ink); font-size: 11.5pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { font-family: 'Fredoka', 'Nunito', Arial, sans-serif; font-weight: 600; line-height: 1.15; margin: 0 0 6pt; }
+  h1 { font-size: 30pt; } h2 { font-size: 21pt; margin-top: 4pt; } h3 { font-size: 14pt; margin-top: 12pt; }
+  p { margin: 0 0 7pt; }
+  .page { page-break-after: always; break-after: page; height: 297mm; padding: 16mm 17mm 14mm; overflow: hidden; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .shot { display: block; width: 84%; margin-left: auto !important; margin-right: auto !important; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); margin: 8pt 0 12pt; }
+  .shot.half { width: 56%; }
+  .row .shot { width: 100%; }
+  .row { display: flex; gap: 12pt; align-items: flex-start; }
+  .row > * { flex: 1; }
+  .kicker { font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-size: 10pt; margin-bottom: 4pt; }
+  .card { border: 2px solid var(--ink); border-radius: 14px; padding: 10pt 12pt; margin: 8pt 0; background: #fff; }
+  .card.tint { background: var(--paper); }
+  .card.amber { background: #FFF7E6; }
+  .card.teal { background: #E6FFFA; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 10.5pt; }
+  th, td { border: 1px solid #D4D4D8; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: var(--deep); color: #fff; font-weight: 800; }
+  tr:nth-child(even) td { background: #FAFAF7; }
+  ul, ol { margin: 4pt 0 8pt 16pt; padding: 0; } li { margin-bottom: 3pt; }
+  .small { font-size: 9.5pt; color: var(--soft); }
+
+  /* Cover */
+  .page.cover { background: var(--deep); color: #fff; padding: 30mm 20mm 0; }
+  .cover h1 { font-size: 46pt; color: #fff; margin-bottom: 8pt; }
+  .cover .sub { font-size: 18pt; color: #CCFBF1; margin-bottom: 26pt; }
+  .cover .pill { display: inline-block; background: var(--amber); color: var(--ink); font-weight: 800; border-radius: 99px; padding: 6pt 14pt; margin-right: 8pt; }
+  .cover img { width: 88%; border: 6px solid var(--ink); border-radius: 18px; margin-top: 26pt; }
+  .cover .foot { position: absolute; bottom: 22mm; left: 20mm; right: 20mm; color: #CCFBF1; font-size: 10.5pt; }
+
+  /* Children's part: big and friendly */
+  .kids { font-size: 15.5pt; line-height: 1.38; }
+  .kids h2 { font-size: 26pt; }
+  .kids .step { display: inline-block; background: var(--amber); border: 2.5px solid var(--ink); border-radius: 99px; width: 40pt; height: 40pt; line-height: 35pt; text-align: center; font-family: 'Fredoka'; font-size: 22pt; margin-right: 8pt; vertical-align: middle; }
+  .kids .say { border: 2.5px solid var(--ink); border-radius: 18px; padding: 10pt 14pt; background: #fff; margin: 10pt 0; }
+  .kids .grownup-note { font-size: 10.5pt; color: var(--soft); border-top: 1.5px dashed #A1A1AA; padding-top: 6pt; margin-top: 12pt; }
+  .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; margin-top: 10pt; }
+  .lessons div { border: 2.5px solid var(--ink); border-radius: 16px; padding: 9pt 12pt; font-size: 14.5pt; background: #fff; }
+  .lessons b { font-family: 'Fredoka'; font-weight: 600; font-size: 17pt; display: block; }
+  .emoji { font-size: 22pt; }
+  .page.divider { background: var(--paper); padding: 70mm 22mm 0; }
+  .divider h1 { font-size: 40pt; }
+  .divider p { font-size: 16pt; max-width: 140mm; }
+  .toc { columns: 2; font-size: 11pt; }
+  .toc li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<section class="page cover">
+  <div class="kicker" style="color:#F59E0B">User manual</div>
+  <h1>Pip &amp; Logic</h1>
+  <div class="sub">How to play, for children aged 3 to 15 and the grown-ups who help them</div>
+  <span class="pill">Part 1: For children</span><span class="pill" style="background:#fff">Part 2: For grown-ups</span>
+  <img src="img/week.jpg" alt="A week in Pip &amp; Logic">
+  <div class="foot">Pip &amp; Logic teaches logic, coding and how AI works. It runs on an iPad, works without internet after the first visit, and keeps everything on the iPad. This manual describes the build of 29 November 2026.</div>
+</section>
+
+<!-- ═══════════════ CONTENTS ═══════════════ -->
+<section class="page">
+  <h2>What is in this manual</h2>
+  <p>Part 1 is for children. It uses short sentences and big pictures, so a grown-up can read it aloud with a young child, and older children can read it alone. Part 2 is for parents, carers and teachers.</p>
+  <div class="row" style="margin-top:10pt">
+    <div class="card tint">
+      <h3 style="margin-top:0">Part 1: For children</h3>
+      <ol>
+        <li>Hello, I’m Pip!</li>
+        <li>Tap your animal</li>
+        <li>Tap the glowing stop</li>
+        <li>Pip tells you the plan</li>
+        <li>Six little lessons</li>
+        <li>Tap the speaker to hear it</li>
+        <li>Oops is okay</li>
+        <li>Teach Pip, and check Pip</li>
+        <li>Your collection grows</li>
+        <li>Big kids: Builders and Labs</li>
+        <li>Pip’s safety rules</li>
+        <li>Buttons to know</li>
+      </ol>
+    </div>
+    <div class="card tint">
+      <h3 style="margin-top:0">Part 2: For grown-ups</h3>
+      <ol>
+        <li>What Pip &amp; Logic is</li>
+        <li>Put it on the iPad</li>
+        <li>First set-up</li>
+        <li>Profiles and the parent lock</li>
+        <li>How a week works</li>
+        <li>Your part: talk cards and checkpoints</li>
+        <li>The grown-up area</li>
+        <li>Pacing, timer, voice and motion</li>
+        <li>Pip Labs (ages 11–15)</li>
+        <li>Backup, moving and deleting</li>
+        <li>Privacy and safety</li>
+        <li>Problems and questions</li>
+        <li>What is not ready yet</li>
+        <li>Quick reference</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PART 1 DIVIDER ═══════════════ -->
+<section class="page divider">
+  <div class="kicker">Part 1</div>
+  <h1>For children</h1>
+  <p>Read this with a grown-up the first time. Then you can come back to any page you like.</p>
+  <p style="font-size:42pt; margin-top:20pt">🤖 🐱 🦆 🐰</p>
+</section>
+
+<!-- K1 -->
+<section class="page kids">
+  <h2>Hello, I’m Pip!</h2>
+  <img class="shot half" src="img/who-first.jpg" alt="Pip says hello">
+  <p>I am a robot. People built me. I follow steps, one at a time.</p>
+  <p>My friends help me too:</p>
+  <div class="lessons">
+    <div><span class="emoji">🐱</span><b>Logic the cat</b>asks “why?”</div>
+    <div><span class="emoji">🦆</span><b>Data Duck</b>loves to count things.</div>
+    <div><span class="emoji">🐰</span><b>Byte Bunny</b>picks story cards.</div>
+    <div><span class="emoji">🤖</span><b>Pip</b>that’s me! I make mistakes, and you help me fix them.</div>
+  </div>
+  <p class="grownup-note">For grown-ups: Pip and friends are characters drawn by people. Pip is not an AI and nothing in the app chats with your child.</p>
+</section>
+
+<!-- K2 -->
+<section class="page kids">
+  <h2><span class="step">1</span>Tap your animal</h2>
+  <img class="shot" src="img/who-profile.jpg" alt="Who's playing? Tap your animal">
+  <p>When the app opens, Pip asks: <b>“Who’s playing?”</b></p>
+  <p>Find your animal and tap it. Your animal and your colour are your name in the app.</p>
+  <p>Is your animal not there yet? Ask a grown-up to tap <b>New player</b>.</p>
+</section>
+
+<!-- K3 -->
+<section class="page kids">
+  <h2><span class="step">2</span>Tap the glowing stop</h2>
+  <img class="shot" src="img/path.jpg" alt="The path map with the glowing stop">
+  <p>This is your <b>path</b>. Every stop is one week.</p>
+  <p>The stop with the <b>orange ring</b> is the next one. Tap it, or tap the big green button.</p>
+  <p>Stops in the clouds come later. Keep going, one stop at a time!</p>
+</section>
+
+<!-- K4 -->
+<section class="page kids">
+  <h2><span class="step">3</span>Pip tells you the plan</h2>
+  <img class="shot" src="img/week.jpg" alt="The week screen">
+  <p>At the top, Pip says <b>what you will learn this week</b>. “You will meet Pip the robot and find machines.”</p>
+  <p>The yellow card says <b>why it matters for AI</b>. AI is a kind of computer that learns.</p>
+  <p>Then come <b>six little lessons</b>. Start with number 1, the word of the week.</p>
+</section>
+
+<!-- K5 -->
+<section class="page kids">
+  <h2><span class="step">4</span>Six little lessons</h2>
+  <p>Every week has the same six lessons. You can do one, or all six.</p>
+  <div class="lessons">
+    <div><span class="emoji">📖</span><b>1. Word of the week</b>A new word. Say it with Pip!</div>
+    <div><span class="emoji">👀</span><b>2. Watch Pip</b>Watch what Pip does. What will happen?</div>
+    <div><span class="emoji">✋</span><b>3. Try it</b>Now you do it.</div>
+    <div><span class="emoji">🐛</span><b>4. Fix it</b>Pip made a mistake. Can you find it?</div>
+    <div><span class="emoji">⭐</span><b>5. Mini project</b>Make something with the new idea.</div>
+    <div><span class="emoji">🖍️</span><b>6. Unplugged + talk</b>Play away from the screen, then talk with a grown-up.</div>
+  </div>
+</section>
+
+<!-- K6 -->
+<section class="page kids">
+  <h2><span class="step">5</span>Tap the speaker to hear it</h2>
+  <div class="say">🔊 See a round button with a speaker? <b>Tap it</b>, and Pip reads the words out loud.</div>
+  <img class="shot" src="img/lesson-tap.jpg" alt="A lesson with speaker buttons">
+  <p>While Pip reads, each word <b>lights up</b>. You can follow along with your finger.</p>
+  <p>Little Sprouts hear everything out loud on their own. Builders and Labs tap the speaker when they want to listen.</p>
+</section>
+
+<!-- K7 -->
+<section class="page kids">
+  <h2><span class="step">6</span>Oops is okay</h2>
+  <img class="shot" src="img/lesson-oops.jpg" alt="Let's look again">
+  <p>Tapped the wrong one? Pip says <b>“Let’s look again.”</b> That’s all!</p>
+  <p>There are no lives to lose and no buzzers. Try again as many times as you like.</p>
+  <div class="say">🐛 Mistakes are called <b>bugs</b>. Finding and fixing bugs is what real builders do every day.</div>
+</section>
+
+<!-- K8 -->
+<section class="page kids">
+  <h2><span class="step">7</span>Teach Pip, and check Pip</h2>
+  <img class="shot" src="img/b-teach-2.jpg" alt="Pip is sure a tomato is an apple">
+  <p>You can <b>teach Pip</b> by putting pictures in baskets: apple, or not an apple.</p>
+  <p>Then Pip guesses. Here Pip is very sure a tomato is an apple. But it isn’t!</p>
+  <div class="say">✅ <b>Sure is not the same as right.</b> That’s true for computers, and for people too. So we check.</div>
+</section>
+
+<!-- K9 -->
+<section class="page kids">
+  <h2><span class="step">8</span>Your collection grows</h2>
+  <div class="row">
+    <div><img class="shot" style="width:100%" src="img/celebrate.jpg" alt="A new flower grew"></div>
+    <div><img class="shot" style="width:100%" src="img/garden.jpg" alt="Pip's Garden"></div>
+  </div>
+  <p>Finish a lesson and something new arrives. It never goes away, even after a long break.</p>
+  <ul style="font-size:14.5pt">
+    <li>🌱 <b>Sprouts:</b> a new plant for <b>Pip’s Garden</b>.</li>
+    <li>⚙️ <b>Builders:</b> a part for <b>Pip’s machine</b> in the Workshop.</li>
+    <li>📓 <b>Labs:</b> your projects go in the <b>Lab Log</b>.</li>
+    <li>📖 Every new word goes in your <b>Word Book</b>.</li>
+  </ul>
+</section>
+
+<!-- K10 -->
+<section class="page kids">
+  <h2><span class="step">9</span>Big kids: Builders and Labs</h2>
+  <div class="row">
+    <div><img class="shot" src="img/b-maze.jpg" alt="Builders block coding"><p style="font-size:14pt"><b>Builders (6–10):</b> drag blocks to steer Pip through mazes, use loops and IF rules, and train your first model.</p></div>
+    <div><img class="shot" src="img/l-debug.jpg" alt="Labs Python"><p style="font-size:14pt"><b>Labs (11–15):</b> write real Python, step through your code, train models, and find out how chatbots pick their words.</p></div>
+  </div>
+  <p>When you finish one part of the path, Pip <b>graduates</b> with you and gets a new look: a backpack, then a tool belt.</p>
+</section>
+
+<!-- K11 -->
+<section class="page kids">
+  <h2><span class="step">10</span>Pip’s safety rules</h2>
+  <div class="say">🛑 If any screen asks something strange, like your name or where you live: <b>stop, and ask a grown-up.</b> Asking is always okay.</div>
+  <div class="say">🔒 The <b>Grown-ups</b> button is for grown-ups. It asks a sum that grown-ups answer.</div>
+  <div class="say">😴 When Pip says <b>“Time to rest. Let’s colour on paper!”</b>, it’s time for a break. Your garden will be just as you left it.</div>
+  <div class="say">💬 This app never chats with you and never asks for your name or photo. Pip &amp; Logic keeps everything on this iPad.</div>
+</section>
+
+<!-- K12 -->
+<section class="page kids">
+  <h2><span class="step">11</span>Buttons to know</h2>
+  <table style="font-size:14pt">
+    <tr><th style="width:32%">Button</th><th>What it does</th></tr>
+    <tr><td>🔊 Speaker</td><td>Pip reads the words out loud</td></tr>
+    <tr><td>🏠 Path / Week</td><td>Go back to the path or to this week</td></tr>
+    <tr><td>▶ Next / Go</td><td>Keep going, or run Pip’s steps</td></tr>
+    <tr><td>📖 Word Book</td><td>All your words. Tap a card to hear it</td></tr>
+    <tr><td>🌱 Garden / ⚙️ Workshop / 📓 Lab Log</td><td>Your collection</td></tr>
+    <tr><td>🔒 Grown-ups</td><td>Only for grown-ups</td></tr>
+    <tr><td>Your animal (top left)</td><td>Switch to another player</td></tr>
+  </table>
+  <img class="shot half" src="img/wordbook.jpg" alt="The Word Book">
+</section>
+
+<!-- ═══════════════ PART 2 DIVIDER ═══════════════ -->
+<section class="page divider">
+  <div class="kicker">Part 2</div>
+  <h1>For grown-ups</h1>
+  <p>Set-up takes about a minute. There is no account, sign-in, email or name, and nothing your child does leaves the iPad.</p>
+</section>
+
+<!-- G1 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 1</div>
+  <h2>What Pip &amp; Logic is</h2>
+  <p>One learning path from age 3 to 15 that teaches how computers follow rules and how AI learns, guesses and gets things wrong. Children move through three divisions. Age only suggests a start; you can move a child at any time.</p>
+  <table>
+    <tr><th>Division</th><th>Ages</th><th>Weeks</th><th>What children do</th></tr>
+    <tr><td><b>Pip Sprouts</b></td><td>3–6</td><td>24</td><td>Arrows to move Pip, sorting, teaching Pip apples, story cards. Every instruction is read aloud.</td></tr>
+    <tr><td><b>Pip Builders</b></td><td>6–10</td><td>36</td><td>Blocks, loops, IF rules, a maze solver, read-only Python, first models, fair data, checking a chatbot’s answer.</td></tr>
+    <tr><td><b>Pip Labs</b></td><td>11–15</td><td>36</td><td>Real Python with a debugger, models with accuracy and a confusion matrix, tokens and temperature, model cards, a capstone project.</td></tr>
+  </table>
+  <p>Four ideas come back in every division, each time deeper:</p>
+  <table>
+    <tr><th>Strand</th><th>The idea</th></tr>
+    <tr><td>Code</td><td>Computers follow the rules we give them, exactly.</td></tr>
+    <tr><td>Data and learning</td><td>AI learns from examples. Missing examples cause unfair mistakes.</td></tr>
+    <tr><td>AI language</td><td>Chatbots pick likely next words. Fluent is not the same as true.</td></tr>
+    <tr><td>AI and me</td><td>Ask a grown-up, real or AI-made, privacy, fairness, jobs and rules.</td></tr>
+  </table>
+  <div class="card teal"><b>What it is not:</b> there is no live AI, no chat and no internet connection while your child plays. Stories and chatbot answers are pre-written. The “Teach Pip” lessons run a tiny pattern-finder on the iPad itself.</div>
+</section>
+
+<!-- G2 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 2</div>
+  <h2>Put it on the iPad</h2>
+  <ol>
+    <li>Open the app’s web address in <b>Safari</b> while you are online.</li>
+    <li>Tap <b>Share</b> › <b>Add to Home Screen</b>.</li>
+    <li>From now on, open Pip &amp; Logic from its <b>Home Screen icon</b>, not from a Safari tab.</li>
+  </ol>
+  <div class="card amber"><b>Why the Home Screen matters:</b> after the first visit the app works with no internet (even in airplane mode), and Safari is much less likely to clear its storage. Progress lives on the iPad, so this protects it. Make a backup now and then as well (section 10).</div>
+  <h3>Works best</h3>
+  <ul>
+    <li>An iPad, held either way. A Mac or Chromebook browser works too.</li>
+    <li>Sound on, and the iPad’s silent switch off, so your child hears Pip.</li>
+    <li>Sound starts after the first tap. That’s a browser rule, not a fault.</li>
+  </ul>
+  <h3>Better voices</h3>
+  <p>Pip uses the iPad’s own voice and picks the best English one it finds. For a more natural voice, go to iPad <b>Settings › Accessibility › Spoken Content › Voices</b> and download an “Enhanced” English voice.</p>
+</section>
+
+<!-- G3 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 3</div>
+  <h2>First set-up</h2>
+  <div class="row">
+    <div>
+      <ol>
+        <li>On “Who’s playing?”, tap <b>Grown-up: set up</b>.</li>
+        <li>Answer the <b>parent lock</b>: a sum shown on screen.</li>
+        <li>Your child picks an <b>animal</b> and you pick a <b>colour</b>. Together they are the player’s name, for example “Blue Fox”.</li>
+        <li>Choose an <b>age range</b> (optional). The app shows a suggested starting week.</li>
+        <li>Tap <b>Start the path</b>, or <b>Placement check first</b> (about 5 minutes, for ages 5–15).</li>
+      </ol>
+    </div>
+    <div><img class="shot" style="width:90%" src="img/lock.jpg" alt="The parent lock"></div>
+  </div>
+  <img class="shot half" src="img/setup.jpg" alt="New player set-up">
+  <p><b>Suggested starts:</b> ages 3–4 at Sprouts week 1, 5–6 at Sprouts week 13, 7–8 at Builders week 1, 9–10 at Builders week 13, and 11–15 at Labs week 1.</p>
+  <p class="small">The placement check only suggests; you confirm the start. Weeks before the start stay open, so your child can always go back.</p>
+</section>
+
+<!-- G4 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 4</div>
+  <h2>Profiles and the parent lock</h2>
+  <table>
+    <tr><td style="width:30%"><b>How many</b></td><td>Up to 6 children per iPad</td></tr>
+    <tr><td><b>What a profile is</b></td><td>An animal, a colour and an age range. No name, birthday or photo</td></tr>
+    <tr><td><b>Switching</b></td><td>Tap the animal at the top left, then the other child’s animal. No lock</td></tr>
+    <tr><td><b>Own progress</b></td><td>Each child has their own path, collection, Word Book and saved work</td></tr>
+  </table>
+  <h3>The parent lock</h3>
+  <p>Grown-up areas ask a multiplication question, such as 47 × 6. It is shown on screen and <b>never read aloud</b>; the speaker only says “Ask a grown-up to help.” A wrong answer brings a new question. After 3 wrong answers the lock waits 30 seconds.</p>
+  <p>The lock guards: adding a child, the grown-up area, “keep playing” after the wind-down timer, and exporting a Labs portfolio.</p>
+  <img class="shot half" src="img/who-profile.jpg" alt="Who's playing with one profile">
+</section>
+
+<!-- G5 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 5</div>
+  <h2>How a week works</h2>
+  <img class="shot" src="img/week.jpg" alt="A week screen">
+  <ul>
+    <li><b>The goal comes first.</b> When a week opens, Pip says what your child will learn: “You will meet Pip the robot and find machines.”</li>
+    <li><b>Why it matters for AI.</b> The yellow card links the week to how AI works or is used. When all six lessons are done, Pip says it again.</li>
+    <li><b>Six lessons</b>, always in the same order: word of the week, watch Pip, try it, fix Pip’s mistake, mini project, and an unplugged activity with a talk card.</li>
+    <li><b>Any order, any pace.</b> Lessons can be replayed at any time. A Sprouts week takes about 20–30 minutes in total; a Builders week 30–50.</li>
+    <li><b>Mistakes are debugging.</b> No lives, no “wrong” sounds, unlimited retries.</li>
+  </ul>
+</section>
+
+<!-- G6 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 6</div>
+  <h2>Your part: talk cards and checkpoints</h2>
+  <p>Children learn more when a grown-up joins in. You don’t need to know anything about AI: the app gives you the words.</p>
+  <div class="card tint"><b>Talk cards (lesson 6).</b> A short real-world activity, one question to ask, and a tip for you. Tap <b>We talked!</b> to finish. About two minutes.</div>
+  <div class="card tint"><b>Checkpoints.</b> At the end of every 12-week section: 3 picture questions (Sprouts), 5 (Builders) or 7 (Labs). No score and no timer for your child. The answers are shown only to you.</div>
+  <div class="card tint"><b>Practice pockets.</b> Small optional side stops that appear when a skill was tricky. They replay up to 3 earlier lessons and never block the path.</div>
+  <h3>The weekly summary</h3>
+  <p>Grown-ups › <b>This week</b> shows, since Monday: lessons and weeks finished, new words, talk cards, checkpoint answers and any practice pockets waiting.</p>
+  <img class="shot half" src="img/parent-week.jpg" alt="Weekly summary">
+</section>
+
+<!-- G7 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 7</div>
+  <h2>The grown-up area</h2>
+  <p>Tap <b>Grown-ups</b> (top right) and answer the lock. Tap <b>Lock &amp; back to child</b> when you’re done.</p>
+  <table>
+    <tr><th style="width:22%">Tab</th><th>What you can do</th></tr>
+    <tr><td><b>This week</b></td><td>Weekly summary, checkpoint answers, practice pockets, and certificates after a graduation</td></tr>
+    <tr><td><b>Children</b></td><td>Add or remove a child, change age range, run the placement check, move a child to another division (nothing done is lost)</td></tr>
+    <tr><td><b>Settings</b></td><td>One new lesson a day, wind-down timer, read-aloud, voice, voice speed, sounds, reduce motion, mark a section done</td></tr>
+    <tr><td><b>Lab (11–15)</b></td><td>Weekly streak on or off, extra freezes, light or dark lab, portfolio export. Shown when a child is in Labs</td></tr>
+    <tr><td><b>Data &amp; privacy</b></td><td>Privacy summary, backup and restore, delete everything</td></tr>
+  </table>
+  <img class="shot half" src="img/parent-children.jpg" alt="Children tab">
+</section>
+
+<!-- G8 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 8</div>
+  <h2>Pacing, timer, voice and motion</h2>
+  <p>Grown-ups › <b>Settings</b>, for each child:</p>
+  <table>
+    <tr><th style="width:26%">Setting</th><th style="width:24%">Options</th><th>What happens</th></tr>
+    <tr><td>One new lesson a day</td><td>Off (default) / On</td><td>After one new lesson Pip says “That’s today’s new lesson. See you tomorrow!” Replays stay open</td></tr>
+    <tr><td>Wind-down timer</td><td>Off, 15, 30 (default), 45, 60 min</td><td>When time is up, the lesson finishes and Pip says “Time to rest. Let’s colour on paper!” No countdown numbers</td></tr>
+    <tr><td>Read instructions aloud</td><td>On for Sprouts, off for Builders and Labs</td><td>Speaker buttons always work; words light up as they are read</td></tr>
+    <tr><td>Voice</td><td>Pip (warm) / Pip (lively) / Device voice</td><td>Two recorded Pip voices, or the iPad’s own. Plays a sample</td></tr>
+    <tr><td>Voice speed</td><td>Slower / Normal / Faster</td><td>“Hear Pip” plays a sample</td></tr>
+    <tr><td>Sound effects</td><td>On (default) / Off</td><td>Soft taps, chimes and Pip’s footsteps. Never a buzzer</td></tr>
+    <tr><td>Reduce motion</td><td>Off; also follows the iPad’s own setting</td><td>Still pictures instead of animation</td></tr>
+    <tr><td>Mark a section done</td><td>Per section</td><td>Skip a section your child already knows; its weeks stay open to replay</td></tr>
+  </table>
+  <img class="shot" style="width:44%" src="img/parent-settings.jpg" alt="Settings tab">
+  <p class="small">Sprouts and Builders never show streaks, points, hearts or reminders.</p>
+</section>
+
+<!-- G9 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 9</div>
+  <h2>Pip Labs (ages 11–15)</h2>
+  <img class="shot half" src="img/l-path.jpg" alt="Labs path">
+  <ul>
+    <li><b>Real Python.</b> Children read, run, step through and fix Python in the app, with clear error messages.</li>
+    <li><b>Lab Log.</b> Finished projects and saved work (write-ups, code, models, charts) collect here. It only grows.</li>
+    <li><b>Writing safely.</b> Write-up boxes remind children not to write names or private details, and the app asks them to remove anything that looks like an email address or phone number.</li>
+    <li><b>Weekly streak (optional).</b> Counts weeks with at least one lesson, with 2 free “freezes” per section for quiet weeks. It shows only on the Labs path, never as a notification. On by default for 13–15, off for 11–12. Change it in Grown-ups › Lab (11–15).</li>
+    <li><b>Portfolio export.</b> One file with the Lab Log, saved work and Word Book; no name, age or settings in it. You choose where it goes.</li>
+    <li><b>Light or dark lab.</b> Your child can switch the look from the top bar.</li>
+  </ul>
+</section>
+
+<!-- G10 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 10</div>
+  <h2>Backup, moving and deleting</h2>
+  <img class="shot half" src="img/parent-data.jpg" alt="Data and privacy tab">
+  <table>
+    <tr><th style="width:28%">To…</th><th>Do this</th></tr>
+    <tr><td><b>Back up a child</b></td><td>Grown-ups › Data &amp; privacy › Backup › <b>Save [child]</b>. One file with that child’s progress, collection, Word Book and saved work. No name in it</td></tr>
+    <tr><td><b>Move to another iPad</b></td><td>On the new iPad: <b>Load a backup file</b>. It adds the child as a new profile and never overwrites one</td></tr>
+    <tr><td><b>Remove one child</b></td><td>Grown-ups › Children › <b>Remove</b>, then confirm</td></tr>
+    <tr><td><b>Delete everything</b></td><td>Grown-ups › Data &amp; privacy › <b>Delete all data on this iPad</b>, then confirm</td></tr>
+  </table>
+  <div class="card amber">Deleting cannot be undone unless you have a backup file. Browser storage can be cleared (for example if Safari clears website data), so a backup is the only copy outside the iPad.</div>
+</section>
+
+<!-- G11 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 11</div>
+  <h2>Privacy and safety</h2>
+  <div class="row">
+    <div class="card teal"><b>No accounts.</b><br>No sign-in for children, parents or teachers.</div>
+    <div class="card teal"><b>No personal data.</b><br>A child is an animal and a colour. No names, birthdays, photos, voice or location.</div>
+  </div>
+  <div class="row">
+    <div class="card teal"><b>Everything stays on the iPad.</b><br>Files leave only when you save a backup or portfolio yourself.</div>
+    <div class="card teal"><b>No network calls while playing.</b><br>No ads, analytics or trackers. Works in airplane mode.</div>
+  </div>
+  <div class="row">
+    <div class="card teal"><b>No live AI.</b><br>Stories and chatbot answers are pre-written. Nothing to chat with.</div>
+    <div class="card teal"><b>No camera or microphone</b><br>are used in the current version.</div>
+  </div>
+  <div class="card teal"><b>Calm design.</b> No streaks, points, hearts or notifications for ages 3–10. Certificates have a blank line: you write your child’s name by hand. The app never asks for it.</div>
+  <h3>Talking about online safety</h3>
+  <p>Sprouts week 10 and Builders week 33 teach children to stop and ask a grown-up when a screen asks for their name, address or password. Use the talk cards in those weeks to agree a family “ask me” signal.</p>
+</section>
+
+<!-- G12 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 12</div>
+  <h2>Problems and questions</h2>
+  <table>
+    <tr><th style="width:36%">If…</th><th>Try this</th></tr>
+    <tr><td>There is no sound</td><td>Tap the screen once (sound starts after the first tap). Check the volume and the silent switch. Check Grown-ups › Settings › Sound effects</td></tr>
+    <tr><td>The voice sounds robotic, or there is none</td><td>Download an “Enhanced” English voice in iPad Settings › Accessibility › Spoken Content › Voices</td></tr>
+    <tr><td>Progress has disappeared</td><td>Open the app from the Home Screen icon, not a Safari tab. Load your latest backup file. Safari can clear storage for sites that are not on the Home Screen</td></tr>
+    <tr><td>Pip says “See you tomorrow!”</td><td>“One new lesson a day” is on. Replays still work. Turn it off in Settings</td></tr>
+    <tr><td>Pip says “Time to rest”</td><td>The wind-down timer ran out. Tap “Grown-up: keep playing” and answer the lock for a new session</td></tr>
+    <tr><td>Stops are in the clouds</td><td>They open as your child moves along. To skip ahead, mark a section done or move division (Settings / Children)</td></tr>
+    <tr><td>My child finds it too easy or too hard</td><td>Run the placement check again, or move to another division. Nothing done is lost</td></tr>
+    <tr><td>We need a 7th player</td><td>Up to 6 children per iPad. Back up and remove one, or use a second iPad</td></tr>
+    <tr><td>Does it need the internet?</td><td>Only for the very first visit. After that it works offline</td></tr>
+    <tr><td>Where is my child’s name?</td><td>Nowhere, on purpose. The animal and colour are the name</td></tr>
+  </table>
+</section>
+
+<!-- G13 -->
+<section class="page">
+  <div class="kicker">Grown-ups · 13</div>
+  <h2>What is not ready yet</h2>
+  <p>This manual describes the current test build. A few things are still placeholders:</p>
+  <ul>
+    <li><b>Pictures</b> are emoji for now; illustrated art comes later.</li>
+    <li><b>The voice</b> is a recorded computer voice. Lines with a number or your child’s own answer, and lines not heard before when offline, use the iPad’s built-in voice.</li>
+    <li><b>Lesson text</b> is a first draft awaiting review by teachers.</li>
+    <li><b>Teaching Pip with your child’s own drawings or photos</b> is planned; today children use picture cards.</li>
+    <li><b>Classroom mode</b> for teachers, the weekly “Show what you know” challenge and translations are not built yet.</li>
+    <li><b>App Store:</b> today Pip &amp; Logic is a web app you add to the Home Screen.</li>
+  </ul>
+  <div class="card tint">Found something odd, or have an idea? Note what the screen said and which week and lesson it was. That makes it quick to fix.</div>
+
+  <h2 style="margin-top:18pt">Quick reference</h2>
+  <table>
+    <tr><th style="width:40%">I want to…</th><th>Go to</th></tr>
+    <tr><td>Add a child</td><td>“Who’s playing?” › New player (lock)</td></tr>
+    <tr><td>See this week’s progress</td><td>Grown-ups › This week</td></tr>
+    <tr><td>Set a time limit</td><td>Grown-ups › Settings › Wind-down timer</td></tr>
+    <tr><td>Turn read-aloud on or off</td><td>Grown-ups › Settings › Voice, sound and motion</td></tr>
+    <tr><td>Move a child to another division</td><td>Grown-ups › Children › Division</td></tr>
+    <tr><td>Print a certificate</td><td>Grown-ups › This week (after a graduation)</td></tr>
+    <tr><td>Back up or move to a new iPad</td><td>Grown-ups › Data &amp; privacy › Backup</td></tr>
+    <tr><td>Delete everything</td><td>Grown-ups › Data &amp; privacy › Delete all data</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
