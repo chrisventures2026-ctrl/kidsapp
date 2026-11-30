@@ -20,9 +20,15 @@ export const VOICE_LABEL: Record<VoiceChoice, string> = {
 /** What Pip says when someone picks a voice (path screen) or presses "Hear Pip" (Parent area). */
 export const VOICE_SAMPLE = "Hi! I'm Pip. Let's find the pattern together.";
 
-/** Same sentence, same key: straight quotes, single spaces, no space at the ends. */
+/** Same sentence, same key: straight quotes, single spaces, no space at the ends, and no marker symbol in front
+ *  ("◆ Right, then down." is the same sentence as "Right, then down."; symbols are never read aloud). */
 export function tidySentence(s: string): string {
-  return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  return s
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[^\p{L}\p{N}"'(¿¡]+/u, '');
 }
 
 /** Split text into sentences after . ! ? or … followed by a space. Empty pieces are dropped. */

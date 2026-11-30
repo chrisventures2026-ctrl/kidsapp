@@ -20,6 +20,7 @@ import * as placement from '../../src/content/placement';
 import * as stories from '../../src/content/stories';
 import { ANIMALS, COLORS, COLOR_STYLE, animalName } from '../../src/ui/Avatar';
 import { KIND_META } from '../../src/ui/lessonKinds';
+import { runtimeLines } from './runtime-lines';
 import { VOICE_SAMPLE, speechSentences, voiceKey } from '../../src/ui/voiceLines';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -117,6 +118,18 @@ for (const wk of content.allWeeks) {
     if (a.type === 'wordCard' && a.word) add(`${a.word}!`, 'runtime:wordCard');
     if (a.type === 'sillinessDial' && a.sentenceStart) for (const c of a.candidates ?? []) add(`${a.sentenceStart} ${c.word}!`, 'runtime:sillinessDial');
   }
+}
+
+// lesson templates filled at run time (scripts/voice/runtime-lines.ts)
+runtimeLines(add);
+for (let n = 1; n <= 10; n++) add(`Repeat ${n} ${n === 1 ? 'time' : 'times'}.`, 'runtime:repeat');
+
+// lines the voice sweep heard with no recording (src/ui/voiceCapture.test.tsx writes captured-lines.json)
+try {
+  const captured = JSON.parse(readFileSync(join(HERE, 'captured-lines.json'), 'utf8')) as { text: string; from: string[] }[];
+  for (const c of captured) add(c.text, `sweep:${c.from[0] ?? ''}`);
+} catch {
+  /* no sweep run yet */
 }
 
 const lines = [...found.entries()]

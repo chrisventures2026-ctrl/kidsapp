@@ -54,6 +54,27 @@ describe('the recording script covers what children hear most', () => {
     expect(all.filter((t) => !covered(t))).toEqual([]);
   });
 
+  it('lines the lessons build while they run: finish lines, hints and mistake messages', () => {
+    const acts = content.allWeeks.flatMap((w) => w.lessons.map((l) => l.activity as { type: string } & Record<string, any>));
+    const texts: string[] = [];
+    for (const a of acts) {
+      if (a.type === 'sort') {
+        texts.push(`You sorted them all by ${a.feature}!`, `Let's look again. Look at the ${a.feature}.`);
+        for (const bk of a.baskets) texts.push(`This one goes in ${bk.label}.`);
+      }
+      if (a.type === 'talkCard') texts.push(`${a.activity} Ask a grown-up: ${a.question}`);
+      if (a.type === 'sequence') for (const c of a.cards) texts.push(`Let's look again. Tap a glowing card to take it back. First comes ${c.label}.`);
+      if (a.type === 'trainModel') for (const it of a.pool) texts.push(`Let's look again. Does the ${it.label} belong in that basket?`);
+    }
+    texts.push(
+      'Oops! Pip bumped the wall at step 3. Which arrow should change?',
+      'Oops! Pip bumped a wall at step 12. Which block should change?',
+      "Pip is sure: it's an apple! 87% apple.",
+      'You found 2 of 3 made-up parts.',
+    );
+    expect(texts.filter((t) => !covered(t))).toEqual([]);
+  });
+
   it.each(RECORDED_VOICES)('the %s voice has a file for every sentence in the script', (v) => {
     const keys = new Set<string>(v === 'heart' ? heartKeys : bellaKeys);
     expect([...scriptKeys].filter((k) => !keys.has(k))).toEqual([]);

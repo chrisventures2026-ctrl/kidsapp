@@ -111,7 +111,7 @@ export default function BlockCode({ activity, host, onComplete, speak, reducedMo
       const same = selected && pathKey(selected) === pathKey(path);
       setSelected(same ? null : path);
       setTarget(same ? null : { path, branch: b.type === 'LOOP' ? 'body' : 'then' });
-      speak(b.type === 'LOOP' ? `Repeat ${b.times} times. Tap blocks to put them inside.` : 'If there is a wall. Tap blocks to put them inside.');
+      speak(b.type === 'LOOP' ? `Repeat ${b.times} ${b.times === 1 ? 'time' : 'times'}. Tap blocks to put them inside.` : 'If there is a wall. Tap blocks to put them inside.');
       return;
     }
     const same = selected && pathKey(selected) === pathKey(path);
@@ -136,7 +136,7 @@ export default function BlockCode({ activity, host, onComplete, speak, reducedMo
     const b = getAt(program, selected);
     if (b?.type !== 'LOOP') return;
     const t = Math.max(2, Math.min(5, b.times + by));
-    speak(`Repeat ${t} times`);
+    speak(`Repeat ${t} ${t === 1 ? 'time' : 'times'}`);
     edit(setLoopTimes(program, selected, t));
   };
   const doneEditing = () => {

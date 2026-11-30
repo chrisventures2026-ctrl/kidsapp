@@ -23,6 +23,15 @@ The files are not in the install-time cache (about 70 MB per voice). Each one is
 
 In a dev build, `window.__pipVoiceMisses` in the browser console lists every text the device voice had to read.
 
+## Sentences built while a lesson runs
+
+Some lines are filled in at run time: "You sorted them all by colour!", "Let's look again. Look at the shape.",
+"Oops! Pip bumped the wall at step 3." The collector cannot read those from the code, so
+[`runtime-lines.ts`](runtime-lines.ts) lists them: one block per template, filled from the lessons' content and the
+number ranges the lessons use. **When you add or change a template in `src/lessons` or `src/screens`, update the
+matching block**, then re-run the steps below. Lines with any number at all (a child's own text in a Labs write-up,
+the debugger's step counter) stay with the device voice.
+
 ## After changing lesson text
 
 ```bash
