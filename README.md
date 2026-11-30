@@ -3,6 +3,11 @@
 One offline iPad web app that teaches logic, code and AI literacy to children aged 3–15 on one learning path in three
 divisions: Pip Sprouts (3–6), Pip Builders (6–10) and Pip Labs (11–15). 96 weeks of six-lesson weeks.
 
+**Live app:** https://chrisventures2026-ctrl.github.io/kidsapp/ (every lesson open for a demo:
+[`?unlock=all`](https://chrisventures2026-ctrl.github.io/kidsapp/?unlock=all)). To publish the latest `main`:
+`cd app && npm test && npm run build && scripts/deploy-pages.sh` (it pushes the build to the `gh-pages` branch, which
+GitHub Pages serves).
+
 ## Where things are
 
 | Path | What it is |
