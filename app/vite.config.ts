@@ -26,8 +26,10 @@ export default defineConfig({
           },
           {
             urlPattern: ({ url }) => /\/voice\/[a-z]+\/keys\.json$/.test(url.pathname),
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'pip-voice-keys' },
+            // Network first: after an update the new list is used at once (a stale list would send newly recorded
+            // lines to the device voice); offline, the cached list is used.
+            handler: 'NetworkFirst',
+            options: { cacheName: 'pip-voice-keys', networkTimeoutSeconds: 3 },
           },
         ],
       },

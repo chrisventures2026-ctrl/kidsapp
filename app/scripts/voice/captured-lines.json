@@ -1,0 +1,200 @@
+[
+ {
+  "text": "16°C, 10 cups",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "21°C, 32 cups",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "24°C, 44 cups",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "27°C, 58 cups",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "32°C, 80 cups",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "34.3",
+  "from": [
+   "labs-w16-watch"
+  ]
+ },
+ {
+  "text": "About 39 cups.",
+  "from": [
+   "labs-w17-try"
+  ]
+ },
+ {
+  "text": "About 68 cups.",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "About 71 cups.",
+  "from": [
+   "builders-w18-project"
+  ]
+ },
+ {
+  "text": "About how many cups at 29°C?",
+  "from": [
+   "builders-w18-try"
+  ]
+ },
+ {
+  "text": "After school, the robot went to the lab",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "ball",
+  "from": [
+   "sprouts-w18-try"
+  ]
+ },
+ {
+  "text": "cloudy",
+  "from": [
+   "sprouts-w16-try"
+  ]
+ },
+ {
+  "text": "down",
+  "from": [
+   "sprouts-w03-project"
+  ]
+ },
+ {
+  "text": "For lunch, Pip eats a pizza",
+  "from": [
+   "sprouts-w21-project"
+  ]
+ },
+ {
+  "text": "For lunch, Pip eats a sandwich",
+  "from": [
+   "sprouts-w21-project"
+  ]
+ },
+ {
+  "text": "leaf",
+  "from": [
+   "sprouts-w07-try"
+  ]
+ },
+ {
+  "text": "Library catalogue, science shelf: \"Volcano Basics\" (2019) · chapters: magma, eruptions, safety \"Earth on Fire\" (2021) · photos of lava flows and ash clouds",
+  "from": [
+   "labs-w20-fix"
+  ]
+ },
+ {
+  "text": "Museum page \"Whale sharks\": The whale shark is the largest fish in the sea.",
+  "from": [
+   "labs-w20-project"
+  ]
+ },
+ {
+  "text": "Once upon a time, a dragon flew",
+  "from": [
+   "labs-w09-project"
+  ]
+ },
+ {
+  "text": "Pip in the bright city.",
+  "from": [
+   "sprouts-w09-project"
+  ]
+ },
+ {
+  "text": "Pip's busy day.",
+  "from": [
+   "sprouts-w09-try"
+  ]
+ },
+ {
+  "text": "rainy",
+  "from": [
+   "sprouts-w16-try"
+  ]
+ },
+ {
+  "text": "Repeat 1 times.",
+  "from": [
+   "builders-w20-fix"
+  ]
+ },
+ {
+  "text": "Review.",
+  "from": [
+   "labs-w12-word"
+  ]
+ },
+ {
+  "text": "silly",
+  "from": [
+   "sprouts-w21-try"
+  ]
+ },
+ {
+  "text": "temperature 0.1",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "temperature 0.3",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "temperature 0.6",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "temperature 1",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "temperature 1.5",
+  "from": [
+   "labs-w09-try"
+  ]
+ },
+ {
+  "text": "The cat sat on the bed",
+  "from": [
+   "sprouts-w21-try"
+  ]
+ },
+ {
+  "text": "The cat sat on the chair",
+  "from": [
+   "sprouts-w21-try"
+  ]
+ }
+]
