@@ -109,6 +109,7 @@ let voiceChoice: VoiceChoice = 'heart';
 /** Which sentences each voice has a file for (voice/<voice>/keys.json), loaded on first use. */
 const recorded: Partial<Record<RecordedVoice, Set<string>>> = {};
 const pending: Partial<Record<RecordedVoice, Promise<void>>> = {};
+const KEYS_WAIT_MS = 2500;
 
 function voiceUrl(v: RecordedVoice, file: string): string {
   return new URL(`voice/${v}/${file}`, document.baseURI).href;
@@ -118,8 +119,11 @@ function loadKeys(v: RecordedVoice): Promise<void> {
   if (recorded[v] || typeof fetch === 'undefined' || typeof document === 'undefined' || import.meta.env.MODE === 'test') return Promise.resolve();
   return (pending[v] ??= (async () => {
     try {
-      const r = await fetch(voiceUrl(v, 'keys.json'));
-      if (!r.ok) throw new Error(String(r.status));
+      const url = voiceUrl(v, 'keys.json');
+      let r = await fetch(url).catch(() => undefined);
+      // Server down or an error page instead of the list (a dropped tunnel answers 530): use the copy saved offline.
+      if (!r?.ok) r = typeof caches === 'undefined' ? undefined : await caches.match(url);
+      if (!r?.ok) throw new Error('voice list not reachable');
       recorded[v] = new Set((await r.json()) as string[]);
     } catch {
       /* not reachable: the device voice reads for now, and the next text tries again */
@@ -325,8 +329,21 @@ export function speak(text: string, opts: { rate?: number } = {}): void {
     stopAll();
     const token = ++utterToken;
     if (voiceChoice !== 'device') {
-      const keys = recorded[voiceChoice];
-      if (!keys) void loadKeys(voiceChoice);
+      const v = voiceChoice;
+      const keys = recorded[v];
+      if (!keys) {
+        const loading = loadKeys(v);
+        if (pending[v]) {
+          // The list of recordings is still on its way: wait for it (briefly) rather than read with the device voice.
+          void Promise.race([loading, new Promise((r) => setTimeout(r, KEYS_WAIT_MS))]).then(() => {
+            if (token !== utterToken) return;
+            const plan = recorded[v] ? recordedPlan(text, recorded[v]) : null;
+            if (plan && audio()) playRecorded(text, v, plan, token, opts.rate ?? recordedRate(division, speed));
+            else speakDevice(text, token, opts);
+          });
+          return;
+        }
+      }
       const plan = keys ? recordedPlan(text, keys) : null;
       if (plan && audio()) return playRecorded(text, voiceChoice, plan, token, opts.rate ?? recordedRate(division, speed));
       if (keys) misses.add(text);
